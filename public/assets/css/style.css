@@ -1,0 +1,919 @@
+/* Our Food Quality Section */
+.food-quality-section {
+    min-height: 760px;
+}
+
+.food-quality-wave {
+    position: absolute;
+    top: 0;
+    left: -11%;
+    width: 116%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.food-quality-text {
+    padding-top: 110px;
+}
+
+.fq-img-ca-phe-sua {
+    position: absolute;
+    top: 2%;
+    right: 0;
+    transform: translateX(35%);
+    width: clamp(160px, 19vw, 250px);
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.45));
+    z-index: 2;
+}
+
+.fq-img-pho-bo {
+    position: absolute;
+    bottom: -2%;
+    right: 15%;
+    width: clamp(280px, 38vw, 520px);
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.48));
+    z-index: 2;
+}
+
+.fq-img-banh-cuon {
+    position: absolute;
+    height: auto;
+    bottom: 2%;
+    left: 2%;
+    width: clamp(280px, 34vw, 420px);
+    object-fit: contain;
+    background: transparent;
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.45));
+    z-index: 2;
+}
+
+/* Mobile (< 768px): Xếp chữ trên, 3 ảnh gọn bên dưới */
+@media (max-width: 767.98px) {
+    .food-quality-section {
+        min-height: auto;
+    }
+
+    .food-quality-text {
+        padding-top: 0;
+    }
+
+    .fq-img-ca-phe-sua,
+    .fq-img-pho-bo,
+    .fq-img-banh-cuon {
+        position: static;
+        width: 100%;
+        max-width: 220px;
+        max-height: 200px;
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+/* Menus Page Styles */
+.menu-signature-card,
+.menu-item-card {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-signature-card:hover,
+.menu-item-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--bs-warning) !important;
+}
+
+.menu-thumb {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    padding: 0.35rem;
+    box-sizing: border-box;
+    background: radial-gradient(circle at center, rgba(255, 193, 7, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+/* Shared Dish Display Helpers (Phương án B) */
+.dish-img-contain {
+    object-fit: contain !important;
+    object-position: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    background: radial-gradient(circle at center, rgba(255, 193, 7, 0.08) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(0, 0, 0, 0.2) 100%);
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.42));
+}
+
+.dish-circle-contain {
+    object-fit: contain !important;
+    object-position: center;
+    padding: 12px;
+    box-sizing: border-box;
+    background: radial-gradient(circle at center, #2d3238 0%, #1c1f23 100%);
+}
+
+/* Navbar thống nhất: Logo trái — 5 mục giữa đều nhau — Cụm nút phải */
+.navbar-brand-logo img {
+    height: 48px;
+    width: auto;
+}
+
+@media (min-width: 992px) {
+    .navbar-brand-logo img {
+        height: 60px;
+    }
+
+    .nav-main-list {
+        gap: 1.25rem;
+    }
+
+    .nav-main-list .nav-link {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+    }
+}
+
+@media (min-width: 1200px) {
+    .nav-main-list {
+        gap: 2rem;
+    }
+
+    .nav-main-list .nav-link {
+        font-size: 0.95rem;
+    }
+}
+
+/* About Page Styles */
+.about-stat-card,
+.about-value-card {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.about-stat-card:hover,
+.about-value-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--bs-warning) !important;
+}
+
+.about-cta-overlay {
+    background-color: rgba(20, 21, 25, 0.78);
+}
+
+/* Enjoy Our Food Section (index.html) */
+.enjoy-food-title {
+    font-size: clamp(1.35rem, 3.2vw, 3rem);
+    margin-bottom: clamp(0.75rem, 2.2vw, 1.75rem);
+    letter-spacing: 0.02em;
+}
+
+.enjoy-food-text {
+    font-size: clamp(0.85rem, 1.55vw, 1.35rem);
+    line-height: 1.7;
+    max-width: 90%;
+}
+
+@media (max-width: 575.98px) {
+    .enjoy-food-text {
+        line-height: 1.45;
+        max-width: 96%;
+    }
+}
+
+/* Gallery Page Styles */
+.gallery-card {
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+}
+
+.gallery-card img {
+    transition: transform 0.35s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(20, 21, 25, 0.72);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible {
+    border-color: var(--bs-warning) !important;
+    outline: none;
+}
+
+.gallery-card:hover img,
+.gallery-card:focus-visible img {
+    transform: scale(1.06);
+}
+
+.gallery-card:hover .gallery-overlay,
+.gallery-card:focus-visible .gallery-overlay {
+    opacity: 1;
+}
+
+/* Bilingual Subtitle (Việt – Anh) */
+.subtitle-en {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 400;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.62);
+    letter-spacing: 0.015em;
+    margin-top: 0.15rem;
+}
+
+.bg-warning .subtitle-en {
+    color: rgba(33, 37, 41, 0.75);
+}
+
+/* Sold Out (86'd) Menu Card */
+.menu-sold-out {
+    opacity: 0.65;
+    filter: grayscale(0.45);
+    border-color: rgba(220, 53, 69, 0.45) !important;
+}
+
+.menu-sold-out:hover {
+    transform: none;
+    border-color: rgba(220, 53, 69, 0.6) !important;
+}
+
+.sold-out-badge {
+    display: inline-block;
+    background-color: #dc3545;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+/* 15-Minute Time Slot Buttons (checkout.html & order-tracking.html) */
+.slot-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem 0.5rem;
+    border-radius: 0.65rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #f8f9fa;
+    transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slot-btn.slot-available {
+    border-color: #22c55e;
+}
+
+.slot-btn.slot-available:hover:not(:disabled) {
+    background-color: rgba(34, 197, 94, 0.16);
+    transform: translateY(-1px);
+}
+
+.slot-btn.slot-limited {
+    border-color: #f59e0b;
+}
+
+.slot-btn.slot-limited:hover:not(:disabled) {
+    background-color: rgba(245, 158, 11, 0.16);
+    transform: translateY(-1px);
+}
+
+.slot-btn.slot-full,
+.slot-btn:disabled {
+    border-color: #6c757d;
+    background-color: rgba(108, 117, 125, 0.12);
+    color: rgba(248, 249, 250, 0.5);
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.slot-btn.active,
+.slot-btn.slot-selected {
+    background-color: rgba(255, 193, 7, 0.2);
+    border-color: var(--bs-warning);
+    box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.35);
+    color: #ffffff;
+}
+
+/* Order Tracking Stepper & Station Badges (order-tracking.html) */
+.tracking-stepper {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.tracking-step {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.tracking-step::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.18);
+    z-index: 0;
+}
+
+.tracking-step:first-child::before {
+    display: none;
+}
+
+.tracking-step.is-done::before,
+.tracking-step.is-active::before {
+    background-color: var(--bs-warning);
+}
+
+.tracking-step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2b3035;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.tracking-step.is-done .tracking-step-circle {
+    background-color: var(--bs-success);
+    border-color: var(--bs-success);
+    color: #ffffff;
+}
+
+.tracking-step.is-active .tracking-step-circle {
+    background-color: var(--bs-warning);
+    border-color: var(--bs-warning);
+    color: #212529;
+    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.25);
+}
+
+.station-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.station-badge.station-kitchen {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.station-badge.station-barista {
+    background-color: rgba(13, 202, 240, 0.16);
+    color: #67e8f9;
+    border: 1px solid rgba(13, 202, 240, 0.45);
+}
+
+@media (max-width: 575.98px) {
+    .tracking-stepper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .tracking-step {
+        flex-direction: row;
+        text-align: left;
+        gap: 0.75rem;
+    }
+
+    .tracking-step::before {
+        top: -1rem;
+        left: 17px;
+        width: 3px;
+        height: 1rem;
+    }
+}
+
+/* Hero Banner Image Motion (index.html) */
+.hero-banner-stage {
+    position: relative;
+    width: 100%;
+    max-height: 460px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.hero-banner-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 1.25rem;
+    box-sizing: border-box;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45));
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-banner-img.is-current {
+    opacity: 1;
+    z-index: 2;
+    transform: translate3d(0, 0, 0);
+}
+
+.hero-banner-img.is-leaving {
+    z-index: 1;
+    animation: heroSlideOutLeft 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.hero-banner-img.is-entering {
+    z-index: 2;
+    animation: heroDropInTop 2.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroSlideOutLeft {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+@keyframes heroDropInTop {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -35%, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-banner-img.is-leaving,
+    .hero-banner-img.is-entering {
+        animation: none;
+    }
+
+    .hero-banner-img.is-entering {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Our Food Gallery Hover (index.html) */
+.home-gallery-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.home-gallery-item img {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-gallery-item:hover,
+.home-gallery-item:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--bs-warning);
+    box-shadow: 0 12px 26px rgba(255, 193, 7, 0.18);
+    outline: none;
+}
+
+.home-gallery-item:hover img,
+.home-gallery-item:focus-visible img {
+    transform: scale(1.08);
+}
+
+.home-gallery-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 2rem 1rem 0.9rem;
+    background: linear-gradient(to top, rgba(16, 18, 22, 0.92) 0%, rgba(16, 18, 22, 0.55) 60%, rgba(16, 18, 22, 0) 100%);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    pointer-events: none;
+}
+
+.home-gallery-item:hover .home-gallery-caption,
+.home-gallery-item:focus-visible .home-gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Enjoy Best Meal — Morning Combo Special (index.html) */
+.enjoy-combo-container {
+    max-width: 1140px;
+}
+
+.enjoy-combo-visual {
+    position: relative;
+    display: inline-block;
+}
+
+.enjoy-meal-img {
+    background: transparent;
+    object-fit: contain;
+    height: auto;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42));
+}
+
+.enjoy-meal-img-desktop {
+    width: clamp(400px, 39vw, 540px);
+    margin-top: -80px;
+}
+
+.enjoy-meal-drink-desktop {
+    position: absolute;
+    right: -18px;
+    bottom: 4%;
+    width: clamp(125px, 12.5vw, 175px);
+    transform: rotate(5deg);
+    z-index: 2;
+}
+
+.enjoy-meal-drink-mobile {
+    position: absolute;
+    right: -6%;
+    bottom: -4%;
+    width: 44%;
+    transform: rotate(5deg);
+    z-index: 2;
+}
+
+.enjoy-combo-title {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.enjoy-combo-title-desktop {
+    font-size: clamp(1.65rem, 2.65vw, 2.5rem);
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.enjoy-combo-desc {
+    font-weight: 500;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+}
+
+.btn-combo-cta {
+    background-color: #ffffff;
+    color: #212529;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-combo-cta:hover,
+.btn-combo-cta:focus-visible {
+    background-color: #fff3cd;
+    color: #212529;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.24);
+}
+
+/* Scroll Reveal — About Us (index.html) */
+.reveal-from-left,
+.reveal-from-right,
+.reveal-from-up {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-from-left {
+    transform: translate3d(-64px, 0, 0);
+}
+
+.reveal-from-right {
+    transform: translate3d(64px, 0, 0);
+    transition-delay: 0.12s;
+}
+
+.reveal-from-up {
+    transform: translate3d(0, 40px, 0);
+}
+
+.reveal-from-left.is-revealed,
+.reveal-from-right.is-revealed,
+.reveal-from-up.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 0.12s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.18s;
+}
+
+.reveal-delay-3 {
+    transition-delay: 0.24s;
+}
+
+.reveal-delay-4 {
+    transition-delay: 0.32s;
+}
+
+@media (min-width: 768px) {
+    .fq-img-ca-phe-sua.reveal-from-right {
+        transform: translate3d(calc(35% + 64px), 0, 0);
+    }
+
+    .fq-img-ca-phe-sua.reveal-from-right.is-revealed {
+        transform: translate3d(35%, 0, 0);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .reveal-from-left {
+        transform: translate3d(-32px, 0, 0);
+    }
+
+    .reveal-from-right {
+        transform: translate3d(32px, 0, 0);
+    }
+
+    .reveal-from-up {
+        transform: translate3d(0, 24px, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-from-left,
+    .reveal-from-right,
+    .reveal-from-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+.overflow-x-clip {
+    overflow-x: clip;
+}
+
+/* Dish Story Modal — Kiểu B (gallery.html) */
+.story-pill-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffc107 0%, #f59e0b 100%);
+    color: #212529;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 14px rgba(255, 193, 7, 0.35);
+    animation: storyBadgePulse 2.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes storyBadgePulse {
+    0%, 100% {
+        box-shadow: 0 4px 14px rgba(255, 193, 7, 0.35);
+    }
+    50% {
+        box-shadow: 0 4px 22px rgba(255, 193, 7, 0.65);
+    }
+}
+
+.story-stage-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    background-color: #14161a;
+    border: 1px solid rgba(255, 193, 7, 0.25);
+}
+
+.story-stage-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.story-stage-media img.is-animating {
+    animation: storyImageIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes storyImageIn {
+    from {
+        opacity: 0.25;
+        transform: scale(1.04);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.story-stage-content.is-animating-next {
+    animation: storyTextIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.story-stage-content.is-animating-prev {
+    animation: storyTextInPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes storyTextIn {
+    from {
+        opacity: 0;
+        transform: translate3d(18px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes storyTextInPrev {
+    from {
+        opacity: 0;
+        transform: translate3d(-18px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.story-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.25);
+    transition: width 0.25s ease, background-color 0.25s ease;
+    cursor: pointer;
+}
+
+.story-dot.is-active {
+    width: 26px;
+    background-color: var(--bs-warning);
+}
+
+.story-thumb-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: #1a1d22;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    color: #f8f9fa;
+    cursor: pointer;
+    opacity: 0;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+#dishStoryModal.show .story-thumb-card {
+    animation: storyThumbReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#dishStoryModal.show .story-thumb-col:nth-child(1) .story-thumb-card {
+    animation-delay: 0.05s;
+}
+
+#dishStoryModal.show .story-thumb-col:nth-child(2) .story-thumb-card {
+    animation-delay: 0.13s;
+}
+
+#dishStoryModal.show .story-thumb-col:nth-child(3) .story-thumb-card {
+    animation-delay: 0.21s;
+}
+
+#dishStoryModal.show .story-thumb-col:nth-child(4) .story-thumb-card {
+    animation-delay: 0.29s;
+}
+
+@keyframes storyThumbReveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.story-thumb-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #14161a;
+}
+
+.story-thumb-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story-thumb-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--bs-warning);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s ease;
+}
+
+.story-thumb-card:hover,
+.story-thumb-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(255, 193, 7, 0.7);
+    outline: none;
+}
+
+.story-thumb-card:hover .story-thumb-media img,
+.story-thumb-card:focus-visible .story-thumb-media img {
+    transform: scale(1.06);
+}
+
+.story-thumb-card.is-active {
+    border-color: var(--bs-warning);
+    box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.28), 0 10px 22px rgba(255, 193, 7, 0.2);
+}
+
+.story-thumb-card.is-active::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-pill-badge,
+    .story-stage-media img.is-animating,
+    .story-stage-content.is-animating-next,
+    .story-stage-content.is-animating-prev,
+    #dishStoryModal.show .story-thumb-card {
+        animation: none;
+    }
+
+    .story-thumb-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+

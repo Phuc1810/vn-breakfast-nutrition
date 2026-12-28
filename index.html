@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Food Lover — Bếp Sáng Việt</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body class="bg-dark text-light" data-page="home">
+    <!-- Header -->
+    <header id="site-header" class="bg-dark position-relative overflow-hidden">
+      <!-- Hero Content -->
+      <section class="container pt-4 pb-5 position-relative z-2">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6 text-center text-lg-start">
+            <div id="heroBannerStage" class="hero-banner-stage rounded-4 shadow-lg">
+              <img id="heroImgA" src="./img/pho_bo.jpg" alt="Phở Bò Tái Nạm — Traditional Beef Pho" class="hero-banner-img is-current">
+              <img id="heroImgB" src="" alt="" class="hero-banner-img" aria-hidden="true">
+            </div>
+          </div>
+
+          <div class="col-lg-6 text-light">
+            <span class="badge bg-warning text-dark text-uppercase px-3 py-2 mb-3">
+              <i class="fa-regular fa-clock me-1"></i>06:30 – 11:00 • Đặt trước khung 15 phút
+            </span>
+            <h1 class="display-5 text-warning fw-bold mb-2">
+              Bữa Sáng Việt Nóng Hổi — Đến Là Có Ngay
+              <span class="subtitle-en fs-5 mt-2">Vietnamese Breakfast, Ready On Time</span>
+            </h1>
+            <p class="mb-4 text-white-50">
+              Chọn trước món ăn sáng, tùy biến đúng gu và giữ khung giờ 15 phút còn suất để tiết kiệm 20–30 phút chờ đợi mỗi sáng đi làm.
+            </p>
+
+            <!-- Hero Quick-Slot Widget -->
+            <form id="heroQuickBookingForm" class="p-3 p-sm-4 rounded-4 bg-dark bg-opacity-75 border border-warning border-opacity-50 shadow">
+              <div class="fw-bold text-warning small text-uppercase mb-2">
+                <i class="fa-solid fa-bolt me-1"></i>Đặt nhanh khung giờ sáng
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <input type="radio" class="btn-check" name="heroOrderType" id="heroDineIn" value="dine-in" checked>
+                  <label class="btn btn-outline-warning btn-sm w-100 fw-semibold py-2" for="heroDineIn">
+                    <i class="fa-solid fa-chair me-1"></i>Ăn tại chỗ
+                  </label>
+                </div>
+                <div class="col-6">
+                  <input type="radio" class="btn-check" name="heroOrderType" id="heroTakeaway" value="takeaway">
+                  <label class="btn btn-outline-warning btn-sm w-100 fw-semibold py-2" for="heroTakeaway">
+                    <i class="fa-solid fa-bag-shopping me-1"></i>Mang đi
+                  </label>
+                </div>
+              </div>
+
+              <div class="row g-2 align-items-end">
+                <div class="col-sm-7">
+                  <label for="heroTimeSlot" class="form-label small text-white-50 mb-1">Khung giờ còn chỗ (15 phút)</label>
+                  <select id="heroTimeSlot" class="form-select bg-dark text-light border-secondary" required></select>
+                </div>
+                <div class="col-sm-5 d-grid">
+                  <button type="submit" class="btn btn-warning fw-bold py-2">
+                    <i class="fa-solid fa-utensils me-1"></i>Chọn món ngay
+                  </button>
+                </div>
+              </div>
+              <div id="heroSlotHint" class="small text-white-50 mt-2"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </header>
+    <!-- End Header -->
+
+    <!-- Main -->
+    <main class="bg-dark">
+      <!-- About Us -->
+      <section id="about" data-reveal-section class="text-light py-5 border-bottom border-secondary border-opacity-25 overflow-hidden">
+        <div class="container">
+          <div class="row align-items-center g-4 gx-lg-5">
+            <div class="col-lg-6 reveal-from-left">
+              <img src="./img/bo_ne.jpg" alt="Bánh Mì Chảo Bò Né — Sizzling Beef and Egg Skillet"
+                   loading="lazy"
+                   class="img-fluid rounded-4 shadow w-100 dish-img-contain"
+                   style="max-height: 430px; aspect-ratio: 4 / 3;">
+            </div>
+
+            <div class="col-lg-6 reveal-from-right">
+              <span class="badge bg-warning text-dark text-uppercase px-3 py-2 mb-3">Về chúng tôi</span>
+              <h2 class="fw-bold mb-3">
+                Tiết kiệm 20–30 phút mỗi sáng
+                <span class="subtitle-en fs-6">About Food Lover — Bếp Sáng Việt</span>
+              </h2>
+              <p class="text-white-50 mb-3">
+                Tại <strong class="text-light">Food Lover — Bếp Sáng Việt</strong>, chúng tôi hiểu buổi sáng bận rộn của dân văn phòng và sinh viên. Thay vì xếp hàng chờ đợi giữa giờ cao điểm <strong class="text-warning">07:00 – 08:45</strong>, bạn có thể đặt món trước theo khung 15 phút và thưởng thức bát phở, ổ bánh mì hay ly cà phê sữa đá nóng hổi đúng giờ hẹn.
+              </p>
+              <a href="./about.html" class="btn btn-outline-warning fw-semibold px-4">
+                Tìm hiểu thêm <i class="fa-solid fa-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- End About Us -->
+
+      <!-- Our Food Quality -->
+      <section id="food-quality" data-reveal-section class="food-quality-section position-relative overflow-hidden bg-dark py-5">
+        <!-- Ảnh nền lượn sóng màu cam -->
+        <img src="./img/10.png" alt="" aria-hidden="true" loading="lazy" class="food-quality-wave">
+
+        <div class="container position-relative z-2">
+          <div class="row">
+            <div class="col-md-6 col-lg-5 text-white food-quality-text reveal-from-left">
+              <h2 class="fw-bold mb-3 fs-1">
+                Chất Lượng Bữa Sáng
+                <span class="subtitle-en fs-5 text-light opacity-75">Our Food Quality</span>
+              </h2>
+              <p class="mb-4 fs-5">
+                 Mỗi món ăn tại quán đều được chọn lọc từ nguyên liệu tươi sạch đầu ngày: nước dùng phở ninh xương từ rạng sáng, bánh cuốn tráng nóng mỏng mịn và cà phê rang xay pha phin đậm vị. Mọi tùy biến khẩu vị đều được bếp chuẩn bị chuẩn xác.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 ảnh món Việt tách nền định vị theo bố cục gốc (xếp gọn trên mobile) -->
+        <div class="d-flex flex-wrap justify-content-center gap-3 px-3 mt-4 d-md-block">
+          <img src="./img/ca_phe_sua.jpg" alt="Cà Phê Sữa" loading="lazy" class="img-fluid fq-img-ca-phe-sua reveal-from-right reveal-delay-1">
+          <img src="./img/pho_bo.jpg" alt="Phở Bò Tái Nạm" loading="lazy" class="img-fluid fq-img-pho-bo reveal-from-right reveal-delay-3">
+          <img src="./img/banh_cuon.jpg" alt="Bánh Cuốn Nóng Nhân Thịt" loading="lazy" class="img-fluid fq-img-banh-cuon reveal-from-left reveal-delay-2">
+        </div>
+      </section>
+      <!-- End Our Food Quality -->
+
+      <!-- Our Food Gallery -->
+      <section id="gallery" class="text-light py-5 overflow-hidden" data-reveal-section>
+        <div class="container">
+          <div class="text-center mb-4 reveal-from-up">
+            <h2 class="fw-bold mb-1">
+              Thư Viện Ẩm Thực
+              <span class="subtitle-en fs-6">Our Food Gallery</span>
+            </h2>
+            <p class="text-white-50 mb-0">6 món ăn sáng và thức uống được yêu thích nhất tại Bếp Sáng Việt</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-4 col-md-6 reveal-from-left reveal-delay-1">
+              <a href="./menus.html?dish=pho_bo" class="home-gallery-item text-decoration-none">
+                <img src="./img/pho_bo.jpg" alt="Phở Bò Tái Nạm" loading="lazy" class="img-fluid w-100 dish-img-contain" style="aspect-ratio: 4 / 3;">
+                <div class="home-gallery-caption">
+                  <span class="fw-bold text-warning">Phở Bò Tái Nạm</span>
+                  <span class="small text-light text-nowrap">Đặt món →</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal-from-up reveal-delay-2">
+              <a href="./menus.html?dish=bun_bo" class="home-gallery-item text-decoration-none">
+                <img src="./img/bun_bo.jpg" alt="Bún Bò Huế" loading="lazy" class="img-fluid w-100 dish-img-contain" style="aspect-ratio: 4 / 3;">
+                <div class="home-gallery-caption">
+                  <span class="fw-bold text-warning">Bún Bò Huế</span>
+                  <span class="small text-light text-nowrap">Đặt món →</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal-from-right reveal-delay-3">
+              <a href="./menus.html?dish=bo_ne" class="home-gallery-item text-decoration-none">
+                <img src="./img/bo_ne.jpg" alt="Bánh Mì Chảo Bò Né" loading="lazy" class="img-fluid w-100 dish-img-contain" style="aspect-ratio: 4 / 3;">
+                <div class="home-gallery-caption">
+                  <span class="fw-bold text-warning">Bánh Mì Chảo Bò Né</span>
+                  <span class="small text-light text-nowrap">Đặt món →</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal-from-left reveal-delay-2">
+              <a href="./menus.html?dish=banh_cuon" class="home-gallery-item text-decoration-none">
+                <img src="./img/banh_cuon.jpg" alt="Bánh Cuốn Nóng Nhân Thịt" loading="lazy" class="img-fluid w-100 dish-img-contain" style="aspect-ratio: 4 / 3;">
+                <div class="home-gallery-caption">
+                  <span class="fw-bold text-warning">Bánh Cuốn Nóng Nhân Thịt</span>
+                  <span class="small text-light text-nowrap">Đặt món →</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal-from-up reveal-delay-3">
+              <a href="./menus.html?dish=com_tam" class="home-gallery-item text-decoration-none">
+                <img src="./img/com_tam.jpg" alt="Cơm Tấm Sườn Bì Chả" loading="lazy" class="img-fluid w-100 dish-img-contain" style="aspect-ratio: 4 / 3;">
+                <div class="home-gallery-caption">
+                  <span class="fw-bold text-warning">Cơm Tấm Sườn Bì Chả</span>
+                  <span class="small text-light text-nowrap">Đặt món →</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal-from-right reveal-delay-4">
+              <a href="./menus.html?dish=ca_phe_sua" class="home-gallery-item text-decoration-none">
+                <img src="./img/ca_phe_sua.jpg" alt="Cà Phê Sữa Đá" loading="lazy" class="img-fluid w-100 dish-img-contain" style="aspect-ratio: 4 / 3;">
+                <div class="home-gallery-caption">
+                  <span class="fw-bold text-warning">Cà Phê Sữa Đá</span>
+                  <span class="small text-light text-nowrap">Đặt món →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="text-center mt-4 reveal-from-up reveal-delay-4">
+            <a href="./gallery.html" class="btn btn-outline-warning fw-semibold px-4 py-2">
+              <i class="fa-regular fa-images me-2"></i>Xem toàn bộ thư viện
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- End Our Food Gallery -->
+
+      <!-- Enjoy Our Food -->
+      <section class="overflow-hidden" data-reveal-section>
+        <div class="card text-white border-0 rounded-0">
+          <img src="./img/18.png" loading="lazy" class="card-img rounded-0" alt="Bàn ăn sáng Việt">
+
+          <div class="card-img-overlay d-flex justify-content-center align-items-center p-3">
+            <div class="col-11 col-sm-10 col-md-9 col-lg-7 col-xl-6 card text-white border-0 bg-black reveal-from-up">
+              <img src="./img/17.png" loading="lazy" class="card-img" alt="Khung viền cam">
+
+              <div class="card-img-overlay d-flex flex-column justify-content-center align-items-center text-center p-3 p-sm-4 p-md-5">
+                <h2 class="fw-bold enjoy-food-title reveal-from-up reveal-delay-1">
+                  Đặt Trước Khung 15 Phút
+                  <span class="subtitle-en fs-6">Smart 15-Minute Kitchen Slots</span>
+                </h2>
+                <p class="mb-0 enjoy-food-text reveal-from-up reveal-delay-2">
+                  Hệ thống tự động cân bằng tải giữa quầy Bếp và Pha chế trong khung giờ 06:30 – 11:00. Bạn đến đúng giờ hẹn, quét QR check-in và dùng bữa nóng hổi ngay lập tức.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- End Enjoy Our Food -->
+
+      <!-- Our Menu (3 signature items) -->
+      <section class="py-5 bg-dark text-light overflow-hidden" data-reveal-section>
+        <div class="container">
+          <div class="text-center mb-5 reveal-from-up">
+            <h2 class="fw-bold mb-1">
+              Món Sáng Tiêu Biểu
+              <span class="subtitle-en fs-6">Signature Menu</span>
+            </h2>
+            <p class="text-white-50 mb-0">3 món được đặt nhiều nhất mỗi sáng tại Food Lover — Bếp Sáng Việt</p>
+          </div>
+
+          <div class="row g-4">
+            <!-- Món 1: Phở Bò -->
+            <div class="col-lg-4 col-md-6 reveal-from-left reveal-delay-1">
+              <article class="card h-100 bg-dark border border-secondary border-opacity-25 menu-signature-card">
+                <img src="./img/pho_bo.jpg" loading="lazy" class="card-img-top dish-img-contain" alt="Phở Bò Tái Nạm"
+                     style="height: 300px; width: 100%;">
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center small text-white-50 mb-2">
+                    <span class="station-badge station-kitchen"><i class="fa-solid fa-fire-burner"></i>Bếp</span>
+                    <span><i class="fa-regular fa-clock text-warning me-1"></i>~6 phút</span>
+                  </div>
+                  <h3 class="card-title text-warning fw-bold fs-5 mb-1">
+                    PHỞ BÒ TÁI NẠM
+                    <span class="subtitle-en">Traditional Beef Pho</span>
+                  </h3>
+                  <p class="card-text small flex-grow-1 text-white-50 mt-2">
+                    Nước dùng xương bò hầm 12 giờ thơm mùi hồi quế, thịt tái nạm mềm ngọt và bánh phở dai.
+                  </p>
+                  <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                    <span class="text-warning fw-bold fs-5">55.000đ</span>
+                    <a href="./menus.html?dish=pho_bo" class="btn btn-outline-warning btn-sm fw-semibold">Chọn món</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Món 2: Bò Né -->
+            <div class="col-lg-4 col-md-6 reveal-from-up reveal-delay-2">
+              <article class="card h-100 bg-dark border border-secondary border-opacity-25 menu-signature-card">
+                <img src="./img/bo_ne.jpg" loading="lazy" class="card-img-top dish-img-contain" alt="Bánh Mì Chảo Bò Né"
+                     style="height: 300px; width: 100%;">
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center small text-white-50 mb-2">
+                    <span class="station-badge station-kitchen"><i class="fa-solid fa-fire-burner"></i>Bếp</span>
+                    <span><i class="fa-regular fa-clock text-warning me-1"></i>~8 phút</span>
+                  </div>
+                  <h3 class="card-title text-warning fw-bold fs-5 mb-1">
+                    BÁNH MÌ CHẢO BÒ NÉ
+                    <span class="subtitle-en">Sizzling Beef &amp; Egg Skillet</span>
+                  </h3>
+                  <p class="card-text small flex-grow-1 text-white-50 mt-2">
+                    Bò ướp tiêu đen áp chảo xèo xèo, trứng ốp la lòng đào, pate béo ngậy ăn kèm bánh mì nóng giòn.
+                  </p>
+                  <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                    <span class="text-warning fw-bold fs-5">59.000đ</span>
+                    <a href="./menus.html?dish=bo_ne" class="btn btn-outline-warning btn-sm fw-semibold">Chọn món</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Món 3: Cà Phê Sữa Đá -->
+            <div class="col-lg-4 col-md-6 reveal-from-right reveal-delay-3">
+              <article class="card h-100 bg-dark border border-secondary border-opacity-25 menu-signature-card">
+                <img src="./img/ca_phe_sua.jpg" loading="lazy" class="card-img-top dish-img-contain" alt="Cà Phê Sữa Đá"
+                     style="height: 300px; width: 100%;">
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center small text-white-50 mb-2">
+                    <span class="station-badge station-barista"><i class="fa-solid fa-mug-hot"></i>Barista</span>
+                    <span><i class="fa-regular fa-clock text-warning me-1"></i>~3 phút</span>
+                  </div>
+                  <h3 class="card-title text-warning fw-bold fs-5 mb-1">
+                    CÀ PHÊ SỮA ĐÁ
+                    <span class="subtitle-en">Vietnamese Iced Milk Coffee</span>
+                  </h3>
+                  <p class="card-text small flex-grow-1 text-white-50 mt-2">
+                    Cà phê Robusta pha phin đậm vị hòa quyện sữa đặc béo ngọt và đá viên mát lạnh.
+                  </p>
+                  <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                    <span class="text-warning fw-bold fs-5">29.000đ</span>
+                    <a href="./menus.html?dish=ca_phe_sua" class="btn btn-outline-warning btn-sm fw-semibold">Chọn món</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="text-center mt-5 reveal-from-up reveal-delay-4">
+            <a href="./menus.html" class="btn btn-warning fw-bold px-4 py-2">
+              <i class="fa-solid fa-utensils me-2"></i>Xem toàn bộ 20 món
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- End Our Menu -->
+
+      <!-- Enjoy Best Meal (Morning Combo Special) -->
+      <section class="p-0 position-relative overflow-x-clip" data-reveal-section>
+        <div class="card bg-transparent border-0 rounded-0 text-white">
+          <img src="./img/23.png" loading="lazy" class="card-img rounded-0" alt="Nền màu cam Morning Combo">
+
+          <div class="card-img-overlay p-3 p-sm-4 p-md-5 d-flex align-items-center">
+            <div class="container enjoy-combo-container">
+              <div class="row align-items-center">
+                <!-- Desktop -->
+                <div class="col-md-6 d-none d-md-flex justify-content-md-end pe-md-4 pe-lg-5 mb-3 mb-md-0 reveal-from-left">
+                  <div class="enjoy-combo-visual">
+                    <img src="./img/bun_rieu.jpg" alt="Bún Riêu Cua Đồng"
+                         loading="lazy"
+                         class="img-fluid enjoy-meal-img enjoy-meal-img-desktop">
+                    <img src="./img/ca_phe_sua.jpg" alt="Cà Phê Sữa Đá"
+                         loading="lazy"
+                         class="img-fluid enjoy-meal-img enjoy-meal-drink-desktop">
+                  </div>
+                </div>
+                <div class="col-md-6 text-center text-md-start d-none d-md-block reveal-from-right reveal-delay-1">
+                  <div class="ps-md-1 ps-lg-2" style="margin-top: -40px;">
+                    <span class="badge bg-dark text-warning mb-2 px-3 py-2">06:30 – 11:00 HẰNG NGÀY</span>
+                    <h2 class="fw-bold mb-2 enjoy-combo-title enjoy-combo-title-desktop">
+                      Morning Combo Special
+                    </h2>
+                    <p class="lead mb-3 enjoy-combo-desc">
+                      Tự động <strong>giảm 15.000đ</strong> cho mỗi cặp gồm 1 món ăn + 1 đồ uống khi thêm vào giỏ hàng.
+                    </p>
+                    <a href="./menus.html" class="btn btn-combo-cta fw-bold px-4 py-2">Ghép Combo Ngay</a>
+                  </div>
+                </div>
+
+                <!-- Mobile -->
+                <div class="d-flex d-md-none align-items-center w-100">
+                  <div class="col-5 pe-2 reveal-from-left">
+                    <div class="enjoy-combo-visual w-100" style="margin-top: -12px;">
+                      <img src="./img/bun_rieu.jpg" alt="Bún Riêu Cua Đồng"
+                           loading="lazy"
+                           class="img-fluid w-100 enjoy-meal-img">
+                      <img src="./img/ca_phe_sua.jpg" alt="Cà Phê Sữa Đá"
+                           loading="lazy"
+                           class="img-fluid enjoy-meal-img enjoy-meal-drink-mobile">
+                    </div>
+                  </div>
+                  <div class="col-7 ps-2 text-start reveal-from-right reveal-delay-1">
+                    <h2 class="fw-bold mb-1 enjoy-combo-title" style="font-size: 1.15rem;">Morning Combo Special</h2>
+                    <p class="mb-2 enjoy-combo-desc" style="font-size: 0.85rem;">
+                      06:30 – 11:00: Tự động <strong>giảm 15.000đ</strong> mỗi cặp 1 món ăn + 1 đồ uống.
+                    </p>
+                    <a href="./menus.html" class="btn btn-combo-cta btn-sm fw-bold">Ghép ngay</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- End Enjoy Best Meal -->
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+    <!-- End footer -->
+
+    <script src="./js/customer-data.js"></script>
+    <script src="./js/layout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+    <script>
+      (function () {
+        const data = window.FoodLoverData;
+        const form = document.getElementById('heroQuickBookingForm');
+        const slotSelect = document.getElementById('heroTimeSlot');
+        const slotHint = document.getElementById('heroSlotHint');
+        if (!data || !form || !slotSelect) return;
+
+        const draft = data.getBookingDraft();
+        const savedOrderRadio = document.querySelector(`input[name="heroOrderType"][value="${draft.orderType}"]`);
+        if (savedOrderRadio) savedOrderRadio.checked = true;
+
+        const slots = data.getTimeSlotsWithStatus();
+        slotSelect.innerHTML = slots
+          .map((slot) => {
+            const isFull = slot.status === 'full';
+            const peakTag = slot.isPeak ? ' 🔥 Cao điểm' : '';
+            const statusText = isFull
+              ? ' — Đã đầy'
+              : slot.status === 'limited'
+                ? ' — Sắp đầy'
+                : ' — Còn chỗ';
+            return `<option value="${slot.time}" ${isFull ? 'disabled' : ''}>${slot.label}${peakTag}${statusText}</option>`;
+          })
+          .join('');
+
+        // Pre-select draft slot if still available, else first available slot
+        const preferred = slots.find((s) => s.time === draft.slotTime && s.status !== 'full');
+        const fallback = slots.find((s) => s.status !== 'full');
+        if (preferred) {
+          slotSelect.value = preferred.time;
+        } else if (fallback) {
+          slotSelect.value = fallback.time;
+        }
+
+        function updateHint() {
+          const selected = slots.find((s) => s.time === slotSelect.value);
+          if (!selected || !slotHint) return;
+          if (selected.isPeak) {
+            slotHint.innerHTML = '<i class="fa-solid fa-fire text-warning me-1"></i>Khung giờ siêu cao điểm (07:00–08:45): cần đặt cọc 30% để đảm bảo suất bếp.';
+          } else {
+            slotHint.innerHTML = '<i class="fa-solid fa-circle-check text-success me-1"></i>Khung giờ thường: miễn cọc với đơn &lt; 150.000đ và nhóm &lt; 4 khách.';
+          }
+        }
+
+        slotSelect.addEventListener('change', updateHint);
+        updateHint();
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const checkedType = document.querySelector('input[name="heroOrderType"]:checked');
+          const orderType = checkedType ? checkedType.value : 'dine-in';
+          const slotTime = slotSelect.value;
+          data.saveBookingDraft({ orderType, slotTime });
+          window.location.href = './menus.html';
+        });
+      })();
+
+      // Hero Banner clean transparent image transition (every 5s across 20 MENU_ITEMS)
+      (function () {
+        const data = window.FoodLoverData;
+        const imgA = document.getElementById('heroImgA');
+        const imgB = document.getElementById('heroImgB');
+        if (!data || !imgA || !imgB || !Array.isArray(data.MENU_ITEMS) || data.MENU_ITEMS.length < 2) return;
+
+        const INTERVAL_MS = 5000;
+        const items = data.MENU_ITEMS;
+        let currentIndex = 0;
+        let activeImg = imgA;
+        let nextImg = imgB;
+        let timerId = null;
+
+        function preloadImage(src) {
+          if (typeof Image === 'undefined' || !src) return;
+          const loader = new Image();
+          loader.src = src;
+        }
+
+        function stopTimer() {
+          if (timerId !== null) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        function stepNext() {
+          const upcomingIndex = (currentIndex + 1) % items.length;
+          const upcoming = items[upcomingIndex];
+          const leaving = activeImg;
+          const entering = nextImg;
+
+          // Prepare outgoing image
+          leaving.classList.remove('is-current', 'is-entering', 'is-leaving');
+          void leaving.offsetWidth;
+          leaving.classList.add('is-leaving');
+          leaving.setAttribute('aria-hidden', 'true');
+
+          // Prepare incoming image
+          entering.src = upcoming.image;
+          entering.alt = `${upcoming.nameVi} — ${upcoming.nameEn}`;
+          entering.removeAttribute('aria-hidden');
+          entering.classList.remove('is-current', 'is-leaving', 'is-entering');
+          void entering.offsetWidth;
+          entering.classList.add('is-entering');
+
+          // Swap references
+          activeImg = entering;
+          nextImg = leaving;
+          currentIndex = upcomingIndex;
+
+          // Preload the image after next
+          const prefetch = items[(currentIndex + 1) % items.length];
+          if (prefetch && prefetch.image) preloadImage(prefetch.image);
+        }
+
+        function startTimer() {
+          stopTimer();
+          if (document.hidden) return;
+          timerId = setInterval(stepNext, INTERVAL_MS);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            stopTimer();
+          } else {
+            startTimer();
+          }
+        });
+
+        // Preload slide 1 immediately (pho_bo is slide 0)
+        if (items[1] && items[1].image) preloadImage(items[1].image);
+        startTimer();
+      })();
+    </script>
+  </body>
+</html>

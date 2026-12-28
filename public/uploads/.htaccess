@@ -1,0 +1,5 @@
+# Tương thích PHP-FPM & mod_php (PROJECT_SPEC §9.1 — chặn thực thi mọi tệp kịch bản PHP)
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>

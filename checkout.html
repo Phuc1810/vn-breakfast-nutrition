@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đặt Bàn &amp; Thanh Toán — Food Lover — Bếp Sáng Việt</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body class="bg-dark text-light" data-page="checkout">
+    <!-- Header -->
+    <header id="site-header" class="bg-dark position-relative overflow-hidden">
+      <!-- Page Banner -->
+      <section class="container pt-4 pb-5 text-center position-relative z-2">
+        <h1 class="display-4 text-warning fw-bold mb-2">
+          Chọn Giờ &amp; Đặt Bàn
+          <span class="subtitle-en fs-5 mt-2">Slot Booking &amp; Flexible Deposit Checkout</span>
+        </h1>
+        <p class="lead text-light mx-auto mb-0" style="max-width: 650px;">
+          Chọn khung giờ 15 phút còn suất bếp, kiểm tra tự động ưu đãi Morning Combo và hoàn tất giữ chỗ nhanh chóng.
+        </p>
+      </section>
+    </header>
+    <!-- End Header -->
+
+    <main class="bg-dark py-5">
+      <div class="container">
+        <!-- Empty Cart State -->
+        <section id="emptyCartState" class="d-none text-center py-5 px-3 rounded-4 border border-secondary border-opacity-25 bg-black bg-opacity-25">
+          <i class="fa-solid fa-basket-shopping fs-1 text-warning opacity-50 mb-3 d-block"></i>
+          <h2 class="h4 text-white fw-bold mb-2">Giỏ món của bạn đang trống</h2>
+          <p class="text-white-50 mx-auto mb-4" style="max-width: 480px;">
+            Vui lòng chọn ít nhất 1 món ăn sáng hoặc đồ uống trước khi chọn khung giờ 15 phút và xác nhận giữ chỗ.
+          </p>
+          <a href="./menus.html" class="btn btn-warning fw-bold px-4 py-2">
+            <i class="fa-solid fa-utensils me-2"></i>Quay lại thực đơn
+          </a>
+        </section>
+
+        <!-- Main Checkout Layout -->
+        <form id="checkoutForm" class="row g-4 align-items-start" novalidate>
+          <!-- Validation Alert -->
+          <div class="col-12 d-none" id="checkoutErrorWrap">
+            <div class="alert alert-danger d-flex align-items-center gap-2 mb-0" role="alert">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span id="checkoutErrorText"></span>
+            </div>
+          </div>
+
+          <!-- Left Column: Service Type, 15-min Slots, Customer Form -->
+          <div class="col-lg-7">
+            <!-- Step 1: Service Type -->
+            <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 mb-4">
+              <div class="card-body p-4">
+                <h2 class="h5 text-warning fw-bold mb-3">
+                  <span class="badge bg-warning text-dark me-2">1</span>Hình thức phục vụ
+                  <span class="subtitle-en">Service Type</span>
+                </h2>
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <input type="radio" class="btn-check" name="orderType" id="typeDineIn" value="dine-in" checked>
+                    <label class="btn btn-outline-warning w-100 py-3 fw-semibold text-start px-3 h-100" for="typeDineIn">
+                      <i class="fa-solid fa-chair me-2"></i>Ăn tại chỗ (Dine-in)
+                      <span class="d-block small opacity-75 fw-normal mt-1">Giữ bàn tối đa 15 phút theo giờ hẹn</span>
+                    </label>
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="radio" class="btn-check" name="orderType" id="typeTakeaway" value="takeaway">
+                    <label class="btn btn-outline-warning w-100 py-3 fw-semibold text-start px-3 h-100" for="typeTakeaway">
+                      <i class="fa-solid fa-bag-shopping me-2"></i>Mang đi lấy nhanh (Takeaway)
+                      <span class="d-block small opacity-75 fw-normal mt-1">Tách nước dùng nóng, nhận trong 1 phút</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Dine-in options -->
+                <div id="dineInOptions" class="row g-3 pt-2 border-top border-secondary border-opacity-25">
+                  <div class="col-sm-6">
+                    <label for="guestCountSelect" class="form-label small text-white-50">Số lượng khách</label>
+                    <select id="guestCountSelect" class="form-select bg-dark text-light border-secondary">
+                      <option value="1">1 khách</option>
+                      <option value="2" selected>2 khách</option>
+                      <option value="3">3 khách</option>
+                      <option value="4">4 khách (Nhóm ≥ 4 cần cọc)</option>
+                      <option value="5">5 khách (Nhóm ≥ 4 cần cọc)</option>
+                      <option value="6">6 khách (Nhóm ≥ 4 cần cọc)</option>
+                      <option value="7">7 khách (Nhóm ≥ 4 cần cọc)</option>
+                      <option value="8">8 khách (Nhóm ≥ 4 cần cọc)</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="seatingAreaSelect" class="form-label small text-white-50">Khu vực bàn ưu tiên</label>
+                    <select id="seatingAreaSelect" class="form-select bg-dark text-light border-secondary">
+                      <option value="Trong nhà">Trong nhà (máy lạnh)</option>
+                      <option value="Ban công">Ban công thoáng mát</option>
+                      <option value="Quầy bar">Quầy bar gần Barista</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: 18 Time Slots (15-min Kitchen Throttling) -->
+            <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 mb-4">
+              <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                  <div>
+                    <h2 class="h5 text-warning fw-bold mb-0">
+                      <span class="badge bg-warning text-dark me-2">2</span>Chọn khung giờ 15 phút
+                      <span class="subtitle-en">Kitchen Capacity Slots (06:30 – 10:45)</span>
+                    </h2>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2 small">
+                    <span class="text-success"><i class="fa-solid fa-square me-1"></i>Còn nhiều</span>
+                    <span class="text-warning"><i class="fa-solid fa-square me-1"></i>Sắp đầy</span>
+                    <span class="text-secondary"><i class="fa-solid fa-square me-1"></i>Hết suất</span>
+                  </div>
+                </div>
+
+                <div class="small text-white-50 mb-3">
+                  <i class="fa-solid fa-fire text-warning me-1"></i>Các khung <strong class="text-light">07:00 – 08:45</strong> là giờ siêu cao điểm (bắt buộc cọc 30% để đảm bảo suất bếp).
+                </div>
+
+                <div id="timeSlotsGrid" class="row g-2"></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Customer Info -->
+            <div class="card bg-dark border border-secondary border-opacity-25 rounded-4">
+              <div class="card-body p-4">
+                <h2 class="h5 text-warning fw-bold mb-3">
+                  <span class="badge bg-warning text-dark me-2">3</span>Thông tin người đặt
+                  <span class="subtitle-en">Guest Information</span>
+                </h2>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label for="customerName" class="form-label small text-white-50">Họ và tên <span class="text-danger">*</span></label>
+                    <input type="text" id="customerName" class="form-control bg-dark text-light border-secondary"
+                           placeholder="Ví dụ: Nguyễn Minh An" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="customerPhone" class="form-label small text-white-50">Số điện thoại <span class="text-danger">*</span></label>
+                    <input type="tel" id="customerPhone" class="form-control bg-dark text-light border-secondary"
+                           placeholder="0901 234 567" required>
+                  </div>
+                  <div class="col-12">
+                    <label for="tableNote" class="form-label small text-white-50">Ghi chú bàn / nhận món (không bắt buộc)</label>
+                    <textarea id="tableNote" class="form-control bg-dark text-light border-secondary" rows="2"
+                              placeholder="Ví dụ: ngồi gần ổ cắm điện, mang kèm 2 đôi đũa..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary, Hold Timer & Deposit Rule -->
+          <div class="col-lg-5">
+            <div class="card bg-dark border border-warning border-opacity-50 rounded-4 sticky-lg-top" style="top: 1rem;">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h2 class="h5 text-warning fw-bold mb-0">
+                    Tóm tắt đơn hàng
+                    <span class="subtitle-en">Order Summary</span>
+                  </h2>
+                  <a href="./menus.html" class="small text-warning text-decoration-none">
+                    <i class="fa-solid fa-pen me-1"></i>Sửa món
+                  </a>
+                </div>
+
+                <!-- 5-Minute Temporary Hold Countdown -->
+                <div id="holdTimerBox" class="d-none rounded-3 p-3 mb-3 bg-warning bg-opacity-10 border border-warning border-opacity-50">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <div class="small text-light">
+                      <i class="fa-solid fa-hourglass-half text-warning me-1"></i>Đang giữ tạm khung <strong id="holdSlotLabel" class="text-warning">--:--</strong>
+                    </div>
+                    <span id="holdTimerDisplay" class="badge bg-warning text-dark font-monospace fs-6">05:00</span>
+                  </div>
+                  <div class="small text-white-50 mt-1">Vui lòng hoàn tất xác nhận trước khi hết giờ để tránh mất suất bếp.</div>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="checkoutItemsList" class="mb-3 pe-1" style="max-height: 290px; overflow-y: auto;"></div>
+
+                <!-- Price Breakdown -->
+                <div class="border-top border-secondary border-opacity-25 pt-3 mb-3">
+                  <div class="d-flex justify-content-between small text-white-50 mb-1">
+                    <span>Tạm tính (<span id="summaryItemCount">0</span> món)</span>
+                    <span id="summarySubtotal">0đ</span>
+                  </div>
+                  <div id="summaryComboRow" class="d-none d-flex justify-content-between small text-success fw-semibold mb-1">
+                    <span><i class="fa-solid fa-tag me-1"></i>Morning Combo (<span id="summaryComboPairs">0</span> cặp)</span>
+                    <span id="summaryComboDiscount">−0đ</span>
+                  </div>
+                  <div class="d-flex justify-content-between small text-white-50 mb-2">
+                    <span>Thời gian chuẩn bị dự kiến</span>
+                    <span id="summaryPrepTime" class="text-light">~0 phút</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-baseline fw-bold fs-5 text-white border-top border-secondary border-opacity-25 pt-2">
+                    <span>Tổng cộng</span>
+                    <span id="summaryTotal" class="text-warning">0đ</span>
+                  </div>
+                </div>
+
+                <!-- Dynamic Deposit Policy Box -->
+                <div id="depositPolicyBox" class="rounded-3 p-3 mb-3"></div>
+
+                <!-- Optional Prepay Toggle (when deposit is NOT required) -->
+                <div id="optionalPrepayWrap" class="d-none form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="optionalPrepayCheck">
+                  <label class="form-check-label small text-light" for="optionalPrepayCheck">
+                    Thanh toán trước qua QR để đến lấy nhanh 1 phút
+                  </label>
+                </div>
+
+                <!-- Deposit / Full Payment Choice (when deposit IS required) -->
+                <div id="paymentChoiceWrap" class="d-none mb-3">
+                  <div class="small text-white-50 mb-2">Chọn mức thanh toán trước:</div>
+                  <div class="d-flex gap-2">
+                    <div class="form-check flex-fill border border-secondary border-opacity-50 rounded-3 p-2 ps-4">
+                      <input class="form-check-input" type="radio" name="payMode" id="payDeposit30" value="deposit_30" checked>
+                      <label class="form-check-label small w-100" for="payDeposit30">
+                        <strong class="text-warning d-block">Đặt cọc 30%</strong>
+                        <span id="payDepositAmount" class="text-white-50">0đ</span>
+                      </label>
+                    </div>
+                    <div class="form-check flex-fill border border-secondary border-opacity-50 rounded-3 p-2 ps-4">
+                      <input class="form-check-input" type="radio" name="payMode" id="payFull100" value="full_100">
+                      <label class="form-check-label small w-100" for="payFull100">
+                        <strong class="text-success d-block">Thanh toán 100%</strong>
+                        <span id="payFullAmount" class="text-white-50">0đ</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Simulated QR Transfer Box -->
+                <div id="qrPaymentBox" class="d-none rounded-3 p-3 mb-3 bg-white text-dark text-center">
+                  <div class="small fw-bold text-uppercase mb-2">Mã QR VietQR / MoMo (Mô phỏng)</div>
+                  <!-- Inline SVG QR Pattern so it works offline without broken images -->
+                  <svg width="144" height="144" viewBox="0 0 120 120" class="mx-auto d-block border border-dark rounded p-1 bg-white mb-2" role="img" aria-label="Mã QR chuyển khoản mô phỏng">
+                    <rect width="120" height="120" fill="#ffffff"/>
+                    <rect x="6" y="6" width="32" height="32" fill="#111"/>
+                    <rect x="12" y="12" width="20" height="20" fill="#fff"/>
+                    <rect x="16" y="16" width="12" height="12" fill="#111"/>
+                    <rect x="82" y="6" width="32" height="32" fill="#111"/>
+                    <rect x="88" y="12" width="20" height="20" fill="#fff"/>
+                    <rect x="92" y="16" width="12" height="12" fill="#111"/>
+                    <rect x="6" y="82" width="32" height="32" fill="#111"/>
+                    <rect x="12" y="88" width="20" height="20" fill="#fff"/>
+                    <rect x="16" y="92" width="12" height="12" fill="#111"/>
+                    <rect x="46" y="10" width="8" height="8" fill="#111"/>
+                    <rect x="62" y="10" width="8" height="8" fill="#111"/>
+                    <rect x="54" y="22" width="12" height="8" fill="#111"/>
+                    <rect x="46" y="38" width="8" height="14" fill="#111"/>
+                    <rect x="62" y="42" width="14" height="8" fill="#111"/>
+                    <rect x="86" y="48" width="10" height="10" fill="#111"/>
+                    <rect x="102" y="48" width="12" height="8" fill="#111"/>
+                    <rect x="10" y="48" width="12" height="8" fill="#111"/>
+                    <rect x="28" y="54" width="10" height="12" fill="#111"/>
+                    <rect x="48" y="60" width="12" height="12" fill="#111"/>
+                    <rect x="68" y="62" width="10" height="10" fill="#111"/>
+                    <rect x="88" y="68" width="8" height="12" fill="#111"/>
+                    <rect x="102" y="66" width="12" height="12" fill="#111"/>
+                    <rect x="46" y="84" width="10" height="10" fill="#111"/>
+                    <rect x="62" y="88" width="14" height="8" fill="#111"/>
+                    <rect x="84" y="88" width="10" height="10" fill="#111"/>
+                    <rect x="100" y="92" width="14" height="18" fill="#111"/>
+                    <rect x="54" y="102" width="22" height="10" fill="#111"/>
+                  </svg>
+                  <div class="small">Chủ TK: <strong>FOOD LOVER BEP SANG VIET</strong></div>
+                  <div class="small">Số tiền cần chuyển: <strong id="qrAmountText" class="text-danger">0đ</strong></div>
+                  <div class="small text-muted">Nội dung: <code>FL-BEPSANG</code></div>
+                </div>
+
+                <div class="d-grid">
+                  <button type="submit" id="confirmOrderBtn" class="btn btn-warning btn-lg fw-bold py-3">
+                    <i class="fa-regular fa-circle-check me-2"></i>Xác nhận giữ chỗ ngay
+                  </button>
+                </div>
+                <p class="small text-white-50 text-center mt-2 mb-0">
+                  <i class="fa-solid fa-shield-halved text-warning me-1"></i>Bàn ăn tại chỗ được giữ tối đa 15 phút tính từ giờ hẹn.
+                </p>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer"></footer>
+    <!-- End footer -->
+
+    <script src="./js/customer-data.js"></script>
+    <script src="./js/layout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+    <script>
+      (function () {
+        const data = window.FoodLoverData;
+        if (!data) return;
+
+        const HOLD_SECONDS = 5 * 60;
+        const slots = data.getTimeSlotsWithStatus();
+        const state = {
+          orderType: 'dine-in',
+          guests: 2,
+          seatingArea: 'Trong nhà',
+          selectedSlot: null,
+          payMode: 'deposit_30',
+          optionalPrepay: false,
+          secondsLeft: HOLD_SECONDS,
+          timerId: null,
+        };
+
+        function escapeHtml(value) {
+          return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function formatCountdown(sec) {
+          const safe = Math.max(0, Math.floor(sec));
+          const m = String(Math.floor(safe / 60)).padStart(2, '0');
+          const s = String(safe % 60).padStart(2, '0');
+          return `${m}:${s}`;
+        }
+
+        function showError(msg) {
+          const wrap = document.getElementById('checkoutErrorWrap');
+          const text = document.getElementById('checkoutErrorText');
+          if (!wrap || !text) return;
+          text.textContent = msg;
+          wrap.classList.remove('d-none');
+        }
+
+        function clearError() {
+          const wrap = document.getElementById('checkoutErrorWrap');
+          if (wrap) wrap.classList.add('d-none');
+        }
+
+        function stopHoldTimer() {
+          if (state.timerId !== null) {
+            clearInterval(state.timerId);
+            state.timerId = null;
+          }
+        }
+
+        function updateTimerDisplay() {
+          const el = document.getElementById('holdTimerDisplay');
+          if (el) el.textContent = formatCountdown(state.secondsLeft);
+        }
+
+        function startHoldTimer() {
+          stopHoldTimer();
+          const box = document.getElementById('holdTimerBox');
+          const label = document.getElementById('holdSlotLabel');
+          if (!state.selectedSlot) {
+            if (box) box.classList.add('d-none');
+            return;
+          }
+          state.secondsLeft = HOLD_SECONDS;
+          if (label) label.textContent = state.selectedSlot.label;
+          if (box) box.classList.remove('d-none');
+          updateTimerDisplay();
+
+          state.timerId = setInterval(() => {
+            state.secondsLeft -= 1;
+            updateTimerDisplay();
+            if (state.secondsLeft <= 0) {
+              stopHoldTimer();
+              state.selectedSlot = null;
+              renderTimeSlots();
+              updateDepositUI();
+              if (box) box.classList.add('d-none');
+              showError('Đã hết 5 phút giữ chỗ tạm. Vui lòng chọn lại khung giờ còn trống.');
+            }
+          }, 1000);
+        }
+
+        function getEffectiveGuests() {
+          return state.orderType === 'takeaway' ? 1 : state.guests;
+        }
+
+        function renderTimeSlots() {
+          const grid = document.getElementById('timeSlotsGrid');
+          if (!grid) return;
+          grid.innerHTML = slots
+            .map((slot) => {
+              const isFull = slot.status === 'full';
+              const isSelected = Boolean(state.selectedSlot && state.selectedSlot.time === slot.time);
+              const statusCls = slot.status === 'full'
+                ? 'slot-full'
+                : slot.status === 'limited'
+                  ? 'slot-limited'
+                  : 'slot-available';
+              const statusLabel = isFull
+                ? 'Hết suất bếp'
+                : slot.status === 'limited'
+                  ? `Sắp đầy (${slot.kitchenRemaining} bếp)`
+                  : `Còn ${slot.kitchenRemaining} suất`;
+              const peakIcon = slot.isPeak ? '<span title="Siêu cao điểm">🔥</span> ' : '';
+              return `
+                <div class="col-6 col-sm-4 col-md-3">
+                  <button type="button"
+                          class="slot-btn ${statusCls} ${isSelected ? 'active slot-selected' : ''}"
+                          data-slot-time="${slot.time}"
+                          ${isFull ? 'disabled' : ''}>
+                    <div class="fw-bold small">${peakIcon}${slot.time}</div>
+                    <div style="font-size: 0.7rem;" class="opacity-75">${statusLabel}</div>
+                  </button>
+                </div>
+              `;
+            })
+            .join('');
+        }
+
+        function renderOrderSummary() {
+          const cart = data.getCart();
+          const emptyEl = document.getElementById('emptyCartState');
+          const formEl = document.getElementById('checkoutForm');
+          if (!cart.length) {
+            stopHoldTimer();
+            if (emptyEl) emptyEl.classList.remove('d-none');
+            if (formEl) formEl.classList.add('d-none');
+            return false;
+          }
+          if (emptyEl) emptyEl.classList.add('d-none');
+          if (formEl) formEl.classList.remove('d-none');
+
+          const summary = data.calculateCartSummary(cart);
+          const listEl = document.getElementById('checkoutItemsList');
+          if (listEl) {
+            listEl.innerHTML = cart
+              .map((item) => {
+                const modExtra = data.getModifiersPrice(item.modifiers);
+                const lineTotal = (Number(item.price) + modExtra) * Number(item.quantity);
+                const mods = Array.isArray(item.modifiers) && item.modifiers.length
+                  ? item.modifiers.map((m) => escapeHtml(m.labelVi)).join(', ')
+                  : '';
+                return `
+                  <div class="d-flex align-items-start gap-2 mb-2 pb-2 border-bottom border-secondary border-opacity-25">
+                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.nameVi)}"
+                         loading="lazy"
+                         class="rounded flex-shrink-0" style="width: 48px; height: 48px; object-fit: cover;">
+                    <div class="flex-grow-1 min-w-0">
+                      <div class="d-flex justify-content-between gap-2 small">
+                        <span class="fw-semibold text-warning">${item.quantity}× ${escapeHtml(item.nameVi)}</span>
+                        <span class="fw-bold text-white text-nowrap">${data.formatVND(lineTotal)}</span>
+                      </div>
+                      ${mods ? `<div class="text-white-50" style="font-size: 0.72rem;">${mods}</div>` : ''}
+                      ${item.note ? `<div class="text-info fst-italic" style="font-size: 0.72rem;">Ghi chú: ${escapeHtml(item.note)}</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+          }
+
+          document.getElementById('summaryItemCount').textContent = String(summary.itemCount);
+          document.getElementById('summarySubtotal').textContent = data.formatVND(summary.subtotal);
+          document.getElementById('summaryPrepTime').textContent = `~${summary.maxPrepTime} phút`;
+          document.getElementById('summaryTotal').textContent = data.formatVND(summary.total);
+
+          const comboRow = document.getElementById('summaryComboRow');
+          if (comboRow) {
+            comboRow.classList.toggle('d-none', summary.comboPairs <= 0);
+            document.getElementById('summaryComboPairs').textContent = String(summary.comboPairs);
+            document.getElementById('summaryComboDiscount').textContent = `−${data.formatVND(summary.comboDiscount)}`;
+          }
+          return true;
+        }
+
+        function updateDepositUI() {
+          const cart = data.getCart();
+          const summary = data.calculateCartSummary(cart);
+          const guests = getEffectiveGuests();
+          const deposit = data.getDepositDetails({
+            slot: state.selectedSlot,
+            total: summary.total,
+            guests,
+          });
+
+          const policyBox = document.getElementById('depositPolicyBox');
+          const optWrap = document.getElementById('optionalPrepayWrap');
+          const payChoiceWrap = document.getElementById('paymentChoiceWrap');
+          const qrBox = document.getElementById('qrPaymentBox');
+          const qrAmountText = document.getElementById('qrAmountText');
+          const confirmBtn = document.getElementById('confirmOrderBtn');
+
+          if (deposit.required) {
+            if (policyBox) {
+              policyBox.className = 'rounded-3 p-3 mb-3 bg-warning bg-opacity-10 border border-warning';
+              policyBox.innerHTML = `
+                <div class="fw-bold text-warning small mb-1">
+                  <i class="fa-solid fa-triangle-exclamation me-1"></i>Bắt buộc đặt cọc 30% hoặc thanh toán trước qua QR
+                </div>
+                <ul class="small text-light mb-0 ps-3">
+                  ${deposit.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+                </ul>
+              `;
+            }
+            if (optWrap) optWrap.classList.add('d-none');
+            if (payChoiceWrap) payChoiceWrap.classList.remove('d-none');
+            document.getElementById('payDepositAmount').textContent = data.formatVND(deposit.depositAmount);
+            document.getElementById('payFullAmount').textContent = data.formatVND(summary.total);
+
+            const amountDue = state.payMode === 'full_100' ? summary.total : deposit.depositAmount;
+            if (qrBox) qrBox.classList.remove('d-none');
+            if (qrAmountText) qrAmountText.textContent = data.formatVND(amountDue);
+            if (confirmBtn) {
+              confirmBtn.innerHTML = '<i class="fa-solid fa-qrcode me-2"></i>Tôi đã chuyển khoản — Xác nhận giữ chỗ';
+            }
+          } else {
+            if (policyBox) {
+              policyBox.className = 'rounded-3 p-3 mb-3 bg-success bg-opacity-10 border border-success';
+              policyBox.innerHTML = `
+                <div class="fw-bold text-success small mb-1">
+                  <i class="fa-solid fa-circle-check me-1"></i>Miễn đặt cọc — Xác nhận giữ chỗ ngay
+                </div>
+                <div class="small text-light">Khung giờ thường, đơn dưới 150.000đ và nhóm dưới 4 khách.</div>
+              `;
+            }
+            if (optWrap) optWrap.classList.remove('d-none');
+            if (payChoiceWrap) payChoiceWrap.classList.add('d-none');
+            if (qrBox) qrBox.classList.toggle('d-none', !state.optionalPrepay);
+            if (qrAmountText) qrAmountText.textContent = data.formatVND(summary.total);
+            if (confirmBtn) {
+              confirmBtn.innerHTML = state.optionalPrepay
+                ? '<i class="fa-solid fa-qrcode me-2"></i>Tôi đã chuyển khoản — Xác nhận giữ chỗ'
+                : '<i class="fa-regular fa-circle-check me-2"></i>Xác nhận giữ chỗ ngay';
+            }
+          }
+          return deposit;
+        }
+
+        function syncDineInVisibility() {
+          const wrap = document.getElementById('dineInOptions');
+          if (wrap) wrap.classList.toggle('d-none', state.orderType === 'takeaway');
+        }
+
+        // Load draft & saved profile
+        const draft = data.getBookingDraft();
+        if (draft) {
+          if (draft.orderType === 'takeaway') {
+            state.orderType = 'takeaway';
+            const r = document.getElementById('typeTakeaway');
+            if (r) r.checked = true;
+          }
+          if (draft.guests) {
+            state.guests = Math.min(8, Math.max(1, Number(draft.guests) || 2));
+            const gs = document.getElementById('guestCountSelect');
+            if (gs) gs.value = String(state.guests);
+          }
+          if (draft.slotTime) {
+            const found = slots.find((s) => s.time === draft.slotTime && s.status !== 'full');
+            if (found) state.selectedSlot = found;
+          }
+        }
+
+        const profile = data.getUserProfile();
+        if (profile) {
+          const nameInput = document.getElementById('customerName');
+          const phoneInput = document.getElementById('customerPhone');
+          if (nameInput && !nameInput.value) nameInput.value = profile.name || '';
+          if (phoneInput && !phoneInput.value) phoneInput.value = profile.phone || '';
+        }
+
+        // Events
+        document.querySelectorAll('input[name="orderType"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            if (!radio.checked) return;
+            state.orderType = radio.value;
+            data.saveBookingDraft({ orderType: state.orderType });
+            syncDineInVisibility();
+            updateDepositUI();
+          });
+        });
+
+        const guestSelect = document.getElementById('guestCountSelect');
+        if (guestSelect) {
+          guestSelect.addEventListener('change', () => {
+            state.guests = Number(guestSelect.value) || 2;
+            data.saveBookingDraft({ guests: state.guests });
+            updateDepositUI();
+          });
+        }
+
+        const areaSelect = document.getElementById('seatingAreaSelect');
+        if (areaSelect) {
+          areaSelect.addEventListener('change', () => {
+            state.seatingArea = areaSelect.value;
+          });
+        }
+
+        const slotsGrid = document.getElementById('timeSlotsGrid');
+        if (slotsGrid) {
+          slotsGrid.addEventListener('click', (event) => {
+            const btn = event.target.closest('[data-slot-time]');
+            if (!btn || btn.disabled) return;
+            const slot = slots.find((s) => s.time === btn.dataset.slotTime);
+            if (!slot || slot.status === 'full') return;
+            clearError();
+            state.selectedSlot = slot;
+            data.saveBookingDraft({ slotTime: slot.time });
+            renderTimeSlots();
+            startHoldTimer();
+            updateDepositUI();
+          });
+        }
+
+        document.querySelectorAll('input[name="payMode"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            if (radio.checked) {
+              state.payMode = radio.value;
+              updateDepositUI();
+            }
+          });
+        });
+
+        const optCheck = document.getElementById('optionalPrepayCheck');
+        if (optCheck) {
+          optCheck.addEventListener('change', () => {
+            state.optionalPrepay = Boolean(optCheck.checked);
+            updateDepositUI();
+          });
+        }
+
+        // Re-sync if cart is edited inside global Offcanvas
+        window.addEventListener('fl:cart-updated', () => {
+          if (renderOrderSummary()) updateDepositUI();
+        });
+
+        // Submit handler
+        const checkoutForm = document.getElementById('checkoutForm');
+        checkoutForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          clearError();
+
+          const cart = data.getCart();
+          if (!cart.length) {
+            renderOrderSummary();
+            return;
+          }
+          if (!state.selectedSlot || state.selectedSlot.status === 'full') {
+            showError('Vui lòng chọn một khung giờ 15 phút còn suất trống.');
+            return;
+          }
+          const customerName = (document.getElementById('customerName').value || '').trim();
+          const customerPhone = (document.getElementById('customerPhone').value || '').trim();
+          const tableNote = (document.getElementById('tableNote').value || '').trim();
+          if (!customerName || !customerPhone) {
+            showError('Vui lòng nhập đầy đủ Họ tên và Số điện thoại để bếp liên hệ khi cần.');
+            return;
+          }
+
+          const summary = data.calculateCartSummary(cart);
+          const guests = getEffectiveGuests();
+          const deposit = data.getDepositDetails({ slot: state.selectedSlot, total: summary.total, guests });
+          let paymentStatus = 'pay_at_store';
+          if (deposit.required) {
+            paymentStatus = state.payMode === 'full_100' ? 'paid_full' : 'deposit_paid';
+          } else if (state.optionalPrepay) {
+            paymentStatus = 'paid_full';
+          }
+
+          const order = data.createOrder({
+            orderType: state.orderType,
+            guests,
+            seatingArea: state.orderType === 'takeaway' ? 'Quầy mang đi' : state.seatingArea,
+            slotTime: state.selectedSlot.time,
+            slotLabel: state.selectedSlot.label,
+            customerName,
+            customerPhone,
+            tableNote,
+            items: cart,
+            summary,
+            deposit,
+            paymentStatus,
+          });
+
+          stopHoldTimer();
+          data.clearCart();
+          window.location.href = `./order-tracking.html?code=${encodeURIComponent(order.code)}`;
+        });
+
+        // Initial Render
+        syncDineInVisibility();
+        renderTimeSlots();
+        if (renderOrderSummary()) {
+          if (state.selectedSlot) startHoldTimer();
+          updateDepositUI();
+        }
+      })();
+    </script>
+  </body>
+</html>
