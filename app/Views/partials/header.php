@@ -19,7 +19,7 @@ $activeNav = $activeNav ?? '';
             >
                 <i class="fa-solid fa-utensils" aria-hidden="true"></i>
                 <span class="d-none d-sm-inline">Khay sáng</span>
-                <span class="badge bg-warning text-dark" id="trayCountBadge">0</span>
+                <span class="badge bg-warning text-dark" id="trayCountBadge" x-data x-text="$store.tray ? $store.tray.totalUnits : 0">0</span>
             </button>
 
             <?php if (isStageEnabled('1B') && isPageEnabled('auth')): ?>
