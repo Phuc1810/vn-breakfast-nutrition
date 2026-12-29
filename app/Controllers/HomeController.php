@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Core\Controller;
 use App\Core\Session;
 use App\Models\Dish;
+use App\Services\NutritionRules;
 
 final class HomeController extends Controller
 {
@@ -31,18 +32,13 @@ final class HomeController extends Controller
         Session::closeEarly();
         $this->render('pages/about', [
             'pageTitle'       => 'Giới thiệu & Minh bạch nguồn — Bếp Sáng Việt',
-            'pageDescription' => 'Minh bạch phương pháp tính dinh dưỡng, nguồn sao chiếu Viện Dinh dưỡng Quốc gia & USDA và tuyên bố miễn trừ y tế.',
+            'pageDescription' => 'Minh bạch công thức tính dinh dưỡng §4.1, nguồn sao chiếu Viện Dinh dưỡng Quốc gia & USDA và tuyên bố miễn trừ y tế.',
             'activeNav'       => 'about',
-        ]);
-    }
-
-    public function privacy(): void
-    {
-        Session::closeEarly();
-        $this->render('pages/privacy', [
-            'pageTitle'       => 'Chính sách Quyền riêng tư — Bếp Sáng Việt',
-            'pageDescription' => 'Chính sách bảo vệ dữ liệu cá nhân & quyền riêng tư cho khách vãng lai (Guest 100% cục bộ) và người dùng Bếp Sáng Việt.',
-            'activeNav'       => 'privacy',
+            'rulesConfig'     => NutritionRules::toClientConfig(),
+            'allergens'       => config('allergens', []),
+            'conditions'      => config('conditions', []),
+            'policyVersion'   => (string)config('policy_version', '1.0'),
+            'reportUrl'       => reportErrorUrl(),
         ]);
     }
 }

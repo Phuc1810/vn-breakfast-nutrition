@@ -27,6 +27,9 @@ $bsvAppConfig = [
     <script defer src="<?= e(asset('assets/js/api.js')) ?>"></script>
     <script defer src="<?= e(asset('assets/js/nutrition-engine.js')) ?>"></script>
     <script defer src="<?= e(asset('assets/js/tray-store.js')) ?>"></script>
+    <?php foreach (($externalScripts ?? []) as $externalSrc): ?>
+        <script defer src="<?= e((string)$externalSrc) ?>"></script>
+    <?php endforeach; ?>
     <?php foreach (($pageScripts ?? []) as $scriptPath): ?>
         <script defer src="<?= e(asset((string)$scriptPath)) ?>"></script>
     <?php endforeach; ?>
