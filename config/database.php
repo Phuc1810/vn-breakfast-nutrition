@@ -8,15 +8,15 @@ final class Database
 {
     private static ?PDO $instance = null;
 
-    public static function connection(): PDO
+    public static function connection(?string $dbNameOverride = null): PDO
     {
-        if (self::$instance !== null) {
+        if ($dbNameOverride === null && self::$instance !== null) {
             return self::$instance;
         }
 
         $host = $_ENV['DB_HOST'] ?? '127.0.0.1';
         $port = $_ENV['DB_PORT'] ?? '3306';
-        $name = $_ENV['DB_NAME'] ?? 'breakfast_nutrition';
+        $name = $dbNameOverride ?? ($_ENV['DB_NAME'] ?? 'breakfast_nutrition');
         $user = $_ENV['DB_USER'] ?? 'root';
         $pass = $_ENV['DB_PASS'] ?? '';
 
@@ -32,7 +32,9 @@ final class Database
         $pdo->exec("SET time_zone = '+07:00'");
         $pdo->exec("SET sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'");
 
-        self::$instance = $pdo;
-        return self::$instance;
+        if ($dbNameOverride === null) {
+            self::$instance = $pdo;
+        }
+        return $pdo;
     }
 }
