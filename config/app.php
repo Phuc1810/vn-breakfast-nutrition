@@ -19,6 +19,7 @@ return [
         'home',
         'calculator',
         'menus',
+        'analysis',
         'about',
         'privacy',
     ],
