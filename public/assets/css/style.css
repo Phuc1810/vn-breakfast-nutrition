@@ -917,3 +917,115 @@
     }
 }
 
+/* ==========================================================================
+   Semantic Nutrition Tokens & Accessibility Helpers (PROJECT_SPEC §9.2)
+   ========================================================================== */
+:root {
+    --nutri-safe: #22c55e;
+    --nutri-warn: #f59e0b;
+    --nutri-danger: #ef4444;
+    --nutri-protein: #38bdf8;
+    --nutri-carb: #fbbf24;
+    --nutri-fat: #a78bfa;
+    --nutri-sugar: #fb7185;
+    --nutri-sodium: #94a3b8;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+.min-touch {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Status badges — high contrast + paired with icon & label (WCAG AA) */
+.badge-nutri-safe {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    font-weight: 600;
+}
+
+.badge-nutri-warn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    font-weight: 600;
+}
+
+.badge-nutri-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    font-weight: 600;
+}
+
+/* Macro & Micronutrient semantic text colors */
+.nutri-text-safe { color: var(--nutri-safe); }
+.nutri-text-warn { color: var(--nutri-warn); }
+.nutri-text-danger { color: var(--nutri-danger); }
+.nutri-text-protein { color: var(--nutri-protein); }
+.nutri-text-carb { color: var(--nutri-carb); }
+.nutri-text-fat { color: var(--nutri-fat); }
+.nutri-text-sugar { color: var(--nutri-sugar); }
+.nutri-text-sodium { color: var(--nutri-sodium); }
+
+/* Macro & Micronutrient progress bar fills */
+.nutri-bar-safe { background-color: var(--nutri-safe); }
+.nutri-bar-warn { background-color: var(--nutri-warn); }
+.nutri-bar-danger { background-color: var(--nutri-danger); }
+.nutri-bar-protein { background-color: var(--nutri-protein); }
+.nutri-bar-carb { background-color: var(--nutri-carb); }
+.nutri-bar-fat { background-color: var(--nutri-fat); }
+.nutri-bar-sugar { background-color: var(--nutri-sugar); }
+.nutri-bar-sodium { background-color: var(--nutri-sodium); }
+
+/* Dish card media container */
+.dish-card-media {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background-color: #1c1f23;
+}
+
+.dish-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Generic section reveal support alongside .reveal-from-* */
+[data-reveal-section] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal-section].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal-section] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
