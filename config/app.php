@@ -18,6 +18,7 @@ return [
     'enabled_pages' => [
         'home',
         'calculator',
+        'menus',
         'about',
         'privacy',
     ],

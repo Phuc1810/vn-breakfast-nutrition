@@ -139,6 +139,67 @@ final class Dish extends Model
     }
 
     /**
+     * Tìm món công khai theo slug kèm danh sách dish_modifiers đang active (trang SEO /menus/{slug}).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function findPublishedBySlug(string $slug): ?array
+    {
+        $slug = trim($slug);
+        if ($slug === '') {
+            return null;
+        }
+
+        $stmt = $this->db->prepare("SELECT * FROM dishes WHERE slug = :slug AND status = 'published' LIMIT 1");
+        $stmt->execute([':slug' => $slug]);
+        $row = $stmt->fetch();
+        if (!is_array($row)) {
+            return null;
+        }
+
+        $dish = $this->normalizeDishRow($row);
+
+        $modStmt = $this->db->prepare(
+            "SELECT * FROM dish_modifiers WHERE dish_id = :did AND status = 'active' ORDER BY id ASC"
+        );
+        $modStmt->execute([':did' => $dish['id']]);
+
+        $modifiers = [];
+        foreach ($modStmt->fetchAll() as $modRow) {
+            $modifiers[] = $this->normalizeModifierRow($modRow);
+        }
+        $dish['modifiers'] = $modifiers;
+
+        return $dish;
+    }
+
+    /**
+     * Lấy tối đa 3 món công khai cùng danh mục để liên kết nội bộ SEO trên /menus/{slug}.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getRelatedByCategory(string $category, int $excludeId, int $limit = 3): array
+    {
+        $limit = max(1, min(6, $limit));
+        $stmt = $this->db->prepare(
+            "SELECT * FROM dishes
+             WHERE status = 'published' AND category = :cat AND id <> :ex_id
+             ORDER BY id ASC
+             LIMIT :lim"
+        );
+        $stmt->bindValue(':cat', $category, \PDO::PARAM_STR);
+        $stmt->bindValue(':ex_id', $excludeId, \PDO::PARAM_INT);
+        $stmt->bindValue(':lim', $limit, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        $out = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $out[] = $this->normalizeDishRow($row);
+        }
+        return $out;
+    }
+
+    /**
      * Nạp món theo danh sách ID (kèm modifier & món đích của Smart Swap) phục vụ POST /api/analyze.
      *
      * @param array<int, int> $dishIds

@@ -221,20 +221,38 @@ $homeWidgetCfg = json_encode([
                     $delayClass = 'reveal-delay-' . (($index % 4) + 1);
                     $thumbUrl = (string)($dish['image_src'] ?? dishImageUrl(isset($dish['image_url']) ? (string)$dish['image_url'] : null));
                     $dishId = (int)$dish['id'];
+                    $dishDetailUrl = $hasMenus ? url('/menus/' . rawurlencode((string)$dish['slug'])) : '';
                 ?>
                 <div class="col-md-6 col-lg-4 reveal-from-up <?= e($delayClass) ?>">
                     <div class="card h-100 bg-black bg-opacity-25 border-secondary text-light overflow-hidden">
                         <div class="dish-card-media">
-                            <img
-                                src="<?= e($thumbUrl) ?>"
-                                alt="<?= e((string)$dish['name_vi']) ?>"
-                                loading="lazy"
-                                data-fallback-dish
-                            >
+                            <?php if ($dishDetailUrl !== ''): ?>
+                                <a href="<?= e($dishDetailUrl) ?>" aria-label="Xem chi tiết <?= e((string)$dish['name_vi']) ?>">
+                                    <img
+                                        src="<?= e($thumbUrl) ?>"
+                                        alt="<?= e((string)$dish['name_vi']) ?>"
+                                        loading="lazy"
+                                        data-fallback-dish
+                                    >
+                                </a>
+                            <?php else: ?>
+                                <img
+                                    src="<?= e($thumbUrl) ?>"
+                                    alt="<?= e((string)$dish['name_vi']) ?>"
+                                    loading="lazy"
+                                    data-fallback-dish
+                                >
+                            <?php endif; ?>
                         </div>
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h5 fw-bold mb-0 text-warning"><?= e((string)$dish['name_vi']) ?></h3>
+                                <h3 class="h5 fw-bold mb-0 text-warning">
+                                    <?php if ($dishDetailUrl !== ''): ?>
+                                        <a href="<?= e($dishDetailUrl) ?>" class="link-warning text-decoration-none"><?= e((string)$dish['name_vi']) ?></a>
+                                    <?php else: ?>
+                                        <?= e((string)$dish['name_vi']) ?>
+                                    <?php endif; ?>
+                                </h3>
                                 <span class="badge bg-secondary text-uppercase"><?= e((string)$dish['dish_type']) ?></span>
                             </div>
                             <p class="small text-secondary mb-3"><?= e((string)$dish['serving_desc']) ?></p>
