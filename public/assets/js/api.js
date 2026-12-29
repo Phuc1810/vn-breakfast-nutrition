@@ -28,8 +28,10 @@ window.ApiClient = (() => {
             credentials: 'same-origin',
         }));
 
+        const etag = response.headers ? response.headers.get('ETag') : null;
+
         if (response.status === 304) {
-            return { ok: true, status: 304, notModified: true, body: null };
+            return { ok: true, status: 304, notModified: true, etag, body: null };
         }
 
         let body = null;
@@ -39,7 +41,7 @@ window.ApiClient = (() => {
             body = { success: false, data: null, message: 'Phản hồi máy chủ không hợp lệ.', errors: { code: 'INVALID_JSON' } };
         }
 
-        return { ok: response.ok, status: response.status, notModified: false, body };
+        return { ok: response.ok, status: response.status, notModified: false, etag, body };
     }
 
     return {

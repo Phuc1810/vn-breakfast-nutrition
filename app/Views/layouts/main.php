@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 $fallbackDishImg = asset('assets/img/dish-placeholder.png');
+$bsvAppConfig = [
+    'baseUrl'        => url('/'),
+    'apiDishesUrl'   => url('/api/dishes'),
+    'apiAnalyzeUrl'  => url('/api/analyze'),
+    'placeholderImg' => $fallbackDishImg,
+];
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -14,7 +20,15 @@ $fallbackDishImg = asset('assets/img/dish-placeholder.png');
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
+
+    <script>
+        window.BSV_APP = <?= json_encode($bsvAppConfig, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
+    </script>
+    <script defer src="<?= e(asset('assets/js/api.js')) ?>"></script>
+    <script defer src="<?= e(asset('assets/js/nutrition-engine.js')) ?>"></script>
+    <script defer src="<?= e(asset('assets/js/tray-store.js')) ?>"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <script defer src="<?= e(asset('assets/js/scroll-reveal.js')) ?>"></script>
 </head>
 <body class="bg-dark text-light d-flex flex-column min-vh-100">
 
@@ -89,8 +103,6 @@ $fallbackDishImg = asset('assets/img/dish-placeholder.png');
     <?php require app_root('app/Views/partials/footer.php'); ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="<?= e(asset('assets/js/api.js')) ?>"></script>
-    <script defer src="<?= e(asset('assets/js/scroll-reveal.js')) ?>"></script>
     <script>
         (function () {
             var fallbackSrc = <?= json_encode($fallbackDishImg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
