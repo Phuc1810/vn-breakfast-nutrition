@@ -27,6 +27,9 @@ $bsvAppConfig = [
     <script defer src="<?= e(asset('assets/js/api.js')) ?>"></script>
     <script defer src="<?= e(asset('assets/js/nutrition-engine.js')) ?>"></script>
     <script defer src="<?= e(asset('assets/js/tray-store.js')) ?>"></script>
+    <?php foreach (($pageScripts ?? []) as $scriptPath): ?>
+        <script defer src="<?= e(asset((string)$scriptPath)) ?>"></script>
+    <?php endforeach; ?>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
     <script defer src="<?= e(asset('assets/js/scroll-reveal.js')) ?>"></script>
 </head>

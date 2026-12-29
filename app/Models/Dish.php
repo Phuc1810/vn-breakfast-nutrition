@@ -120,6 +120,25 @@ final class Dish extends Model
     }
 
     /**
+     * Lấy danh sách món tiêu biểu SSR cho Trang chủ (đã ép kiểu chuẩn & gắn image_src).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getFeatured(int $limit = 6): array
+    {
+        $limit = max(1, min(20, $limit));
+        $stmt = $this->db->prepare("SELECT * FROM dishes WHERE status = 'published' ORDER BY id ASC LIMIT :lim");
+        $stmt->bindValue(':lim', $limit, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        $dishes = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $dishes[] = $this->normalizeDishRow($row);
+        }
+        return $dishes;
+    }
+
+    /**
      * Nạp món theo danh sách ID (kèm modifier & món đích của Smart Swap) phục vụ POST /api/analyze.
      *
      * @param array<int, int> $dishIds
