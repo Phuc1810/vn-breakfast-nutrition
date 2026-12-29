@@ -1,0 +1,506 @@
+{
+  "meta": {
+    "rules_version": "1.0",
+    "description": "Bộ fixture kiểm thử chéo 1:1 PHP 8.4 <-> JavaScript cho Task 1A.2 (TC-1A2-01 -> TC-1A2-18)"
+  },
+  "catalog": {
+    "dishes": {
+      "101": {
+        "id": 101, "slug": "pho-bo-tai-chin", "name_vi": "Phở bò tái chín",
+        "dish_type": "soup", "gi_level": "medium", "tags_json": ["high_protein"],
+        "kcal": 450.0, "carb_g": 54.0, "protein_g": 26.0, "fat_g": 14.0, "free_sugar_g": 2.0, "sodium_mg": 1650,
+        "allergens_json": ["fish", "gluten"], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "102": {
+        "id": 102, "slug": "pho-man-sau", "name_vi": "Phở nước dùng đậm 2000mg",
+        "dish_type": "soup", "gi_level": "medium", "tags_json": [],
+        "kcal": 500.0, "carb_g": 60.0, "protein_g": 28.0, "fat_g": 14.0, "free_sugar_g": 1.0, "sodium_mg": 2000,
+        "allergens_json": ["fish"], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "103": {
+        "id": 103, "slug": "bun-bo-cay-chua", "name_vi": "Bún bò cay chua",
+        "dish_type": "soup", "gi_level": "medium", "tags_json": [],
+        "kcal": 480.0, "carb_g": 55.0, "protein_g": 25.0, "fat_g": 14.0, "free_sugar_g": 2.0, "sodium_mg": 580,
+        "allergens_json": ["fish"], "allergen_verified": 1,
+        "caution_conditions_json": ["stomach_spicy", "stomach_acidic"], "status": "published"
+      },
+      "104": {
+        "id": 104, "slug": "ca-phe-sua-ngot", "name_vi": "Cà phê sữa nhiều đường",
+        "dish_type": "drink", "gi_level": "high", "tags_json": ["caffeine"],
+        "kcal": 210.0, "carb_g": 34.0, "protein_g": 3.5, "fat_g": 6.5, "free_sugar_g": 30.0, "sodium_mg": 60,
+        "allergens_json": ["dairy_lactose"], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "105": {
+        "id": 105, "slug": "banh-mi-chuan", "name_vi": "Bánh mì trứng nhẹ",
+        "dish_type": "dry", "gi_level": "medium", "tags_json": [],
+        "kcal": 350.0, "carb_g": 45.0, "protein_g": 18.0, "fat_g": 10.0, "free_sugar_g": 2.0, "sodium_mg": 450,
+        "allergens_json": ["gluten"], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "106": {
+        "id": 106, "slug": "mi-quang-dau-phong", "name_vi": "Mì Quảng đậu phộng",
+        "dish_type": "dry", "gi_level": "medium", "tags_json": [],
+        "kcal": 470.0, "carb_g": 52.0, "protein_g": 25.0, "fat_g": 14.0, "free_sugar_g": 2.0, "sodium_mg": 550,
+        "allergens_json": ["fish", "peanut"], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "107": {
+        "id": 107, "slug": "chao-an-toan", "name_vi": "Cháo thịt bằm xác minh",
+        "dish_type": "soup", "gi_level": "medium", "tags_json": ["stomach_friendly"],
+        "kcal": 360.0, "carb_g": 42.0, "protein_g": 22.0, "fat_g": 11.0, "free_sugar_g": 1.0, "sodium_mg": 540,
+        "allergens_json": ["fish"], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "108": {
+        "id": 108, "slug": "mon-chua-xac-minh", "name_vi": "Món chưa xác minh dị ứng",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 420.0, "carb_g": 50.0, "protein_g": 24.0, "fat_g": 12.0, "free_sugar_g": 2.0, "sodium_mg": 480,
+        "allergens_json": [], "allergen_verified": 0, "caution_conditions_json": [], "status": "published"
+      },
+      "109": {
+        "id": 109, "slug": "mon-it-duong-sieu-man", "name_vi": "Món ít đường nhưng siêu mặn",
+        "dish_type": "drink", "gi_level": "low", "tags_json": [],
+        "kcal": 200.0, "carb_g": 20.0, "protein_g": 12.0, "fat_g": 8.0, "free_sugar_g": 2.0, "sodium_mg": 1100,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "110": {
+        "id": 110, "slug": "mon-chuan-100", "name_vi": "Bữa sáng chuẩn 100 điểm",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 500.0, "carb_g": 69.0, "protein_g": 25.0, "fat_g": 14.0, "free_sugar_g": 0.0, "sodium_mg": 500,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "111": {
+        "id": 111, "slug": "mon-natri-900", "name_vi": "Món Natri 900mg",
+        "dish_type": "soup", "gi_level": "low", "tags_json": [],
+        "kcal": 500.0, "carb_g": 69.0, "protein_g": 25.0, "fat_g": 14.0, "free_sugar_g": 0.0, "sodium_mg": 900,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "112": {
+        "id": 112, "slug": "mon-duong-20", "name_vi": "Món Đường 20g",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 500.0, "carb_g": 69.0, "protein_g": 25.0, "fat_g": 14.0, "free_sugar_g": 20.0, "sodium_mg": 500,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "113": {
+        "id": 113, "slug": "mon-1000-kcal", "name_vi": "Khẩu phần gấp đôi 1000 kcal",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 1000.0, "carb_g": 138.0, "protein_g": 50.0, "fat_g": 28.0, "free_sugar_g": 0.0, "sodium_mg": 500,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "114": {
+        "id": 114, "slug": "mon-174-kcal", "name_vi": "Bữa nhẹ 174 kcal",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 174.0, "carb_g": 22.0, "protein_g": 19.0, "fat_g": 5.0, "free_sugar_g": 0.0, "sodium_mg": 200,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "115": {
+        "id": 115, "slug": "mon-176-kcal", "name_vi": "Bữa nhẹ 176 kcal",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 176.0, "carb_g": 22.0, "protein_g": 19.0, "fat_g": 5.0, "free_sugar_g": 0.0, "sodium_mg": 200,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "116": {
+        "id": 116, "slug": "mon-natri-550", "name_vi": "Món Natri 550mg",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 450.0, "carb_g": 55.0, "protein_g": 24.0, "fat_g": 12.0, "free_sugar_g": 2.0, "sodium_mg": 550,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "117": {
+        "id": 117, "slug": "mon-da-an", "name_vi": "Món đã ẩn mềm",
+        "dish_type": "dry", "gi_level": "low", "tags_json": [],
+        "kcal": 400.0, "carb_g": 50.0, "protein_g": 20.0, "fat_g": 10.0, "free_sugar_g": 1.0, "sodium_mg": 400,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "archived"
+      },
+      "118": {
+        "id": 118, "slug": "mon-natri-640", "name_vi": "Món vượt nhẹ Natri 640mg",
+        "dish_type": "soup", "gi_level": "low", "tags_json": [],
+        "kcal": 450.0, "carb_g": 55.0, "protein_g": 24.0, "fat_g": 12.0, "free_sugar_g": 1.0, "sodium_mg": 640,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": [], "status": "published"
+      },
+      "119": {
+        "id": 119, "slug": "bun-cay-1-nguyen-nhan", "name_vi": "Bún bò cay 1 nguyên nhân",
+        "dish_type": "soup", "gi_level": "medium", "tags_json": [],
+        "kcal": 480.0, "carb_g": 55.0, "protein_g": 25.0, "fat_g": 14.0, "free_sugar_g": 2.0, "sodium_mg": 550,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": ["stomach_spicy"], "status": "published"
+      },
+      "120": {
+        "id": 120, "slug": "mon-cay-it-duong", "name_vi": "Món ít đường nhưng rất cay",
+        "dish_type": "soup", "gi_level": "low", "tags_json": [],
+        "kcal": 210.0, "carb_g": 24.0, "protein_g": 12.0, "fat_g": 7.0, "free_sugar_g": 2.0, "sodium_mg": 400,
+        "allergens_json": [], "allergen_verified": 1, "caution_conditions_json": ["stomach_spicy"], "status": "published"
+      }
+    },
+    "modifiers": {
+      "201": {
+        "id": 201, "dish_id": 101, "code": "no_broth", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Không húp hết nước dùng", "pref_key": "less_broth",
+        "delta_kcal": -35.0, "delta_carb_g": -2.0, "delta_protein_g": -1.0, "delta_fat_g": -2.5, "delta_free_sugar_g": -0.5, "delta_sodium_mg": -750,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      },
+      "202": {
+        "id": 202, "dish_id": 101, "code": "less_noodle", "group_code": "noodle_portion", "is_exclusive": 1,
+        "label_vi": "Ít bánh phở", "pref_key": "less_carb",
+        "delta_kcal": -85.0, "delta_carb_g": -18.0, "delta_protein_g": -2.0, "delta_fat_g": 0.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": 0,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      },
+      "203": {
+        "id": 203, "dish_id": 101, "code": "more_noodle", "group_code": "noodle_portion", "is_exclusive": 1,
+        "label_vi": "Thêm bánh phở", "pref_key": null,
+        "delta_kcal": 90.0, "delta_carb_g": 20.0, "delta_protein_g": 2.0, "delta_fat_g": 0.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": 0,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      },
+      "204": {
+        "id": 204, "dish_id": 101, "code": "add_egg", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Thêm 1 trứng chần", "pref_key": null,
+        "delta_kcal": 75.0, "delta_carb_g": 0.5, "delta_protein_g": 6.5, "delta_fat_g": 5.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": 70,
+        "add_allergens_json": ["egg"], "remove_conditions_json": [], "status": "active"
+      },
+      "205": {
+        "id": 205, "dish_id": 102, "code": "no_broth", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Bớt nước dùng (-400mg Natri)", "pref_key": "less_broth",
+        "delta_kcal": 0.0, "delta_carb_g": 0.0, "delta_protein_g": 0.0, "delta_fat_g": 0.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": -400,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      },
+      "206": {
+        "id": 206, "dish_id": 103, "code": "no_chili", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Không sa tế ớt cay", "pref_key": "no_chili",
+        "delta_kcal": 0.0, "delta_carb_g": 0.0, "delta_protein_g": 0.0, "delta_fat_g": 0.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": 0,
+        "add_allergens_json": [], "remove_conditions_json": ["stomach_spicy"], "status": "active"
+      },
+      "207": {
+        "id": 207, "dish_id": 104, "code": "less_milk", "group_code": "sweetness", "is_exclusive": 1,
+        "label_vi": "Giảm nhẹ sữa đặc (30g -> 24g)", "pref_key": "less_sugar",
+        "delta_kcal": -40.0, "delta_carb_g": -7.0, "delta_protein_g": -0.5, "delta_fat_g": -1.0, "delta_free_sugar_g": -6.0, "delta_sodium_mg": -10,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      },
+      "208": {
+        "id": 208, "dish_id": 106, "code": "no_peanut", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Bỏ đậu phộng", "pref_key": null,
+        "delta_kcal": -85.0, "delta_carb_g": -2.5, "delta_protein_g": -3.5, "delta_fat_g": -7.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": -10,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      },
+      "209": {
+        "id": 209, "dish_id": 118, "code": "tiny_less_salt", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Bớt chút nước chấm (-60mg = 9.4%)", "pref_key": null,
+        "delta_kcal": 0.0, "delta_carb_g": 0.0, "delta_protein_g": 0.0, "delta_fat_g": 0.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": -60,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      },
+      "210": {
+        "id": 210, "dish_id": 119, "code": "no_chili", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Bỏ ớt (giữ nguyên điểm, gỡ cay)", "pref_key": "no_chili",
+        "delta_kcal": 0.0, "delta_carb_g": 0.0, "delta_protein_g": 0.0, "delta_fat_g": 0.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": 0,
+        "add_allergens_json": [], "remove_conditions_json": ["stomach_spicy"], "status": "active"
+      },
+      "211": {
+        "id": 211, "dish_id": 101, "code": "archived_mod", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Tùy biến đã ẩn", "pref_key": null,
+        "delta_kcal": -500.0, "delta_carb_g": 0.0, "delta_protein_g": 0.0, "delta_fat_g": 0.0, "delta_free_sugar_g": 0.0, "delta_sodium_mg": -2000,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "archived"
+      },
+      "212": {
+        "id": 212, "dish_id": 101, "code": "huge_negative_clamp", "group_code": null, "is_exclusive": 0,
+        "label_vi": "Giảm sâu test chặn 0", "pref_key": null,
+        "delta_kcal": -999.0, "delta_carb_g": -999.0, "delta_protein_g": -999.0, "delta_fat_g": -999.0, "delta_free_sugar_g": -99.0, "delta_sodium_mg": -5000,
+        "add_allergens_json": [], "remove_conditions_json": [], "status": "active"
+      }
+    }
+  },
+  "targets_cases": [
+    {
+      "id": "TC-1A2-01",
+      "name": "Tính BMR/TDEE/6 chỉ số chuẩn (Nam 26t, 170cm, 68kg, light, maintain)",
+      "input": { "gender": "male", "age": 26, "height_cm": 170, "weight_kg": 68, "activity_level": "light", "goal": "maintain", "conditions": [] },
+      "expected": {
+        "eligible": true, "bmi": 23.5, "bmr": 1617.5, "tdee": 2224, "daily_target": 2224,
+        "effective_goal": "maintain", "goal_adjusted_for_low_bmi": false,
+        "targets": { "target_kcal": 600, "target_protein_g": 30, "target_carb_g": 83, "target_fat_g": 17, "max_free_sugar_g": 10.0, "max_sodium_mg": 600 }
+      }
+    },
+    {
+      "id": "TC-1A2-02",
+      "name": "Khóa lose_weight khi BMI < 18.5 (Nữ 22t, 165cm, 48kg -> BMI 17.6)",
+      "input": { "gender": "female", "age": 22, "height_cm": 165, "weight_kg": 48, "activity_level": "light", "goal": "lose_weight", "conditions": [] },
+      "expected": {
+        "eligible": true, "bmi": 17.6, "effective_goal": "maintain", "goal_adjusted_for_low_bmi": true
+      }
+    },
+    {
+      "id": "TC-1A2-03a",
+      "name": "Sàn Calo nữ 1200 kcal khi BMR < 1200 (Nữ 25t, 155cm, 46kg, sedentary, lose_weight)",
+      "input": { "gender": "female", "age": 25, "height_cm": 155, "weight_kg": 46, "activity_level": "sedentary", "goal": "lose_weight", "conditions": [] },
+      "expected": { "eligible": true, "bmr": 1142.8, "daily_floor": 1200, "daily_target": 1200 }
+    },
+    {
+      "id": "TC-1A2-03b",
+      "name": "Sàn Calo nữ lấy BMR khi BMR > 1200 (Nữ 25t, 165cm, 55kg, sedentary, lose_weight)",
+      "input": { "gender": "female", "age": 25, "height_cm": 165, "weight_kg": 55, "activity_level": "sedentary", "goal": "lose_weight", "conditions": [] },
+      "expected": { "eligible": true, "bmr": 1295.3, "daily_floor": 1295, "daily_target": 1295 }
+    },
+    {
+      "id": "TC-1A2-03c",
+      "name": "Sàn Calo nam lấy BMR khi BMR > 1500 (Nam 28t, 172cm, 66kg, sedentary, lose_weight)",
+      "input": { "gender": "male", "age": 28, "height_cm": 172, "weight_kg": 66, "activity_level": "sedentary", "goal": "lose_weight", "conditions": [] },
+      "expected": { "eligible": true, "bmr": 1600.0, "daily_floor": 1600, "daily_target": 1600 }
+    },
+    {
+      "id": "TC-1A2-04a",
+      "name": "Sàng lọc từ chối tuổi < 18 (birth_date)",
+      "input": { "gender": "male", "birth_date": "2009-06-01", "reference_date": "2026-12-29", "height_cm": 170, "weight_kg": 60, "activity_level": "light", "goal": "maintain" },
+      "expected": { "eligible": false, "reject_reasons": ["UNDER_18"] }
+    },
+    {
+      "id": "TC-1A2-04b",
+      "name": "Sàng lọc từ chối mang thai / cho con bú",
+      "input": { "gender": "female", "age": 28, "height_cm": 160, "weight_kg": 55, "activity_level": "light", "goal": "maintain", "is_pregnant_or_lactating": true },
+      "expected": { "eligible": false, "reject_reasons": ["PREGNANT_OR_LACTATING"] }
+    },
+    {
+      "id": "TC-1A2-04c",
+      "name": "Sàng lọc từ chối bệnh thận / bệnh nặng / rối loạn ăn uống",
+      "input": { "gender": "male", "age": 30, "height_cm": 170, "weight_kg": 68, "activity_level": "light", "goal": "maintain", "has_excluded_medical_condition": true },
+      "expected": { "eligible": false, "reject_reasons": ["EXCLUDED_MEDICAL_CONDITION"] }
+    },
+    {
+      "id": "TC-1A2-05",
+      "name": "Ngưỡng mặc định kèm trần siết tiền tiểu đường & cao huyết áp",
+      "default_targets_conditions": ["prediabetes", "hypertension"],
+      "expected": { "target_kcal": 500, "target_protein_g": 25, "target_carb_g": 69, "target_fat_g": 14, "max_free_sugar_g": 6.0, "max_sodium_mg": 500 }
+    }
+  ],
+  "dish_modifier_cases": [
+    {
+      "id": "TC-1A2-11-mod-broth",
+      "name": "Phở ước tính Natri sau không húp nước & chặn modifier archived",
+      "dish_id": 101, "modifier_ids": [211], "all_modifier_ids": [201, 202, 203, 204], "qty": 1,
+      "expected": { "sodium_mg": 1650, "estimated_sodium_without_broth": 900, "removed_archived_modifier_ids": [211] }
+    },
+    {
+      "id": "TC-1A2-11-mod-chili",
+      "name": "Bỏ ớt chỉ gỡ stomach_spicy, giữ nguyên stomach_acidic",
+      "dish_id": 103, "modifier_ids": [206], "qty": 1,
+      "expected": { "caution_conditions": ["stomach_acidic"] }
+    },
+    {
+      "id": "TC-1A2-13-mod-egg-peanut",
+      "name": "Thêm trứng cộng egg; bỏ đậu phộng KHÔNG gỡ peanut; chặn dưới 0",
+      "dish_id": 101, "modifier_ids": [204, 212], "qty": 1,
+      "expected": { "kcal": 0.0, "sodium_mg": 0, "allergens": ["egg", "fish", "gluten"] }
+    },
+    {
+      "id": "TC-1A2-13-mod-keep-peanut",
+      "name": "Mì Quảng bấm bỏ đậu phộng vẫn giữ nguyên allergen peanut",
+      "dish_id": 106, "modifier_ids": [208], "qty": 1,
+      "expected": { "allergens": ["fish", "peanut"] }
+    }
+  ],
+  "tray_analysis_cases": [
+    {
+      "id": "TC-1A2-06",
+      "name": "Natri 900mg (150% ngưỡng) -> 90 điểm, Huy hiệu Vàng",
+      "tray": [{ "dish_id": 111, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "balance_score": 90, "safety_status": "yellow", "P_sodium": 10.0 }
+    },
+    {
+      "id": "TC-1A2-07",
+      "name": "Đường tự do 20g (200% ngưỡng) -> 75 điểm, Huy hiệu Đỏ",
+      "tray": [{ "dish_id": 112, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "balance_score": 75, "safety_status": "red", "P_sugar": 25.0 }
+    },
+    {
+      "id": "TC-1A2-08",
+      "name": "1000 kcal (200% ngưỡng + Fat > 120%) -> 60 điểm, Huy hiệu Đỏ",
+      "tray": [{ "dish_id": 113, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "balance_score": 60, "safety_status": "red", "P_kcal": 25.0, "P_macro": 15.0 }
+    },
+    {
+      "id": "TC-1A2-09a",
+      "name": "Trần tuyến tính mượt tại 174 kcal (<= 35% target 500) -> score_cap 45",
+      "tray": [{ "dish_id": 114, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "score_cap": 45, "low_energy_warning": true, "balance_score": 45 }
+    },
+    {
+      "id": "TC-1A2-09b",
+      "name": "Trần tuyến tính mượt tại 176 kcal (> 35% target 500) -> score_cap 46 (không nhảy vách đứng)",
+      "tray": [{ "dish_id": 115, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "score_cap": 46, "low_energy_warning": false, "balance_score": 46 }
+    },
+    {
+      "id": "TC-1A2-10",
+      "name": "Cao huyết áp (limit 500mg) với Natri 550mg (110%) -> Huy hiệu Vàng",
+      "tray": [{ "dish_id": 116, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": ["hypertension"] },
+      "expected": { "safety_status": "yellow", "yellow_metrics": ["sodium_mg"], "red_metrics": [] }
+    },
+    {
+      "id": "TC-1A2-11a",
+      "name": "Phở 1650mg + không húp nước (-750mg) -> 900mg đổi từ Đỏ sang Vàng",
+      "tray": [{ "dish_id": 101, "qty": 1, "modifier_ids": [201] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "safety_status": "yellow", "sodium_mg": 900, "red_metrics": [], "yellow_metrics": ["sodium_mg"] }
+    },
+    {
+      "id": "TC-1A2-11b",
+      "name": "Bún bò cay+chua tick bỏ ớt vẫn Đỏ do còn stomach_acidic",
+      "tray": [{ "dish_id": 103, "qty": 1, "modifier_ids": [206] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": ["stomach"] },
+      "expected": { "safety_status": "red", "suppress_score_praise": true, "active_condition_codes": ["stomach_acidic"] }
+    },
+    {
+      "id": "TC-1A2-12a",
+      "name": "Cà phê 1 mình với người đau dạ dày -> Đỏ (stomach_caffeine_empty)",
+      "tray": [{ "dish_id": 104, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": ["stomach"] },
+      "expected": { "safety_status": "red", "suppress_score_praise": true, "active_condition_codes": ["stomach_caffeine_empty"] }
+    },
+    {
+      "id": "TC-1A2-12b",
+      "name": "Cà phê + Bánh mì (dry) với người đau dạ dày -> KHÔNG còn stomach_caffeine_empty",
+      "tray": [{ "dish_id": 104, "qty": 1, "modifier_ids": [] }, { "dish_id": 105, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": ["stomach"] },
+      "expected": { "active_condition_codes": [] }
+    },
+    {
+      "id": "TC-1A2-13a",
+      "name": "Chưa khai báo dị ứng (allergen_declared=false) -> KHÔNG BAO GIỜ Xanh (Vàng)",
+      "tray": [{ "dish_id": 110, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": false, "allergies": [], "conditions": [] },
+      "expected": { "balance_score": 100, "safety_status": "yellow" }
+    },
+    {
+      "id": "TC-1A2-13b",
+      "name": "Món chưa xác minh dị ứng (allergen_verified=false) -> Vàng",
+      "tray": [{ "dish_id": 108, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "safety_status": "yellow", "all_allergens_verified": false }
+    },
+    {
+      "id": "TC-1A2-13c",
+      "name": "Chọn mã other -> KHÔNG BAO GIỜ Xanh (tối đa Vàng)",
+      "tray": [{ "dish_id": 110, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": ["other"], "conditions": [] },
+      "expected": { "balance_score": 100, "safety_status": "yellow" }
+    },
+    {
+      "id": "TC-1A2-13d",
+      "name": "Dị ứng peanut + Mì Quảng tick bỏ đậu phộng -> vẫn Đỏ & suppress_score_praise=true",
+      "tray": [{ "dish_id": 106, "qty": 1, "modifier_ids": [208] }],
+      "profile": { "allergen_declared": true, "allergies": ["peanut"], "conditions": [] },
+      "expected": { "safety_status": "red", "suppress_score_praise": true, "conflicting_allergens": ["peanut"] }
+    },
+    {
+      "id": "TC-1A2-13e",
+      "name": "Dị ứng egg + Phở tick thêm trứng -> Đỏ do add_allergens_json",
+      "tray": [{ "dish_id": 101, "qty": 1, "modifier_ids": [204] }],
+      "profile": { "allergen_declared": true, "allergies": ["egg"], "conditions": [] },
+      "expected": { "safety_status": "red", "suppress_score_praise": true, "conflicting_allergens": ["egg"] }
+    },
+    {
+      "id": "TC-1A2-18a",
+      "name": "Khay chỉ chứa món archived -> is_empty=true, balance_score=null, safety_status=null",
+      "tray": [{ "dish_id": 117, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "expected": { "is_empty": true, "balance_score": null, "safety_status": null, "archived_count": 1 }
+    }
+  ],
+  "smart_swap_cases": [
+    {
+      "id": "TC-1A2-14",
+      "name": "Phở 2000 -> 1600 mg Natri (vượt trần sâu) -> CHẤP NHẬN nhờ raw_uncapped_penalty giảm",
+      "tray": [{ "dish_id": 102, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "swaps": [
+        { "id": 301, "source_dish_id": 102, "trigger_metric": "sodium", "condition_code": null, "target_dish_id": null, "target_modifier_id": 205, "reason_vi": "Bớt nước dùng giảm 400mg Natri (20%)", "priority": 1, "status": "active" }
+      ],
+      "expected_swap_ids": [301]
+    },
+    {
+      "id": "TC-1A2-15",
+      "name": "Đồ uống 30g -> 24g đường (210 -> 170 kcal) -> CHẤP NHẬN nhờ raw_uncapped_penalty giảm",
+      "tray": [{ "dish_id": 104, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "swaps": [
+        { "id": 302, "source_dish_id": 104, "trigger_metric": "sugar", "condition_code": null, "target_dish_id": null, "target_modifier_id": 207, "reason_vi": "Giảm nhẹ sữa đặc giảm 20% đường tự do", "priority": 1, "status": "active" }
+      ],
+      "expected_swap_ids": [302]
+    },
+    {
+      "id": "TC-1A2-16a",
+      "name": "Swap condition cùng điểm gỡ stomach_spicy -> CHẤP NHẬN",
+      "tray": [{ "dish_id": 119, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": ["stomach"] },
+      "swaps": [
+        { "id": 303, "source_dish_id": 119, "trigger_metric": "condition", "condition_code": "stomach", "target_dish_id": null, "target_modifier_id": 210, "reason_vi": "Bỏ ớt để gỡ kích ứng dạ dày", "priority": 1, "status": "active" }
+      ],
+      "expected_swap_ids": [303]
+    },
+    {
+      "id": "TC-1A2-16b",
+      "name": "Swap allergen sang món verified=true (chấp nhận) vs verified=false (từ chối)",
+      "tray": [{ "dish_id": 106, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": ["peanut"], "conditions": [] },
+      "swaps": [
+        { "id": 304, "source_dish_id": 106, "trigger_metric": "allergen", "condition_code": null, "target_dish_id": 108, "target_modifier_id": null, "reason_vi": "Món chưa xác minh (phải bị loại)", "priority": 1, "status": "active" },
+        { "id": 305, "source_dish_id": 106, "trigger_metric": "allergen", "condition_code": null, "target_dish_id": 107, "target_modifier_id": null, "reason_vi": "Cháo đã xác minh không đậu phộng", "priority": 2, "status": "active" }
+      ],
+      "expected_swap_ids": [305]
+    },
+    {
+      "id": "TC-1A2-16c",
+      "name": "Chặn swap giảm đường nhưng sinh Đỏ mới (Natri > 150% hoặc cay dạ dày mới)",
+      "tray": [{ "dish_id": 104, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": ["stomach"] },
+      "swaps": [
+        { "id": 306, "source_dish_id": 104, "trigger_metric": "sugar", "condition_code": null, "target_dish_id": 109, "target_modifier_id": null, "reason_vi": "Giảm đường nhưng Natri 1100mg Đỏ mới (loại)", "priority": 1, "status": "active" },
+        { "id": 307, "source_dish_id": 104, "trigger_metric": "sugar", "condition_code": null, "target_dish_id": 120, "target_modifier_id": null, "reason_vi": "Giảm đường nhưng sinh stomach_spicy Đỏ mới (loại)", "priority": 2, "status": "active" }
+      ],
+      "expected_swap_ids": []
+    },
+    {
+      "id": "TC-1A2-16d",
+      "name": "Chặn swap giảm < 15% (Quyết định #1) và gắn unverified_for_other khi chọn other",
+      "tray": [{ "dish_id": 118, "qty": 1, "modifier_ids": [] }, { "dish_id": 102, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": ["other"], "conditions": [] },
+      "swaps": [
+        { "id": 308, "source_dish_id": 118, "trigger_metric": "sodium", "condition_code": null, "target_dish_id": null, "target_modifier_id": 209, "reason_vi": "Giảm 9.4% < 15% (phải bị loại)", "priority": 1, "status": "active" },
+        { "id": 309, "source_dish_id": 102, "trigger_metric": "sodium", "condition_code": null, "target_dish_id": null, "target_modifier_id": 205, "reason_vi": "Giảm 400mg trên tổng 2640mg -> 15.15% >= 15%", "priority": 2, "status": "active" }
+      ],
+      "expected_swap_ids": [309],
+      "expected_unverified_for_other": true
+    },
+    {
+      "id": "TC-1A2-17c",
+      "name": "Dedupe cùng đích & sắp xếp tất định (priority ASC, id ASC) tối đa 3 gợi ý",
+      "tray": [{ "dish_id": 102, "qty": 1, "modifier_ids": [] }, { "dish_id": 104, "qty": 1, "modifier_ids": [] }],
+      "profile": { "allergen_declared": true, "allergies": [], "conditions": [] },
+      "swaps": [
+        { "id": 320, "source_dish_id": 102, "trigger_metric": "sodium", "condition_code": null, "target_dish_id": null, "target_modifier_id": 205, "reason_vi": "Bản ưu tiên thấp hơn (bị dedupe)", "priority": 5, "status": "active" },
+        { "id": 312, "source_dish_id": 104, "trigger_metric": "sugar", "condition_code": null, "target_dish_id": null, "target_modifier_id": 207, "reason_vi": "Priority 1, id 312", "priority": 1, "status": "active" },
+        { "id": 311, "source_dish_id": 102, "trigger_metric": "sodium", "condition_code": null, "target_dish_id": null, "target_modifier_id": 205, "reason_vi": "Priority 1, id 311 (thắng dedupe & đứng trước 312)", "priority": 1, "status": "active" }
+      ],
+      "expected_swap_ids": [311, 312]
+    }
+  ],
+  "apply_swap_cases": [
+    {
+      "id": "TC-1A2-17a",
+      "name": "Áp dụng target_modifier_id loại trừ cùng group_code (more_noodle -> less_noodle), giữ qty=2",
+      "tray": [{ "dish_id": 101, "qty": 2, "modifier_ids": [203, 204] }],
+      "line_index": 0,
+      "swap": { "id": 401, "source_dish_id": 101, "target_dish_id": null, "target_modifier_id": 202 },
+      "expected_tray": [{ "dish_id": 101, "qty": 2, "modifier_ids": [202, 204] }]
+    },
+    {
+      "id": "TC-1A2-17b",
+      "name": "Áp dụng target_dish_id xóa modifier cũ & cộng dồn qty khi món đích đã có trong Khay",
+      "tray": [
+        { "dish_id": 106, "qty": 2, "modifier_ids": [208] },
+        { "dish_id": 107, "qty": 1, "modifier_ids": [] }
+      ],
+      "line_index": 0,
+      "swap": { "id": 402, "source_dish_id": 106, "target_dish_id": 107, "target_modifier_id": null },
+      "expected_tray": [{ "dish_id": 107, "qty": 3, "modifier_ids": [] }]
+    }
+  ]
+}
