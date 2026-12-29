@@ -17,6 +17,7 @@ return [
     // Task 1A.1: home, about, privacy | 1A.4: +calculator | 1A.5: +menus | 1A.6: +analysis
     'enabled_pages' => [
         'home',
+        'calculator',
         'about',
         'privacy',
     ],
