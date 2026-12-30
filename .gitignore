@@ -8,3 +8,9 @@
 !/public/uploads/.gitkeep
 .DS_Store
 Thumbs.db
+.agents/
+.impeccable/
+skills-lock.json
+DATABASE_DESIGN.md
+database/database.sql
+EXECUTION_PLAN.md

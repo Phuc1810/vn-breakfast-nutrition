@@ -17,6 +17,10 @@ $bsvAppConfig = [
     <meta name="csrf-token" content="<?= e($csrfToken ?? '') ?>">
     <title><?= e($pageTitle ?? (string)config('name', 'Bếp Sáng Việt')) ?></title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
@@ -36,7 +40,7 @@ $bsvAppConfig = [
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
     <script defer src="<?= e(asset('assets/js/scroll-reveal.js')) ?>"></script>
 </head>
-<body class="bg-dark text-light d-flex flex-column min-vh-100">
+<body class="bsv-theme-parchment d-flex flex-column min-vh-100">
 
     <?php if (!empty($emergencyNotice)): ?>
         <?php

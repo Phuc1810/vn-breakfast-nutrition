@@ -918,37 +918,507 @@
 }
 
 /* ==========================================================================
-   Semantic Nutrition Tokens & Accessibility Helpers (PROJECT_SPEC §9.2)
+   Design System Tokens, Contrast Rules & Shared Layout (DESIGN.md & SPEC §9.2)
+   Creative North Star: "Tạp Chí Dinh Dưỡng Sáng Ấm" (Warm Parchment Journal)
    ========================================================================== */
 :root {
-    --nutri-safe: #22c55e;
-    --nutri-warn: #f59e0b;
-    --nutri-danger: #ef4444;
-    --nutri-protein: #38bdf8;
-    --nutri-carb: #fbbf24;
-    --nutri-fat: #a78bfa;
-    --nutri-sugar: #fb7185;
-    --nutri-sodium: #94a3b8;
+    /* Primary Brand — Terracotta Seal */
+    --color-terracotta-seal: #b05a36;
+    --color-terracotta-deep: #8f4526;
+    --color-terracotta-soft: #d4a68e;
+    --gradient-terracotta-seal: linear-gradient(116deg, rgb(176, 90, 54), rgb(212, 166, 142));
+
+    /* Warm Parchment Surfaces & Ink */
+    --color-parchment: #fef9ef;
+    --color-aged-paper: #f5eee1;
+    --color-warm-taupe: #d1c9bf;
+    --color-ink: #2a2b2f;
+    --color-charcoal: #333333;
+    --color-graphite: #515151;
+    --color-ash: #808988;
+
+    /* Semantic Food Safety Status — Light Mode WCAG AA/AAA */
+    --nutri-safe: #15803d;
+    --nutri-safe-bg: #dcfce7;
+    --nutri-safe-ink: #14532d;
+    --nutri-warn: #b45309;
+    --nutri-warn-bg: #fef3c7;
+    --nutri-warn-ink: #78350f;
+    --nutri-danger: #dc2626;
+    --nutri-danger-bg: #fee2e2;
+    --nutri-danger-ink: #7f1d1d;
+
+    /* 5 Semantic Nutrition Metric Tokens — Light Mode WCAG AA */
+    --nutri-protein: #0369a1;
+    --nutri-carb: #b45309;
+    --nutri-fat: #6d28d9;
+    --nutri-sugar: #be123c;
+    --nutri-sodium: #475569;
+
+    /* Typography Families (Vietnamese-first) */
+    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Shapes & Radii */
+    --bsv-radius-xs: 2px;
+    --bsv-radius-sm: 12px;
+    --bsv-radius-md: 16px;
+    --bsv-radius-lg: 24px;
+    --bsv-radius-btn: 40px;
+    --bsv-radius-pill: 9999px;
+
+    /* Elevation (2 approved recipes only — paper before shadow) */
+    --shadow-focus: 0 0 20px rgba(42, 43, 47, 0.08);
+    --shadow-modal: 12px 32px 80px rgba(42, 43, 47, 0.12);
+
+    /* Motion */
+    --bsv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html,
-body {
+html {
     overflow-x: clip;
+    background-color: var(--color-parchment);
 }
 
+body.bsv-theme-parchment {
+    --bs-body-bg: #fef9ef;
+    --bs-body-color: #333333;
+    --bs-heading-color: #2a2b2f;
+    --bs-border-color: #d1c9bf;
+    --bs-secondary-color: #515151;
+    --bs-link-color: #b05a36;
+    --bs-link-hover-color: #8f4526;
+    --bs-primary: #b05a36;
+    --bs-warning: #b05a36;
+    --bs-warning-rgb: 176, 90, 54;
+    --bs-font-sans-serif: var(--font-body);
+    overflow-x: clip;
+    background-color: var(--color-parchment);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+    scrollbar-color: var(--color-warm-taupe) var(--color-aged-paper);
+}
+
+body.bsv-theme-parchment .container {
+    max-width: 1280px;
+}
+
+body.bsv-theme-parchment ::selection {
+    background-color: rgba(176, 90, 54, 0.2);
+    color: var(--color-ink);
+}
+
+/* Minimum 44x44px touch target (Mobile-first WCAG / SPEC §9.2) */
 .min-touch {
     min-width: 44px;
     min-height: 44px;
 }
 
-/* Status badges — high contrast + paired with icon & label (WCAG AA) */
+.bsv-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.bsv-mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+}
+
+/* Ink & Editorial Typography Helpers */
+.bsv-ink { color: var(--color-ink); }
+.bsv-body-ink { color: var(--color-charcoal); }
+.bsv-muted-ink { color: var(--color-graphite); }
+.bsv-accent-ink { color: var(--color-terracotta-seal); }
+
+.bsv-hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.4vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    color: var(--color-ink);
+    text-wrap: balance;
+}
+
+.bsv-hero-title em,
+.bsv-section-heading em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-hero-lead {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-charcoal);
+    max-width: 60ch;
+}
+
+.bsv-section-heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 2.6vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: var(--color-ink);
+    text-wrap: balance;
+}
+
+.bsv-inline-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
+}
+
+.bsv-dot-sep {
+    color: var(--color-terracotta-seal);
+    font-weight: 700;
+    padding-inline: 0.15rem;
+}
+
+.bsv-serving-caption {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-graphite);
+}
+
+.bsv-metric-label {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--color-graphite);
+}
+
+.bsv-divider-top {
+    border-top: 1px solid var(--color-warm-taupe);
+}
+
+/* Pill Buttons (40px radius) & Terracotta Seal CTA System */
+body.bsv-theme-parchment .btn {
+    border-radius: var(--bsv-radius-btn);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+body.bsv-theme-parchment .btn-warning {
+    background-color: var(--color-terracotta-seal);
+    border: 1.5px solid var(--color-terracotta-seal);
+    color: var(--color-parchment) !important;
+    box-shadow: none;
+}
+
+body.bsv-theme-parchment .btn-warning:hover,
+body.bsv-theme-parchment .btn-warning:active,
+body.bsv-theme-parchment .btn-warning:focus-visible {
+    background-color: var(--color-terracotta-deep);
+    border-color: var(--color-terracotta-deep);
+    color: var(--color-parchment) !important;
+}
+
+body.bsv-theme-parchment .btn-warning:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+body.bsv-theme-parchment .btn-outline-warning {
+    background-color: transparent;
+    border: 1.5px solid var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+body.bsv-theme-parchment .btn-outline-warning:hover,
+body.bsv-theme-parchment .btn-outline-warning:active,
+body.bsv-theme-parchment .btn-outline-warning:focus-visible {
+    background-color: var(--color-aged-paper);
+    border-color: var(--color-terracotta-deep);
+    color: var(--color-terracotta-deep);
+}
+
+.bsv-chip-btn {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-weight: 500;
+}
+
+.bsv-chip-btn:hover,
+.bsv-chip-btn:focus-visible {
+    background-color: var(--color-parchment);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-btn-paper {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.bsv-btn-paper:hover,
+.bsv-btn-paper:focus-visible {
+    background-color: var(--color-parchment);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+/* Crisp keyboard focus & Pill Form Inputs */
+body.bsv-theme-parchment a:focus-visible,
+body.bsv-theme-parchment button:focus-visible,
+body.bsv-theme-parchment .btn:focus-visible,
+body.bsv-theme-parchment .form-control:focus-visible,
+body.bsv-theme-parchment .form-select:focus-visible,
+body.bsv-theme-parchment .form-check-input:focus-visible {
+    outline: 2px solid var(--color-terracotta-seal);
+    outline-offset: 2px;
+}
+
+body.bsv-theme-parchment .form-control,
+body.bsv-theme-parchment .form-select {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-ash);
+    border-radius: var(--bsv-radius-pill);
+    color: var(--color-ink);
+    caret-color: var(--color-terracotta-seal);
+    min-height: 44px;
+    padding-inline: 1rem;
+}
+
+body.bsv-theme-parchment textarea.form-control {
+    border-radius: var(--bsv-radius-md);
+}
+
+body.bsv-theme-parchment .form-control::placeholder {
+    color: var(--color-graphite);
+    opacity: 0.9;
+}
+
+body.bsv-theme-parchment .form-control:focus,
+body.bsv-theme-parchment .form-select:focus {
+    background-color: var(--color-parchment);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgba(176, 90, 54, 0.2);
+}
+
+body.bsv-theme-parchment .form-check-input:checked {
+    background-color: var(--color-terracotta-seal);
+    border-color: var(--color-terracotta-seal);
+}
+
+/* Shared 3-Cluster Parchment Header, Footer & Breakfast Tray Offcanvas */
+.bsv-header {
+    background-color: rgba(254, 249, 239, 0.96);
+    border-bottom: 1px solid var(--color-warm-taupe);
+    backdrop-filter: blur(8px);
+}
+
+.bsv-brand {
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.bsv-brand:hover {
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--bsv-radius-sm);
+    background-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bsv-brand-text {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--color-ink);
+}
+
+.bsv-tray-count-pill {
+    background-color: var(--color-terracotta-seal);
+    color: var(--color-parchment) !important;
+    font-weight: 600;
+}
+
+.bsv-nav-toggler {
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-sm);
+}
+
+.bsv-nav-link {
+    position: relative;
+    color: var(--color-charcoal);
+    font-weight: 500;
+    padding-inline: 0.75rem !important;
+    transition: color 0.2s ease;
+}
+
+.bsv-nav-link:hover {
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-nav-link.active {
+    color: var(--color-terracotta-seal) !important;
+    font-weight: 600;
+}
+
+@media (min-width: 992px) {
+    .bsv-nav-link.active::after {
+        content: "";
+        position: absolute;
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 4px;
+        height: 2px;
+        border-radius: var(--bsv-radius-pill);
+        background-color: var(--color-terracotta-seal);
+    }
+}
+
+.bsv-footer {
+    background-color: var(--color-aged-paper);
+    border-top: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-disclaimer-card {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+}
+
+.bsv-footer-link {
+    color: var(--color-graphite);
+    text-decoration: none;
+    font-weight: 500;
+    text-underline-offset: 4px;
+    transition: color 0.18s ease;
+}
+
+.bsv-footer-link:hover {
+    color: var(--color-terracotta-seal);
+    text-decoration: underline;
+}
+
+.bsv-footer-link-accent {
+    color: var(--color-terracotta-seal);
+    text-decoration: none;
+    font-weight: 600;
+    text-underline-offset: 4px;
+    transition: color 0.18s ease;
+}
+
+.bsv-footer-link-accent:hover {
+    color: var(--color-terracotta-deep);
+    text-decoration: underline;
+}
+
+.bsv-tray-offcanvas {
+    background-color: var(--color-parchment);
+    color: var(--color-charcoal);
+    border-left: 1px solid var(--color-warm-taupe);
+    box-shadow: var(--shadow-modal);
+}
+
+.bsv-tray-header {
+    border-bottom: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-tray-footer {
+    border-top: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-tray-item {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+}
+
+.bsv-tray-undo {
+    border-color: var(--color-terracotta-seal);
+}
+
+.bsv-tray-thumb {
+    border-radius: var(--bsv-radius-sm);
+    border: 1px solid var(--color-warm-taupe);
+    background-color: var(--color-parchment);
+}
+
+.bsv-modifier-chip {
+    background-color: var(--color-parchment);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-pill);
+    font-size: 0.75rem;
+}
+
+.bsv-qty-btn {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.bsv-qty-btn:hover:not(:disabled) {
+    background-color: var(--color-parchment);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-tray-qty-val {
+    min-width: 36px;
+    min-height: 44px;
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.bsv-tray-offcanvas .btn-group > .btn {
+    border-radius: 0;
+}
+
+.bsv-tray-offcanvas .btn-group > .btn:first-child {
+    border-top-left-radius: var(--bsv-radius-btn);
+    border-bottom-left-radius: var(--bsv-radius-btn);
+}
+
+.bsv-tray-offcanvas .btn-group > .btn:last-child {
+    border-top-right-radius: var(--bsv-radius-btn);
+    border-bottom-right-radius: var(--bsv-radius-btn);
+}
+
+.bsv-tray-summary-tile {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+/* Status Badges — Light Mode High Contrast + Icon & Label (WCAG AA/AAA) */
 .badge-nutri-safe {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    background-color: rgba(34, 197, 94, 0.16);
-    color: #86efac;
-    border: 1px solid rgba(34, 197, 94, 0.45);
+    background-color: var(--nutri-safe-bg);
+    color: var(--nutri-safe-ink);
+    border: 1px solid rgba(21, 128, 61, 0.35);
+    border-radius: var(--bsv-radius-pill);
+    padding: 0.3rem 0.65rem;
     font-weight: 600;
 }
 
@@ -956,9 +1426,11 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    background-color: rgba(245, 158, 11, 0.16);
-    color: #fde68a;
-    border: 1px solid rgba(245, 158, 11, 0.5);
+    background-color: var(--nutri-warn-bg);
+    color: var(--nutri-warn-ink);
+    border: 1px solid rgba(180, 83, 9, 0.35);
+    border-radius: var(--bsv-radius-pill);
+    padding: 0.3rem 0.65rem;
     font-weight: 600;
 }
 
@@ -966,13 +1438,15 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    background-color: rgba(239, 68, 68, 0.18);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.55);
+    background-color: var(--nutri-danger-bg);
+    color: var(--nutri-danger-ink);
+    border: 1px solid rgba(220, 38, 38, 0.45);
+    border-radius: var(--bsv-radius-pill);
+    padding: 0.3rem 0.65rem;
     font-weight: 600;
 }
 
-/* Macro & Micronutrient semantic text colors */
+/* Macro & Micronutrient Semantic Text Colors (Light Mode WCAG AA) */
 .nutri-text-safe { color: var(--nutri-safe); }
 .nutri-text-warn { color: var(--nutri-warn); }
 .nutri-text-danger { color: var(--nutri-danger); }
@@ -982,7 +1456,7 @@ body {
 .nutri-text-sugar { color: var(--nutri-sugar); }
 .nutri-text-sodium { color: var(--nutri-sodium); }
 
-/* Macro & Micronutrient progress bar fills */
+/* Macro & Micronutrient Progress Bar Fills (Square 2px bar corners) */
 .nutri-bar-safe { background-color: var(--nutri-safe); }
 .nutri-bar-warn { background-color: var(--nutri-warn); }
 .nutri-bar-danger { background-color: var(--nutri-danger); }
@@ -992,12 +1466,115 @@ body {
 .nutri-bar-sugar { background-color: var(--nutri-sugar); }
 .nutri-bar-sodium { background-color: var(--nutri-sodium); }
 
-/* Dish card media container */
+body.bsv-theme-parchment .progress {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-xs);
+}
+
+body.bsv-theme-parchment .progress-bar {
+    border-radius: var(--bsv-radius-xs);
+}
+
+/* Home Sections, Parchment/Aged Paper Cards & Dish Cards */
+.bsv-hero-section {
+    background-color: var(--color-parchment);
+    border-bottom: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-aged-section {
+    background-color: var(--color-aged-paper);
+    border-bottom: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-surface-card {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+}
+
+.bsv-parchment-card {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+}
+
+.bsv-parchment-panel {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-aged-panel {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-dish-card {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+    overflow: hidden;
+    transition: transform 0.22s var(--bsv-ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bsv-dish-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-terracotta-seal);
+    box-shadow: var(--shadow-focus);
+}
+
+.bsv-dish-title-link {
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.bsv-dish-title-link:hover {
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-dish-metrics {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-safety-banner-red {
+    background-color: var(--nutri-danger-bg);
+    border: 1.5px solid var(--nutri-danger);
+    border-radius: var(--bsv-radius-md);
+    color: var(--nutri-danger-ink);
+}
+
+.bsv-safety-banner-red .bsv-serving-caption {
+    color: var(--nutri-danger-ink);
+    opacity: 0.9;
+}
+
+.bsv-score-ring-sm {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--bsv-radius-pill);
+    border: 3px solid var(--nutri-danger);
+    background-color: var(--color-parchment);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
 .dish-card-media {
     width: 100%;
     aspect-ratio: 3 / 2;
     overflow: hidden;
-    background-color: #1c1f23;
+    background-color: var(--color-parchment);
+    border-bottom: 1px solid var(--color-warm-taupe);
 }
 
 .dish-card-media img {
@@ -1005,14 +1582,193 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.35s var(--bsv-ease-out);
+}
+
+.bsv-dish-card:hover .dish-card-media img {
+    transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Warm Parchment Compatibility Bridge for Unmigrated Mốc 1A Views
+   (/calculator, /menus, /menus/{slug}, /analysis, /about, /privacy)
+   Maps legacy Bootstrap dark utilities onto Parchment/Aged Paper WCAG AA tokens
+   ========================================================================== */
+body.bsv-theme-parchment .bg-dark,
+body.bsv-theme-parchment .bg-black {
+    background-color: var(--color-aged-paper) !important;
+    color: var(--color-charcoal) !important;
+}
+
+body.bsv-theme-parchment .card.bg-dark,
+body.bsv-theme-parchment .card.bg-black,
+body.bsv-theme-parchment .bg-black.bg-opacity-50,
+body.bsv-theme-parchment .bg-black.bg-opacity-25 {
+    background-color: var(--color-aged-paper) !important;
+    border-color: var(--color-warm-taupe) !important;
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal) !important;
+}
+
+body.bsv-theme-parchment .card .bg-dark,
+body.bsv-theme-parchment .card .bg-black,
+body.bsv-theme-parchment .modal-content .bg-dark,
+body.bsv-theme-parchment .modal-content .bg-black {
+    background-color: var(--color-parchment) !important;
+    border-color: var(--color-warm-taupe) !important;
+    color: var(--color-charcoal) !important;
+}
+
+body.bsv-theme-parchment .text-light {
+    color: var(--color-ink) !important;
+}
+
+body.bsv-theme-parchment .text-white:not(.btn):not(.badge):not(.bg-danger):not(.bg-success):not(.bg-primary) {
+    color: var(--color-ink) !important;
+}
+
+body.bsv-theme-parchment .text-warning {
+    color: var(--color-terracotta-seal) !important;
+}
+
+body.bsv-theme-parchment .text-secondary,
+body.bsv-theme-parchment .text-muted {
+    color: var(--color-graphite) !important;
+}
+
+body.bsv-theme-parchment .text-info {
+    color: var(--nutri-protein) !important;
+}
+
+body.bsv-theme-parchment .text-success {
+    color: var(--nutri-safe) !important;
+}
+
+body.bsv-theme-parchment .text-danger {
+    color: var(--nutri-danger) !important;
+}
+
+body.bsv-theme-parchment .border-secondary,
+body.bsv-theme-parchment .border-dark {
+    border-color: var(--color-warm-taupe) !important;
+}
+
+body.bsv-theme-parchment .border-warning {
+    border-color: var(--color-terracotta-seal) !important;
+}
+
+body.bsv-theme-parchment .badge.bg-warning,
+body.bsv-theme-parchment .bg-warning {
+    background-color: var(--color-terracotta-seal) !important;
+    color: var(--color-parchment) !important;
+}
+
+body.bsv-theme-parchment .badge.bg-secondary,
+body.bsv-theme-parchment .badge.bg-dark {
+    background-color: var(--color-aged-paper) !important;
+    color: var(--color-ink) !important;
+    border: 1px solid var(--color-warm-taupe);
+}
+
+body.bsv-theme-parchment .badge.bg-danger {
+    background-color: var(--nutri-danger-bg) !important;
+    color: var(--nutri-danger-ink) !important;
+    border: 1px solid rgba(220, 38, 38, 0.45);
+}
+
+body.bsv-theme-parchment .badge.bg-success {
+    background-color: var(--nutri-safe-bg) !important;
+    color: var(--nutri-safe-ink) !important;
+    border: 1px solid rgba(21, 128, 61, 0.35);
+}
+
+body.bsv-theme-parchment .btn-outline-light,
+body.bsv-theme-parchment .btn-outline-secondary {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+}
+
+body.bsv-theme-parchment .btn-outline-light:hover,
+body.bsv-theme-parchment .btn-outline-secondary:hover {
+    background-color: var(--color-aged-paper);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+body.bsv-theme-parchment .btn-outline-danger {
+    border-color: var(--nutri-danger);
+    color: var(--nutri-danger-ink);
+}
+
+body.bsv-theme-parchment .btn-outline-danger:hover {
+    background-color: var(--nutri-danger-bg);
+    border-color: var(--nutri-danger);
+    color: var(--nutri-danger-ink);
+}
+
+body.bsv-theme-parchment .btn-close-white {
+    filter: none;
+}
+
+body.bsv-theme-parchment .form-control.bg-dark,
+body.bsv-theme-parchment .form-select.bg-dark {
+    background-color: var(--color-parchment) !important;
+    border-color: var(--color-ash) !important;
+    color: var(--color-ink) !important;
+}
+
+body.bsv-theme-parchment .modal-content {
+    background-color: var(--color-parchment) !important;
+    border: 1px solid var(--color-warm-taupe) !important;
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal) !important;
+    box-shadow: var(--shadow-modal);
+}
+
+body.bsv-theme-parchment .table-dark {
+    --bs-table-bg: #fef9ef;
+    --bs-table-striped-bg: #f5eee1;
+    --bs-table-hover-bg: #f5eee1;
+    --bs-table-color: #333333;
+    --bs-table-border-color: #d1c9bf;
+    color: var(--color-charcoal);
+}
+
+body.bsv-theme-parchment .alert-danger {
+    background-color: var(--nutri-danger-bg);
+    border-color: var(--nutri-danger);
+    color: var(--nutri-danger-ink);
+    border-radius: var(--bsv-radius-md);
+}
+
+body.bsv-theme-parchment .alert-warning {
+    background-color: var(--nutri-warn-bg);
+    border-color: rgba(180, 83, 9, 0.45);
+    color: var(--nutri-warn-ink);
+    border-radius: var(--bsv-radius-md);
+}
+
+body.bsv-theme-parchment .alert-success {
+    background-color: var(--nutri-safe-bg);
+    border-color: rgba(21, 128, 61, 0.4);
+    color: var(--nutri-safe-ink);
+    border-radius: var(--bsv-radius-md);
+}
+
+body.bsv-theme-parchment .alert-info {
+    background-color: var(--color-aged-paper);
+    border-color: var(--color-warm-taupe);
+    color: var(--color-ink);
+    border-radius: var(--bsv-radius-md);
 }
 
 /* Generic section reveal support alongside .reveal-from-* */
 [data-reveal-section] {
     opacity: 0;
     transform: translate3d(0, 20px, 0);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.65s var(--bsv-ease-out),
+                transform 0.65s var(--bsv-ease-out);
 }
 
 [data-reveal-section].is-revealed {
@@ -1021,11 +1777,15 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    [data-reveal-section] {
+    [data-reveal-section],
+    .btn,
+    .bsv-dish-card,
+    .dish-card-media img {
         opacity: 1;
         transform: none;
         transition: none;
     }
 }
+
 
 
