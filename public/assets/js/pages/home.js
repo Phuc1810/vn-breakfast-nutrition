@@ -21,6 +21,66 @@
                 navigate: function (url) { root.location.href = url; },
             });
         };
+
+        // Adaptive Header trên Trang chủ: trong suốt trên Video -> tự chuyển nền kem Parchment khi cuộn / mở menu mobile
+        (function initAdaptiveHomeHeader() {
+            if (!root.document) return;
+            const setup = function () {
+                const header = root.document.querySelector('[data-adaptive-header="1"]');
+                if (!header) return;
+
+                const syncHeight = function () {
+                    const h = Math.max(56, Math.round(header.getBoundingClientRect().height));
+                    root.document.documentElement.style.setProperty('--bsv-header-h', h + 'px');
+                };
+
+                // Hysteresis (bật ở > 56px, chỉ tắt khi < 24px) + rAF throttle chống giật rung tại ranh giới cuộn
+                let isScrolled = false;
+                let scrollTicking = false;
+                const applyScrollState = function () {
+                    scrollTicking = false;
+                    const y = root.scrollY || root.pageYOffset || 0;
+                    if (!isScrolled && y > 56) {
+                        isScrolled = true;
+                        header.classList.add('is-scrolled');
+                    } else if (isScrolled && y < 24) {
+                        isScrolled = false;
+                        header.classList.remove('is-scrolled');
+                    }
+                };
+
+                const onScroll = function () {
+                    if (scrollTicking) return;
+                    scrollTicking = true;
+                    if (typeof root.requestAnimationFrame === 'function') {
+                        root.requestAnimationFrame(applyScrollState);
+                    } else {
+                        applyScrollState();
+                    }
+                };
+
+                const navCollapse = root.document.getElementById('mainNavbar');
+                if (navCollapse) {
+                    navCollapse.addEventListener('show.bs.collapse', function () {
+                        header.classList.add('is-menu-open');
+                    });
+                    navCollapse.addEventListener('hidden.bs.collapse', function () {
+                        header.classList.remove('is-menu-open');
+                    });
+                }
+
+                syncHeight();
+                applyScrollState();
+                root.addEventListener('scroll', onScroll, { passive: true });
+                root.addEventListener('resize', syncHeight, { passive: true });
+            };
+
+            if (root.document.readyState === 'loading') {
+                root.document.addEventListener('DOMContentLoaded', setup, { once: true });
+            } else {
+                setup();
+            }
+        })();
     }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
     'use strict';
@@ -118,6 +178,17 @@
         return { exact: false, dishes: (relaxed.length > 0 ? relaxed : safeDishes).slice(0, 4) };
     }
 
+    function prefersReducedMotion(win) {
+        try {
+            if (win && typeof win.matchMedia === 'function') {
+                return Boolean(win.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            }
+        } catch (_) {
+            return false;
+        }
+        return false;
+    }
+
     function createHomeQuickFilter(options) {
         const opts = options || {};
         const menusEnabled = Boolean(opts.menusEnabled);
@@ -127,6 +198,8 @@
         const getDataset = typeof opts.getDataset === 'function' ? opts.getDataset : function () { return null; };
         const getTray = typeof opts.getTray === 'function' ? opts.getTray : function () { return null; };
         const navigate = typeof opts.navigate === 'function' ? opts.navigate : function () {};
+        const win = typeof opts.window !== 'undefined' ? opts.window : (typeof window !== 'undefined' ? window : null);
+        const reducedMotion = prefersReducedMotion(win);
 
         return {
             goal: 'balanced',
@@ -136,6 +209,69 @@
             previewExact: true,
             previewDishes: [],
             addedDishId: null,
+            widgetOpen: false,
+            videoPaused: reducedMotion,
+            videoAvailable: !reducedMotion,
+
+            init() {
+                if (reducedMotion && this.$refs && this.$refs.heroVideo) {
+                    try {
+                        this.$refs.heroVideo.pause();
+                    } catch (_) {
+                        // Bỏ qua nếu trình duyệt chưa nạp media
+                    }
+                }
+            },
+
+            openWidget() {
+                this.widgetOpen = true;
+                if (typeof this.$nextTick === 'function') {
+                    this.$nextTick(() => {
+                        const panel = this.$refs && this.$refs.quickFilterPanel;
+                        if (panel && typeof panel.scrollIntoView === 'function' && win && win.innerWidth < 992) {
+                            panel.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+                        }
+                    });
+                }
+            },
+
+            closeWidget() {
+                this.widgetOpen = false;
+            },
+
+            toggleWidget() {
+                if (this.widgetOpen) {
+                    this.closeWidget();
+                } else {
+                    this.openWidget();
+                }
+            },
+
+            toggleHeroVideo() {
+                const video = this.$refs && this.$refs.heroVideo;
+                if (!video || !this.videoAvailable) return;
+                try {
+                    if (video.paused) {
+                        const p = video.play();
+                        if (p && typeof p.catch === 'function') {
+                            p.catch(() => {
+                                this.videoPaused = true;
+                            });
+                        }
+                        this.videoPaused = false;
+                    } else {
+                        video.pause();
+                        this.videoPaused = true;
+                    }
+                } catch (_) {
+                    this.videoPaused = true;
+                }
+            },
+
+            onVideoError() {
+                this.videoAvailable = false;
+                this.videoPaused = true;
+            },
 
             submit() {
                 const payload = buildQuickFilterPayload({

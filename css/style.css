@@ -1215,6 +1215,72 @@ body.bsv-theme-parchment .form-check-input:checked {
     background-color: rgba(254, 249, 239, 0.96);
     border-bottom: 1px solid var(--color-warm-taupe);
     backdrop-filter: blur(8px);
+    transform: translateZ(0);
+    transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Adaptive Overlay Header (giữ CỐ ĐỊNH 100% chiều cao & padding ngang ở mọi trạng thái -> 0px giật layout) */
+.bsv-header-over-hero {
+    will-change: background-color, box-shadow;
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) {
+    background-color: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-brand-text {
+    color: var(--color-parchment);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.38);
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-nav-link {
+    color: rgba(254, 249, 239, 0.92);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.38);
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-nav-link:hover,
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-nav-link.active {
+    color: var(--color-parchment) !important;
+}
+
+@media (min-width: 992px) {
+    .bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-nav-link.active::after {
+        background-color: #f3c9b1;
+    }
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-header-tray-btn {
+    color: var(--color-parchment);
+    border-color: rgba(254, 249, 239, 0.72);
+    background-color: rgba(24, 19, 16, 0.28);
+    backdrop-filter: blur(8px);
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-header-tray-btn:hover,
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-header-tray-btn:focus-visible {
+    background-color: rgba(24, 19, 16, 0.52);
+    border-color: var(--color-parchment);
+    color: var(--color-parchment);
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .bsv-nav-toggler {
+    border-color: rgba(254, 249, 239, 0.65);
+    background-color: rgba(24, 19, 16, 0.28);
+}
+
+.bsv-header-over-hero:not(.is-scrolled):not(.is-menu-open) .navbar-toggler-icon {
+    filter: invert(1) brightness(2);
+}
+
+.bsv-header-over-hero.is-scrolled,
+.bsv-header-over-hero.is-menu-open {
+    background-color: rgba(254, 249, 239, 0.96);
+    border-bottom-color: var(--color-warm-taupe);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(42, 43, 47, 0.06);
 }
 
 .bsv-brand {
@@ -1446,6 +1512,32 @@ body.bsv-theme-parchment .form-check-input:checked {
     font-weight: 600;
 }
 
+/* Nhãn tín hiệu tinh tế cho lưới món trưng bày trên Trang chủ (giảm Alert Fatigue) */
+.bsv-signal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-pill);
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.bsv-signal-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--bsv-radius-pill);
+    flex-shrink: 0;
+}
+
+.bsv-signal-dot.is-danger { background-color: var(--nutri-danger); }
+.bsv-signal-dot.is-sugar { background-color: var(--nutri-sugar); }
+.bsv-signal-dot.is-warn { background-color: var(--nutri-warn); }
+
 /* Macro & Micronutrient Semantic Text Colors (Light Mode WCAG AA) */
 .nutri-text-safe { color: var(--nutri-safe); }
 .nutri-text-warn { color: var(--nutri-warn); }
@@ -1476,10 +1568,449 @@ body.bsv-theme-parchment .progress-bar {
     border-radius: var(--bsv-radius-xs);
 }
 
-/* Home Sections, Parchment/Aged Paper Cards & Dish Cards */
+/* Home Sections, Hero Video Banner, Stats, Guidance & Dish Cards */
 .bsv-hero-section {
     background-color: var(--color-parchment);
     border-bottom: 1px solid var(--color-warm-taupe);
+}
+
+/* Hero Video tràn viền 100% toàn màn hình (0 góc trắng) + dải hòa sắc kem 40px ở mép đáy */
+.bsv-hero-shell {
+    background-color: var(--color-parchment);
+    padding: 0;
+    margin-top: calc(var(--bsv-header-h, 70px) * -1);
+}
+
+.bsv-hero-video-section {
+    min-height: 100svh;
+    background-color: #211c19;
+    border-radius: 0;
+    border-bottom: 0;
+}
+
+.bsv-hero-video-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(254, 249, 239, 0) 0%,
+        rgba(254, 249, 239, 0.35) 52%,
+        rgba(254, 249, 239, 0.78) 82%,
+        var(--color-parchment) 100%
+    );
+}
+
+.bsv-hero-stage {
+    padding-top: calc(var(--bsv-header-h, 74px) + 1.5rem);
+    padding-bottom: 5.5rem;
+}
+
+.bsv-hero-video-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background-color: #211c19;
+}
+
+.bsv-hero-poster-bg,
+.bsv-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.bsv-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(20, 16, 14, 0.62) 0%,
+            rgba(20, 16, 14, 0.24) 18%,
+            rgba(20, 16, 14, 0) 34%
+        ),
+        linear-gradient(
+            105deg,
+            rgba(26, 21, 18, 0.78) 0%,
+            rgba(26, 21, 18, 0.54) 46%,
+            rgba(26, 21, 18, 0.24) 100%
+        );
+}
+
+.bsv-hero-title-on-video {
+    color: var(--color-parchment);
+}
+
+.bsv-hero-title-on-video em {
+    color: #f3c9b1;
+}
+
+.bsv-hero-lead-on-video {
+    color: rgba(254, 249, 239, 0.9);
+}
+
+.bsv-hero-lead-on-video strong {
+    color: var(--color-parchment);
+}
+
+.bsv-hero-cta {
+    padding-block: 0.75rem;
+    font-size: 1rem;
+}
+
+.bsv-hero-video-toggle {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 2.75rem;
+    z-index: 3;
+    border-radius: var(--bsv-radius-pill);
+    border: 1px solid rgba(254, 249, 239, 0.35);
+    background-color: rgba(30, 24, 20, 0.65);
+    color: var(--color-parchment);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bsv-hero-video-toggle:hover,
+.bsv-hero-video-toggle:focus-visible {
+    background-color: rgba(176, 90, 54, 0.9);
+    border-color: var(--color-parchment);
+    color: var(--color-parchment);
+}
+
+/* Chuyển động thuần GPU 60fps mở bảng Gợi ý nhanh 10 giây (không reflow text) */
+.bsv-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+    transition: gap 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsv-hero-grid.is-widget-open {
+    gap: 1.5rem;
+}
+
+.bsv-hero-copy {
+    max-width: 600px;
+}
+
+.bsv-hero-widget-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+    filter: blur(6px);
+    will-change: transform, opacity, filter;
+    transition: grid-template-rows 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                filter 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.48s ease;
+}
+
+.bsv-hero-widget-wrap.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+    transition: grid-template-rows 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear 0s;
+}
+
+.bsv-hero-widget-inner {
+    overflow: hidden;
+}
+
+.bsv-hero-widget-card {
+    background-color: rgba(254, 249, 239, 0.97);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+    box-shadow: var(--shadow-modal);
+}
+
+/* Stagger nhẹ cho các nhóm bên trong bảng Widget khi mở */
+.bsv-widget-stagger {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 0.28s ease 0ms, transform 0.28s ease 0ms;
+}
+
+.bsv-hero-widget-wrap.is-open .bsv-widget-stagger {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsv-hero-widget-wrap.is-open .bsv-stagger-1 { transition-delay: 60ms; }
+.bsv-hero-widget-wrap.is-open .bsv-stagger-2 { transition-delay: 120ms; }
+.bsv-hero-widget-wrap.is-open .bsv-stagger-3 { transition-delay: 180ms; }
+.bsv-hero-widget-wrap.is-open .bsv-stagger-4 { transition-delay: 240ms; }
+
+@media (min-width: 992px) {
+    /* Giữ cố định 2 cột trên Desktop để bảng giữ đúng chiều rộng thật -> 0 text reflow */
+    .bsv-hero-grid,
+    .bsv-hero-grid.is-widget-open {
+        grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+        gap: 2.5rem;
+        align-items: center;
+    }
+
+    .bsv-hero-widget-wrap {
+        display: block;
+        transform: translate3d(40px, 12px, 0) scale(0.96);
+        filter: blur(8px);
+        transition: opacity 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+                    transform 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                    filter 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                    visibility 0s linear 0.42s;
+    }
+
+    .bsv-hero-widget-wrap.is-open {
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
+        transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+                    filter 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+                    visibility 0s linear 0s;
+    }
+
+    .bsv-hero-widget-inner {
+        overflow: visible;
+    }
+}
+
+/* Phân khu Thống kê sức khỏe người trưởng thành (Hero Stat Block chuẩn Parchment) */
+.bsv-stats-section {
+    background-color: var(--color-parchment);
+    border-bottom: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-stat-figure {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 3.6vw, 3rem);
+    line-height: 1.05;
+    color: var(--color-ink);
+}
+
+@media (min-width: 768px) {
+    .bsv-stat-col + .bsv-stat-col {
+        border-left: 1px solid var(--color-warm-taupe);
+        padding-left: 1.75rem;
+    }
+}
+
+/* Editorial Micro-Charts thuần HTML/CSS (0 KB JS, đầu thanh bo 2px chuẩn DESIGN.md) */
+.bsv-mchart {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    padding: 0.85rem 0.95rem;
+}
+
+.bsv-mchart-row + .bsv-mchart-row {
+    margin-top: 0.65rem;
+}
+
+.bsv-mchart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+}
+
+.bsv-mchart-label {
+    color: var(--color-charcoal);
+    font-weight: 500;
+}
+
+.bsv-mchart-val {
+    color: var(--color-ink);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.bsv-mchart-track {
+    position: relative;
+    height: 10px;
+    width: 100%;
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-xs);
+    overflow: visible;
+}
+
+.bsv-mchart-fill {
+    height: 100%;
+    width: var(--bar-w, 0%);
+    border-radius: var(--bsv-radius-xs);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal-section].is-revealed .bsv-mchart-fill {
+    transform: scaleX(1);
+}
+
+.bsv-mchart-refline {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    left: var(--ref-pos, 50%);
+    width: 0;
+    border-left: 1.5px dashed var(--color-graphite);
+    pointer-events: none;
+}
+
+.bsv-mchart-axis {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.55rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--color-warm-taupe);
+    font-size: 0.75rem;
+    color: var(--color-graphite);
+}
+
+.bsv-mchart-segbar {
+    display: flex;
+    width: 100%;
+    height: 14px;
+    gap: 2px;
+    padding: 2px;
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-xs);
+}
+
+.bsv-mchart-seg {
+    height: 100%;
+    width: var(--seg-w, 0%);
+    border-radius: var(--bsv-radius-xs);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal-section].is-revealed .bsv-mchart-seg {
+    transform: scaleX(1);
+}
+
+.bsv-mchart-legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+}
+
+.bsv-mchart-legend-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+
+.bsv-mchart-legend-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-charcoal);
+    font-weight: 500;
+}
+
+.bsv-mchart-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--bsv-radius-xs);
+    flex-shrink: 0;
+}
+
+/* Phân khu 5: Editorial Spec Ledger (3 hàng gọn có mỏ neo lớn 55 món · ≥ BMR · 100%) */
+.bsv-guidance-section {
+    border-top: 1px solid var(--color-warm-taupe);
+    border-bottom: 0;
+}
+
+.bsv-ledger-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem 1.25rem;
+    padding-block: 1.05rem;
+    align-items: baseline;
+}
+
+.bsv-ledger-row:first-child {
+    padding-top: 0;
+}
+
+.bsv-ledger-row:last-child {
+    padding-bottom: 0;
+}
+
+.bsv-ledger-row + .bsv-ledger-row {
+    border-top: 1px solid var(--color-warm-taupe);
+}
+
+@media (min-width: 576px) {
+    .bsv-ledger-row {
+        grid-template-columns: 124px minmax(0, 1fr);
+    }
+}
+
+.bsv-ledger-anchor {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 2.3vw, 2.1rem);
+    line-height: 1.05;
+    color: var(--color-terracotta-seal);
+    white-space: nowrap;
+}
+
+.bsv-ledger-title {
+    font-weight: 600;
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+/* Phân khu 6: Closing CTA nền Parchment nối liền mạch vào Footer Aged Paper */
+.bsv-closing-cta-section {
+    background-color: var(--color-parchment);
+    border-top: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-closing-cta-inner {
+    max-width: 640px;
 }
 
 .bsv-aged-section {
@@ -1567,6 +2098,176 @@ body.bsv-theme-parchment .progress-bar {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: border-color 0.3s ease;
+}
+
+.bsv-score-ring-sm.is-safe {
+    border-color: var(--nutri-safe);
+}
+
+.bsv-score-ring-sm.is-danger {
+    border-color: var(--nutri-danger);
+}
+
+/* Sơ đồ 3 bước dọc & Thẻ mô phỏng tương tác 2 Cổng (Phân khu 3) */
+.bsv-flow-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+}
+
+.bsv-flow-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+}
+
+.bsv-flow-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 38px;
+    bottom: -0.9rem;
+    width: 1.5px;
+    background-color: var(--color-warm-taupe);
+}
+
+.bsv-flow-node {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--bsv-radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    border: 1.5px solid var(--color-warm-taupe);
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+}
+
+.bsv-flow-node.is-danger {
+    background-color: var(--nutri-danger-bg);
+    border-color: var(--nutri-danger);
+    color: var(--nutri-danger);
+}
+
+.bsv-flow-node.is-accent {
+    background-color: var(--color-parchment);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-sim-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    padding: 0.3rem;
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-pill);
+}
+
+.bsv-sim-toggle-btn {
+    border: 1.5px solid transparent;
+    border-radius: var(--bsv-radius-pill);
+    background-color: transparent;
+    color: var(--color-charcoal);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.45rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.bsv-sim-toggle-btn:hover {
+    color: var(--color-ink);
+}
+
+.bsv-sim-toggle-btn.is-active-safe {
+    background-color: var(--nutri-safe-bg);
+    border-color: rgba(21, 128, 61, 0.45);
+    color: var(--nutri-safe-ink);
+}
+
+.bsv-sim-toggle-btn.is-active-danger {
+    background-color: var(--nutri-danger-bg);
+    border-color: rgba(220, 38, 38, 0.55);
+    color: var(--nutri-danger-ink);
+}
+
+.bsv-sim-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsv-sim-collapse.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.bsv-sim-collapse-inner {
+    overflow: hidden;
+}
+
+.bsv-sim-safe-strip {
+    background-color: var(--nutri-safe-bg);
+    border: 1.5px solid rgba(21, 128, 61, 0.45);
+    border-radius: var(--bsv-radius-md);
+    color: var(--nutri-safe-ink);
+}
+
+.bsv-sim-safe-strip .bsv-serving-caption {
+    color: var(--nutri-safe-ink);
+    opacity: 0.9;
+}
+
+.bsv-sim-connector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-graphite);
+    transition: color 0.25s ease;
+}
+
+.bsv-sim-connector::before,
+.bsv-sim-connector::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-warm-taupe);
+}
+
+.bsv-sim-connector.is-danger {
+    color: var(--nutri-danger-ink);
+}
+
+.bsv-sim-connector.is-safe {
+    color: var(--nutri-safe-ink);
+}
+
+.bsv-sim-swap-box {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
 }
 
 .dish-card-media {
@@ -1780,10 +2481,36 @@ body.bsv-theme-parchment .alert-info {
     [data-reveal-section],
     .btn,
     .bsv-dish-card,
-    .dish-card-media img {
+    .dish-card-media img,
+    .bsv-hero-grid,
+    .bsv-hero-copy,
+    .bsv-hero-widget-wrap,
+    .bsv-widget-stagger,
+    .bsv-hero-video-toggle,
+    .bsv-mchart-fill,
+    .bsv-mchart-seg,
+    .bsv-sim-collapse,
+    .bsv-sim-connector,
+    .bsv-score-ring-sm {
         opacity: 1;
         transform: none;
+        filter: none;
         transition: none;
+        transition-delay: 0ms !important;
+    }
+
+    .bsv-sim-collapse:not(.is-open) {
+        opacity: 0;
+        display: none;
+    }
+
+    .bsv-hero-widget-wrap:not(.is-open) {
+        opacity: 0;
+        display: none;
+    }
+
+    .bsv-hero-video {
+        display: none !important;
     }
 }
 

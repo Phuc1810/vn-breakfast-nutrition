@@ -1,8 +1,13 @@
 <?php
 declare(strict_types=1);
 $activeNav = $activeNav ?? '';
+$isHomeHeroHeader = ($activeNav === 'home');
 ?>
-<header class="bsv-header sticky-top">
+<header
+    id="mainSiteHeader"
+    class="bsv-header sticky-top<?= $isHomeHeroHeader ? ' bsv-header-over-hero' : '' ?>"
+    <?= $isHomeHeroHeader ? 'data-adaptive-header="1"' : '' ?>
+>
     <nav class="navbar navbar-expand-lg navbar-light container py-2" aria-label="Điều hướng chính">
         <!-- Cụm 1 (Trái): Dấu ấn Terracotta Seal + Wordmark -->
         <a class="navbar-brand bsv-brand d-flex align-items-center gap-2 min-touch me-0" href="<?= e(url('/')) ?>">
@@ -16,7 +21,7 @@ $activeNav = $activeNav ?? '';
         <div class="d-flex align-items-center gap-2 order-lg-3">
             <button
                 type="button"
-                class="btn btn-outline-warning btn-sm min-touch d-inline-flex align-items-center gap-2 px-3 fw-semibold"
+                class="btn btn-outline-warning btn-sm min-touch bsv-header-tray-btn d-inline-flex align-items-center gap-2 px-3 fw-semibold"
                 data-bs-toggle="offcanvas"
                 data-bs-target="#breakfastTrayOffcanvas"
                 aria-controls="breakfastTrayOffcanvas"

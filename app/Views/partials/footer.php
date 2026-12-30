@@ -2,8 +2,9 @@
 declare(strict_types=1);
 $reportUrl = reportErrorUrl();
 $isMailto = str_starts_with($reportUrl, 'mailto:');
+$footerTopMargin = (($activeNav ?? '') === 'home') ? 'mt-0' : 'mt-5';
 ?>
-<footer class="bsv-footer mt-5 py-4 py-lg-5">
+<footer class="bsv-footer <?= e($footerTopMargin) ?> py-4 py-lg-5">
     <div class="container">
         <!-- Tuyên bố miễn trừ trách nhiệm y tế & an toàn dị ứng (SPEC §2 #2/#7 & DESIGN.md) -->
         <div class="bsv-disclaimer-card p-3 p-md-4 small mb-4" role="note" aria-label="Miễn trừ trách nhiệm y tế và dị ứng">
