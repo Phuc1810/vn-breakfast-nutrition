@@ -6,6 +6,20 @@ declare(strict_types=1);
  * Chỉ thư mục public/ được mở ra Internet.
  */
 
+// Cho phép PHP Built-in Server (local dev: php -S ... -t public public/index.php) phục vụ trực tiếp file tĩnh (CSS/JS/ảnh)
+if (PHP_SAPI === 'cli-server') {
+    $reqPath = rawurldecode((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'));
+    $staticFile = realpath(__DIR__ . $reqPath);
+    $publicRoot = realpath(__DIR__);
+    if ($reqPath !== '/' && $staticFile !== false && $publicRoot !== false
+        && str_starts_with($staticFile, $publicRoot . DIRECTORY_SEPARATOR)
+        && is_file($staticFile)
+        && strtolower(pathinfo($staticFile, PATHINFO_EXTENSION)) !== 'php'
+    ) {
+        return false;
+    }
+}
+
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 require_once dirname(__DIR__) . '/config/database.php';
 
