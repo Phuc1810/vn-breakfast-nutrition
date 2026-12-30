@@ -2013,6 +2013,190 @@ body.bsv-theme-parchment .progress-bar {
     max-width: 640px;
 }
 
+/* Trang Tính Ngưỡng Cá Nhân (/calculator — Operate 30s Warm Parchment) */
+.bsv-scope-strip {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+}
+
+.bsv-option-tile {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.bsv-option-tile:hover {
+    border-color: var(--color-terracotta-seal);
+}
+
+.bsv-option-tile.is-selected-safe {
+    background-color: var(--nutri-safe-bg);
+    border-color: rgba(21, 128, 61, 0.45);
+}
+
+.bsv-option-tile.is-selected-danger {
+    background-color: var(--nutri-danger-bg);
+    border-color: rgba(220, 38, 38, 0.5);
+}
+
+.bsv-option-tile.is-selected-warn {
+    background-color: var(--nutri-warn-bg);
+    border-color: rgba(180, 83, 9, 0.45);
+}
+
+.bsv-option-tile.is-selected-accent {
+    background-color: var(--color-parchment);
+    border-color: var(--color-terracotta-seal);
+}
+
+.bsv-kind-tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--bsv-radius-pill);
+    padding: 0.12rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.bsv-kind-tag.is-allergy {
+    background-color: var(--nutri-danger-bg);
+    color: var(--nutri-danger-ink);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+.bsv-kind-tag.is-intolerance {
+    background-color: #e0f2fe;
+    color: #075985;
+    border: 1px solid rgba(3, 105, 161, 0.3);
+}
+
+.bsv-kind-tag.is-other {
+    background-color: var(--nutri-warn-bg);
+    color: var(--nutri-warn-ink);
+    border: 1px solid rgba(180, 83, 9, 0.35);
+}
+
+.bsv-calc-metric-tile {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-calc-metric-tile.is-primary {
+    border-color: var(--color-terracotta-seal);
+}
+
+.bsv-calc-confirm-box {
+    background-color: var(--color-parchment);
+    border: 1.5px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.bsv-calc-confirm-box.is-confirmed {
+    border-color: rgba(21, 128, 61, 0.5);
+    background-color: rgba(220, 252, 231, 0.45);
+}
+
+.bsv-calc-confirm-box.is-error {
+    border-color: var(--nutri-danger);
+    background-color: var(--nutri-danger-bg);
+}
+
+.bsv-seg-group > .btn {
+    border-radius: 0;
+}
+
+.bsv-seg-group > .btn:first-child {
+    border-top-left-radius: var(--bsv-radius-btn);
+    border-bottom-left-radius: var(--bsv-radius-btn);
+}
+
+.bsv-seg-group > .btn:last-child {
+    border-top-right-radius: var(--bsv-radius-btn);
+    border-bottom-right-radius: var(--bsv-radius-btn);
+}
+
+@media (min-width: 992px) {
+    .bsv-calc-sticky {
+        position: sticky;
+        top: calc(var(--bsv-header-h, 74px) + 1.5rem);
+    }
+}
+
+/* Compact Allergen Pill Chips + Progressive Disclosure (/calculator Khối 3) */
+.bsv-allergen-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bsv-allergen-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bsv-allergen-chip:hover {
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-allergen-chip.is-selected {
+    background-color: var(--nutri-danger-bg);
+    border: 1.5px solid rgba(220, 38, 38, 0.55);
+    color: var(--nutri-danger-ink);
+    font-weight: 600;
+}
+
+.bsv-allergen-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--bsv-radius-pill);
+    flex-shrink: 0;
+}
+
+.bsv-allergen-dot.is-allergy { background-color: var(--nutri-danger); }
+.bsv-allergen-dot.is-intolerance { background-color: var(--nutri-protein); }
+
+.bsv-allergen-summary {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-allergen-summary-row {
+    padding-block: 0.5rem;
+}
+
+.bsv-allergen-summary-row:first-child {
+    padding-top: 0;
+}
+
+.bsv-allergen-summary-row:last-child {
+    padding-bottom: 0;
+}
+
+.bsv-allergen-summary-row + .bsv-allergen-summary-row {
+    border-top: 1px solid var(--color-warm-taupe);
+}
+
 .bsv-aged-section {
     background-color: var(--color-aged-paper);
     border-bottom: 1px solid var(--color-warm-taupe);

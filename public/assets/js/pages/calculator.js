@@ -28,10 +28,10 @@
 
     const DEFAULT_SAMPLE_INPUT = Object.freeze({
         gender: 'male',
-        birth_date: '1998-01-01',
+        birth_date: '1997-06-01',
         height_cm: 170,
-        weight_kg: 65,
-        activity_level: 'light',
+        weight_kg: 62,
+        activity_level: 'sedentary',
         goal: 'maintain',
         conditions: [],
         allergies: [],
@@ -88,9 +88,12 @@
             noAllergyChecked: false,
             allergenDeclared: false,
 
-            // Cờ sàng lọc y tế ngoài phạm vi (CHỈ giữ trên RAM phiên hiện tại, TUYỆT ĐỐI không lưu localStorage/DB)
+            // Cờ sàng lọc y tế & xác nhận phạm vi (CHỈ giữ trên RAM phiên hiện tại, TUYỆT ĐỐI không lưu localStorage/DB)
             is_pregnant_or_lactating: false,
             has_excluded_medical_condition: false,
+            eligibilityConfirmed: false,
+            showExcludedOptions: false,
+            confirmError: '',
 
             // Trạng thái UI
             isSampleProfile: true,
@@ -108,6 +111,7 @@
                 if (!saved || typeof saved !== 'object' || saved.schema_version !== SCHEMA_VERSION) {
                     this.isSampleProfile = true;
                     this.hasSavedProfile = false;
+                    this.eligibilityConfirmed = false;
                     return false;
                 }
 
@@ -125,6 +129,7 @@
                 this.noAllergyChecked = this.allergenDeclared && this.allergies.length === 0;
                 this.isSampleProfile = false;
                 this.hasSavedProfile = true;
+                this.eligibilityConfirmed = true;
                 return true;
             },
 
@@ -132,6 +137,27 @@
                 this.savedBanner = '';
                 this.savedReminder = '';
                 this.clearedBanner = '';
+                this.confirmError = '';
+            },
+
+            toggleExcludedOptions() {
+                this.showExcludedOptions = !this.showExcludedOptions;
+            },
+
+            onExclusionFlagChanged() {
+                this.markEdited();
+                if (this.is_pregnant_or_lactating || this.has_excluded_medical_condition) {
+                    this.eligibilityConfirmed = false;
+                }
+            },
+
+            onEligibilityConfirmChanged() {
+                this.confirmError = '';
+                if (this.eligibilityConfirmed) {
+                    this.is_pregnant_or_lactating = false;
+                    this.has_excluded_medical_condition = false;
+                    this.showExcludedOptions = false;
+                }
             },
 
             toggleCondition(code) {
@@ -226,6 +252,27 @@
                     || reasons.includes('EXCLUDED_MEDICAL_CONDITION');
             },
 
+            get canSave() {
+                return Boolean(this.result && this.result.eligible && this.eligibilityConfirmed);
+            },
+
+            submitProfile() {
+                const res = this.result;
+                if (!res || !res.eligible) {
+                    this.savedBanner = '';
+                    return { ok: false, reasons: (res && res.reject_reasons) || ['INELIGIBLE'] };
+                }
+
+                if (!this.eligibilityConfirmed) {
+                    this.savedBanner = '';
+                    this.confirmError = 'Vui lòng tick ô xác nhận phạm vi áp dụng ở trên trước khi lưu. Nếu bạn thuộc nhóm loại trừ, hãy tham khảo trực tiếp bác sĩ thay vì dùng công cụ này.';
+                    return { ok: false, reasons: ['CONFIRMATION_REQUIRED'] };
+                }
+
+                this.confirmError = '';
+                return this.saveProfile();
+            },
+
             saveProfile() {
                 const res = this.result;
                 if (!res || !res.eligible) {
@@ -281,6 +328,9 @@
                 this.allergenDeclared = false;
                 this.is_pregnant_or_lactating = false;
                 this.has_excluded_medical_condition = false;
+                this.eligibilityConfirmed = false;
+                this.showExcludedOptions = false;
+                this.confirmError = '';
                 this.isSampleProfile = true;
                 this.hasSavedProfile = false;
                 this.savedBanner = '';
