@@ -188,6 +188,76 @@ for (const tc of fixtures.apply_swap_cases) {
 if (!phpDump) {
     failed++;
     console.error('[FAIL] TC-1A2-18 - Không thể đối chiếu chéo với PHP');
+} else if (phpDump.allergen_matrix && Array.isArray(phpDump.allergen_matrix.catalog)) {
+    // 6. Exhaustive 100% Allergen Matrix Scan & 1:1 PHP <-> JS Parity (Task 1A.7)
+    const matrix = phpDump.allergen_matrix;
+    const all11 = matrix.allergens || [];
+    let jsTotal = 0;
+    const jsFailures = [];
+    let parityDrift = 0;
+
+    for (const entry of matrix.catalog) {
+        const dishObj = entry.dish;
+        const dishMods = entry.modifiers || [];
+        const variants = [{ key: 'base', mods: [] }];
+        for (const m of dishMods) {
+            variants.push({ key: 'mod_' + m.id, mods: [m] });
+        }
+
+        for (const v of variants) {
+            const unionSet = new Set(dishObj.allergens_json || []);
+            for (const m of v.mods) {
+                for (const a of (m.add_allergens_json || [])) unionSet.add(a);
+            }
+            const expectedUnion = Array.from(unionSet).sort();
+
+            for (const code of all11) {
+                jsTotal++;
+                const res = engine.analyzeTray(
+                    [{ dish: dishObj, modifiers: v.mods, qty: 1 }],
+                    { conditions: [], allergies: [code], allergen_declared: true }
+                );
+                const comboKey = `${dishObj.id}:${v.key}:${code}`;
+                const jsSig = {
+                    safety_status: res.safety_status,
+                    suppress_score_praise: res.suppress_score_praise,
+                    conflicting_allergens: res.conflicting_allergens,
+                    allergens: res.allergens,
+                };
+
+                if (!deepEqual(res.allergens, expectedUnion)) {
+                    jsFailures.push(`${comboKey}: allergens mismatch`);
+                }
+                if (code === 'other') {
+                    if (res.safety_status === 'green' || res.conflicting_allergens.length > 0) {
+                        jsFailures.push(`${comboKey}: 'other' must never be green`);
+                    }
+                } else if (expectedUnion.includes(code)) {
+                    if (res.safety_status !== 'red' || !res.suppress_score_praise || !res.conflicting_allergens.includes(code)) {
+                        jsFailures.push(`${comboKey}: leaked allergen warning`);
+                    }
+                } else if (res.conflicting_allergens.includes(code)) {
+                    jsFailures.push(`${comboKey}: false positive allergen`);
+                }
+
+                const phpSig = matrix.results ? matrix.results[comboKey] : null;
+                if (!deepEqual(jsSig, phpSig)) {
+                    parityDrift++;
+                    if (jsFailures.length < 10) {
+                        jsFailures.push(`${comboKey}: PHP<->JS drift`);
+                    }
+                }
+            }
+        }
+    }
+
+    assertEq('TC-1A7-MATRIX-JS', `JS quét 100% tổ hợp dị ứng (${jsTotal} tổ hợp, ${matrix.dish_count} món × tùy biến × 11 mã)`, jsFailures.length, 0);
+    assertEq('TC-1A7-MATRIX-PARITY', `PHP<->JS 1:1 parity trên toàn bộ ${jsTotal} tổ hợp dị ứng`, parityDrift, 0);
+    if (jsFailures.length > 0) {
+        for (const msg of jsFailures.slice(0, 10)) {
+            console.error('       ->', msg);
+        }
+    }
 }
 
 console.log(`\nJS & CROSS-PARITY TEST SUMMARY: PASSED=${passed}, FAILED=${failed}`);

@@ -12,12 +12,23 @@ declare(strict_types=1);
 
 $rootDir = dirname(__DIR__, 2);
 require_once $rootDir . '/vendor/autoload.php';
+if (is_file($rootDir . '/.env') && class_exists(\Dotenv\Dotenv::class)) {
+    \Dotenv\Dotenv::createImmutable($rootDir)->safeLoad();
+}
+require_once $rootDir . '/config/database.php';
 
 use App\Services\NutritionRules;
 use App\Services\NutritionService;
 use App\Services\SmartSwapService;
 
-$dumpJson = in_array('--dump-json', array_slice($argv ?? [], 1), true);
+$args = array_slice($argv ?? [], 1);
+$dumpJson = in_array('--dump-json', $args, true);
+$dbOverride = null;
+foreach ($args as $arg) {
+    if (str_starts_with($arg, '--db=')) {
+        $dbOverride = substr($arg, 5);
+    }
+}
 
 $fixturesPath = __DIR__ . '/fixtures.json';
 $fixtures = json_decode((string)file_get_contents($fixturesPath), true, 512, JSON_THROW_ON_ERROR);
@@ -155,10 +166,138 @@ foreach ($fixtures['apply_swap_cases'] as $tc) {
     assertEq($id, 'next_tray', $nextTray, $tc['expected_tray'], $dumpJson);
 }
 
+// 6. Exhaustive 100% Allergen Matrix Scan trên toàn bộ dữ liệu thật từ DB (Task 1A.7)
+// Quét 100% tổ hợp: (mọi món published × [món gốc + từng tùy biến active] × 11 mã dị ứng)
+$matrixTotal = 0;
+$matrixFailures = [];
+$matrixDishes = [];
+$matrixResults = [];
+$all11Allergens = array_keys((array)config('allergens', []));
+
+try {
+    $pdo = \Database::connection($dbOverride);
+    $dbDishes = $pdo->query("SELECT * FROM dishes WHERE status = 'published' ORDER BY id ASC")->fetchAll(\PDO::FETCH_ASSOC);
+    $dbMods = $pdo->query("SELECT * FROM dish_modifiers WHERE status = 'active' ORDER BY id ASC")->fetchAll(\PDO::FETCH_ASSOC);
+
+    $modsByDishId = [];
+    foreach ($dbMods as $m) {
+        $mid = (int)$m['id'];
+        $did = (int)$m['dish_id'];
+        $modsByDishId[$did][] = [
+            'id'                     => $mid,
+            'dish_id'                => $did,
+            'code'                   => (string)$m['code'],
+            'group_code'             => $m['group_code'] !== null ? (string)$m['group_code'] : null,
+            'is_exclusive'           => (bool)$m['is_exclusive'],
+            'label_vi'               => (string)$m['label_vi'],
+            'pref_key'               => $m['pref_key'] !== null ? (string)$m['pref_key'] : null,
+            'delta_kcal'             => (float)$m['delta_kcal'],
+            'delta_carb_g'           => (float)$m['delta_carb_g'],
+            'delta_protein_g'        => (float)$m['delta_protein_g'],
+            'delta_fat_g'            => (float)$m['delta_fat_g'],
+            'delta_free_sugar_g'     => (float)$m['delta_free_sugar_g'],
+            'delta_sodium_mg'        => (int)$m['delta_sodium_mg'],
+            'add_allergens_json'     => json_decode((string)$m['add_allergens_json'], true) ?: [],
+            'remove_conditions_json' => json_decode((string)$m['remove_conditions_json'], true) ?: [],
+            'status'                 => (string)$m['status'],
+        ];
+    }
+
+    foreach ($dbDishes as $row) {
+        $did = (int)$row['id'];
+        $dishObj = [
+            'id'                      => $did,
+            'slug'                    => (string)$row['slug'],
+            'name_vi'                 => (string)$row['name_vi'],
+            'category'                => (string)$row['category'],
+            'dish_type'               => (string)$row['dish_type'],
+            'kcal'                    => (float)$row['kcal'],
+            'carb_g'                  => (float)$row['carb_g'],
+            'protein_g'               => (float)$row['protein_g'],
+            'fat_g'                   => (float)$row['fat_g'],
+            'free_sugar_g'            => (float)$row['free_sugar_g'],
+            'sodium_mg'               => (int)$row['sodium_mg'],
+            'gi_level'                => (string)$row['gi_level'],
+            'allergens_json'          => json_decode((string)$row['allergens_json'], true) ?: [],
+            'allergen_verified'       => (bool)$row['allergen_verified'],
+            'caution_conditions_json' => json_decode((string)$row['caution_conditions_json'], true) ?: [],
+            'tags_json'               => json_decode((string)$row['tags_json'], true) ?: [],
+            'status'                  => (string)$row['status'],
+        ];
+        $dishMods = $modsByDishId[$did] ?? [];
+        $matrixDishes[] = ['dish' => $dishObj, 'modifiers' => $dishMods];
+
+        // Tạo danh sách biến thể: [không modifier] + [từng modifier active của món]
+        $variants = [['key' => 'base', 'mods' => []]];
+        foreach ($dishMods as $m) {
+            $variants[] = ['key' => 'mod_' . $m['id'], 'mods' => [$m]];
+        }
+
+        foreach ($variants as $v) {
+            $expectedUnion = $dishObj['allergens_json'];
+            foreach ($v['mods'] as $m) {
+                $expectedUnion = array_merge($expectedUnion, $m['add_allergens_json']);
+            }
+            $expectedUnion = array_values(array_unique($expectedUnion));
+            sort($expectedUnion);
+
+            foreach ($all11Allergens as $code) {
+                $matrixTotal++;
+                $res = NutritionService::analyzeTray(
+                    [['dish' => $dishObj, 'modifiers' => $v['mods'], 'qty' => 1]],
+                    ['conditions' => [], 'allergies' => [$code], 'allergen_declared' => true]
+                );
+
+                $comboKey = "{$did}:{$v['key']}:{$code}";
+                $matrixResults[$comboKey] = [
+                    'safety_status'         => $res['safety_status'],
+                    'suppress_score_praise' => $res['suppress_score_praise'],
+                    'conflicting_allergens' => $res['conflicting_allergens'],
+                    'allergens'             => $res['allergens'],
+                ];
+
+                if ($res['allergens'] !== $expectedUnion) {
+                    $matrixFailures[] = "{$comboKey}: allergens mismatch";
+                }
+                if ($code === 'other') {
+                    if ($res['safety_status'] === 'green' || $res['conflicting_allergens'] !== []) {
+                        $matrixFailures[] = "{$comboKey}: 'other' must never be green";
+                    }
+                } elseif (in_array($code, $expectedUnion, true)) {
+                    if ($res['safety_status'] !== 'red' || !$res['suppress_score_praise'] || !in_array($code, $res['conflicting_allergens'], true)) {
+                        $matrixFailures[] = "{$comboKey}: leaked allergen warning!";
+                    }
+                } else {
+                    if (in_array($code, $res['conflicting_allergens'], true)) {
+                        $matrixFailures[] = "{$comboKey}: false positive allergen conflict";
+                    }
+                }
+            }
+        }
+    }
+} catch (\Throwable $e) {
+    $matrixFailures[] = 'DB error: ' . $e->getMessage();
+}
+
+$actualDump['allergen_matrix'] = [
+    'allergens'   => $all11Allergens,
+    'total'       => $matrixTotal,
+    'dish_count'  => count($matrixDishes),
+    'catalog'     => $matrixDishes,
+    'results'     => $matrixResults,
+];
+
+assertEq('TC-1A7-MATRIX', "Quét 100% tổ hợp dị ứng ({$matrixTotal} tổ hợp, " . count($matrixDishes) . ' món × tùy biến × 11 mã)', count($matrixFailures), 0, $dumpJson);
+if (!$dumpJson && $matrixFailures !== []) {
+    foreach (array_slice($matrixFailures, 0, 10) as $errLine) {
+        echo "       -> {$errLine}\n";
+    }
+}
+
 if ($dumpJson) {
     echo json_encode($actualDump, JSON_UNESCAPED_UNICODE);
     exit($failed === 0 ? 0 : 1);
 }
 
-echo "\nPHP TEST SUMMARY: PASSED={$passed}, FAILED={$failed}\n";
+echo "\nPHP TEST SUMMARY: PASSED={$passed}, FAILED={$failed} (Allergen matrix combinations verified: {$matrixTotal})\n";
 exit($failed === 0 ? 0 : 1);
