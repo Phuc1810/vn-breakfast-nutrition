@@ -35,6 +35,204 @@
         spice: 'Độ cay',
     });
 
+    const METRIC_LABELS_VI = Object.freeze({
+        kcal: 'Calo',
+        free_sugar_g: 'Đường tự do',
+        sodium_mg: 'Natri',
+    });
+
+    function round1(val) {
+        return Math.round(Number(val || 0) * 10) / 10;
+    }
+
+    function formatMetricWarningVi(metrics, level, dishType) {
+        const list = Array.isArray(metrics) ? metrics : [];
+        const unique = [];
+        for (let i = 0; i < list.length; i++) {
+            if (METRIC_LABELS_VI[list[i]] && !unique.includes(list[i])) {
+                unique.push(list[i]);
+            }
+        }
+        const isRed = level === 'red';
+        if (unique.length === 0) {
+            return isRed ? 'Vượt cao ngưỡng 1 bữa sáng' : 'Hơi vượt ngưỡng 1 bữa sáng';
+        }
+        if (unique.length === 1) {
+            const code = unique[0];
+            if (isRed) {
+                if (code === 'sodium_mg') {
+                    return dishType === 'soup' ? 'Nhiều Natri từ nước dùng' : 'Lượng Natri cao';
+                }
+                if (code === 'free_sugar_g') return 'Nhiều đường tự do';
+                return 'Rất giàu năng lượng';
+            }
+            if (code === 'sodium_mg') return 'Hơi cao Natri';
+            if (code === 'free_sugar_g') return 'Hơi nhiều đường tự do';
+            return 'Hơi giàu năng lượng';
+        }
+        const names = unique.map(function (c) { return METRIC_LABELS_VI[c]; });
+        return (isRed ? 'Cao ' : 'Hơi cao ') + names.join(' & ');
+    }
+
+    function computeMacroShares(totals) {
+        const t = totals || {};
+        const proteinKcal = Math.max(0, Number(t.protein_g || 0)) * 4;
+        const carbKcal = Math.max(0, Number(t.carb_g || 0)) * 4;
+        const fatKcal = Math.max(0, Number(t.fat_g || 0)) * 9;
+        const totalMacroKcal = proteinKcal + carbKcal + fatKcal;
+        const hasEnergy = totalMacroKcal >= 15;
+
+        if (totalMacroKcal <= 0) {
+            return { proteinPct: 0, carbPct: 0, fatPct: 0, hasEnergy: false };
+        }
+
+        let proteinPct = Math.round((proteinKcal / totalMacroKcal) * 100);
+        let carbPct = Math.round((carbKcal / totalMacroKcal) * 100);
+        if (proteinPct + carbPct > 100) {
+            carbPct = Math.max(0, 100 - proteinPct);
+        }
+        const fatPct = Math.max(0, 100 - proteinPct - carbPct);
+
+        return {
+            proteinPct: proteinPct,
+            carbPct: carbPct,
+            fatPct: fatPct,
+            hasEnergy: hasEnergy,
+        };
+    }
+
+    function computeThresholdBars(totals, baseDish, qty, targets) {
+        const t = totals || {};
+        const d = baseDish || {};
+        const q = Math.max(1, Number(qty || 1));
+        const tg = targets || {};
+
+        const defs = [
+            {
+                key: 'kcal',
+                label: 'Năng lượng (Calo)',
+                unit: 'kcal',
+                current: Math.round(Number(t.kcal || 0)),
+                baseVal: Math.round(Number(d.kcal || 0) * q),
+                target: Math.max(1, Math.round(Number(tg.target_kcal || 500))),
+                isInt: true,
+            },
+            {
+                key: 'free_sugar_g',
+                label: 'Đường tự do',
+                unit: 'g',
+                current: round1(t.free_sugar_g),
+                baseVal: round1(Number(d.free_sugar_g || 0) * q),
+                target: Math.max(1, round1(tg.max_free_sugar_g || 10)),
+                isInt: false,
+            },
+            {
+                key: 'sodium_mg',
+                label: 'Natri (Muối)',
+                unit: 'mg',
+                current: Math.round(Number(t.sodium_mg || 0)),
+                baseVal: Math.round(Number(d.sodium_mg || 0) * q),
+                target: Math.max(1, Math.round(Number(tg.max_sodium_mg || 600))),
+                isInt: true,
+            },
+        ];
+
+        return defs.map(function (item) {
+            const pct = item.target > 0 ? Math.round((item.current / item.target) * 100) : 0;
+            const rawDelta = item.current - item.baseVal;
+            const delta = item.isInt ? Math.round(rawDelta) : round1(rawDelta);
+            let level = 'safe';
+            if (pct > 150) {
+                level = 'danger';
+            } else if (pct > 100) {
+                level = 'warn';
+            }
+            const barWidthPct = item.current <= 0
+                ? 0
+                : Math.min(100, Math.max(3, Math.round((pct / 160) * 100)));
+
+            return {
+                key: item.key,
+                label: item.label,
+                unit: item.unit,
+                current: item.current,
+                target: item.target,
+                delta: delta,
+                pct: pct,
+                barWidthPct: barWidthPct,
+                thresholdMarkerPct: 62.5,
+                level: level,
+            };
+        });
+    }
+
+    function resolveBadgeAndSummary(dish, analysis, guestProfile) {
+        const status = (analysis && analysis.safety_status) || 'yellow';
+        const profile = guestProfile || {};
+        const allergenDeclared = Boolean(profile.allergen_declared);
+        const conflicting = (analysis && Array.isArray(analysis.conflicting_allergens))
+            ? analysis.conflicting_allergens : [];
+        const redMetrics = (analysis && Array.isArray(analysis.red_metrics))
+            ? analysis.red_metrics : [];
+        const yellowMetrics = (analysis && Array.isArray(analysis.yellow_metrics))
+            ? analysis.yellow_metrics : [];
+        const activeConditions = (analysis && Array.isArray(analysis.active_conditions))
+            ? analysis.active_conditions : [];
+        const hasOtherAllergy = Boolean(
+            (analysis && analysis.has_other_allergy)
+            || (Array.isArray(profile.allergies) && profile.allergies.includes('other'))
+        );
+
+        if (conflicting.length > 0) {
+            return {
+                badgeVariant: 'danger',
+                badgeLabel: 'Cảnh báo dị ứng',
+                statusSummary: 'Trùng thành phần dị ứng bạn đã khai báo',
+            };
+        }
+
+        if (status === 'red') {
+            return {
+                badgeVariant: 'danger',
+                badgeLabel: 'Nên hạn chế',
+                statusSummary: formatMetricWarningVi(redMetrics, 'red', dish && dish.dish_type) + ' so với ngưỡng 1 bữa sáng',
+            };
+        }
+
+        if (status === 'green') {
+            return {
+                badgeVariant: 'safe',
+                badgeLabel: 'Phù hợp',
+                statusSummary: 'An toàn dị ứng & đạt ngưỡng 1 bữa sáng',
+            };
+        }
+
+        if (!allergenDeclared && yellowMetrics.length === 0 && activeConditions.length === 0 && !hasOtherAllergy) {
+            return {
+                badgeVariant: 'neutral',
+                badgeLabel: 'Chưa lọc dị ứng',
+                statusSummary: 'Chỉ số dinh dưỡng trong ngưỡng chuẩn — chưa lọc dị ứng',
+            };
+        }
+
+        let summary = 'Cần cân nhắc trước khi thêm vào khay';
+        if (yellowMetrics.length > 0) {
+            summary = formatMetricWarningVi(yellowMetrics, 'yellow', dish && dish.dish_type) + ' so với ngưỡng 1 bữa sáng';
+        } else if (activeConditions.length > 0) {
+            summary = 'Có lưu ý với tình trạng sức khỏe bạn đã chọn';
+        } else if (hasOtherAllergy) {
+            summary = 'Cần tự kiểm tra chất dị ứng khác trước khi ăn';
+        } else if (dish && !dish.allergen_verified) {
+            summary = 'Thành phần dị ứng của món này chưa được xác minh đầy đủ';
+        }
+
+        return {
+            badgeVariant: 'warn',
+            badgeLabel: 'Cân nhắc',
+            statusSummary: summary,
+        };
+    }
+
     function groupModifiers(modifiers) {
         const list = (Array.isArray(modifiers) ? modifiers : []).filter(function (m) {
             return m && String(m.status || 'active') === 'active';
@@ -127,6 +325,18 @@
                 return (ds && ds.engine) || fallbackEngine;
             },
 
+            get hasCustomTargets() {
+                return Boolean(
+                    this.guestProfile
+                    && this.guestProfile.targets
+                    && Number(this.guestProfile.targets.target_kcal) > 0
+                );
+            },
+
+            get allergenDeclared() {
+                return Boolean(this.guestProfile && this.guestProfile.allergen_declared);
+            },
+
             get modifierGroups() {
                 if (!this.dish) return { exclusiveGroups: [], independent: [] };
                 return groupModifiers(this.dish.modifiers || []);
@@ -139,6 +349,11 @@
                     mod,
                     this.dish.modifiers || []
                 );
+                this.addedToast = '';
+            },
+
+            resetModifiers() {
+                this.selectedModifierIds = [];
                 this.addedToast = '';
             },
 
@@ -157,15 +372,34 @@
                 );
 
                 const status = analysis.safety_status || 'yellow';
-                const badgeLabel = status === 'green' ? 'Phù hợp' : (status === 'red' ? 'Hạn chế' : 'Cân nhắc');
+                const resolved = resolveBadgeAndSummary(this.dish, analysis, this.guestProfile);
+                const macroShares = computeMacroShares(computed.totals);
+                const thresholdBars = computeThresholdBars(
+                    computed.totals,
+                    this.dish,
+                    this.qty,
+                    analysis.targets
+                );
 
                 return {
                     computed: computed,
                     analysis: analysis,
                     safety_status: status,
-                    badgeLabel: badgeLabel,
+                    badgeVariant: resolved.badgeVariant,
+                    badgeLabel: resolved.badgeLabel,
+                    statusSummary: resolved.statusSummary,
+                    macroShares: macroShares,
+                    thresholdBars: thresholdBars,
                     showCrossContactWarning: analysis.conflicting_allergens.length > 0,
                 };
+            },
+
+            isConflictingAllergen(code) {
+                const ev = this.evaluation;
+                if (!ev || !ev.analysis || !Array.isArray(ev.analysis.conflicting_allergens)) {
+                    return false;
+                }
+                return ev.analysis.conflicting_allergens.includes(code);
             },
 
             allergenLabel(code) {
@@ -189,6 +423,8 @@
     return {
         groupModifiers,
         toggleModifierInList,
+        computeMacroShares,
+        computeThresholdBars,
         createDishDetailController,
     };
 });

@@ -1512,6 +1512,18 @@ body.bsv-theme-parchment .form-check-input:checked {
     font-weight: 600;
 }
 
+.badge-nutri-neutral {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(254, 249, 239, 0.94);
+    color: var(--color-ink);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-pill);
+    padding: 0.3rem 0.65rem;
+    font-weight: 600;
+}
+
 /* Nhãn tín hiệu tinh tế cho lưới món trưng bày trên Trang chủ (giảm Alert Fatigue) */
 .bsv-signal-pill {
     display: inline-flex;
@@ -2455,6 +2467,8 @@ body.bsv-theme-parchment .progress-bar {
 }
 
 .dish-card-media {
+    position: relative;
+    isolation: isolate;
     width: 100%;
     aspect-ratio: 3 / 2;
     overflow: hidden;
@@ -2462,10 +2476,21 @@ body.bsv-theme-parchment .progress-bar {
     border-bottom: 1px solid var(--color-warm-taupe);
 }
 
+.dish-card-media > a {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .dish-card-media img {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
     transition: transform 0.35s var(--bsv-ease-out);
 }
@@ -2473,6 +2498,774 @@ body.bsv-theme-parchment .progress-bar {
 .bsv-dish-card:hover .dish-card-media img {
     transform: scale(1.03);
 }
+
+/* Warm Parchment Studio Stage cho toàn bộ 17 đồ uống PNG trong suốt (không dùng ::before blur gây xám nền) */
+.dish-card-media.is-drink-studio {
+    background: radial-gradient(
+        circle at 50% 44%,
+        var(--color-parchment) 0%,
+        var(--color-aged-paper) 100%
+    );
+}
+
+.dish-card-media.is-drink-studio img {
+    object-fit: contain;
+    object-position: center;
+    padding: 0.7rem 0.85rem;
+    box-sizing: border-box;
+    filter: drop-shadow(0 10px 18px rgba(42, 43, 47, 0.14));
+}
+
+.bsv-dish-card:hover .dish-card-media.is-drink-studio img {
+    transform: scale(1.045);
+}
+
+/* Portrait Ambient Frame cho ảnh món ăn chụp dọc nền đặc (vd: yen_mach_trung.jpg, ratio < 0.92) */
+.dish-card-media.is-portrait-fit {
+    background-color: var(--color-aged-paper);
+}
+
+.dish-card-media.is-portrait-fit::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    z-index: 0;
+    background-image: var(--dish-bg-img, none);
+    background-size: cover;
+    background-position: center;
+    filter: blur(22px) saturate(1.12);
+    transform: scale(1.18);
+    opacity: 0.34;
+    pointer-events: none;
+}
+
+.dish-card-media.is-portrait-fit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(254, 249, 239, 0.14) 0%,
+        rgba(245, 238, 225, 0.56) 100%
+    );
+    pointer-events: none;
+}
+
+.dish-card-media.is-portrait-fit img {
+    object-fit: contain;
+    object-position: center;
+    padding: 0.65rem 0.75rem;
+    box-sizing: border-box;
+    filter: drop-shadow(0 8px 18px rgba(42, 43, 47, 0.15));
+}
+
+.bsv-dish-card:hover .dish-card-media.is-portrait-fit img {
+    transform: scale(1.04);
+}
+
+.bsv-card-badge-slot {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+}
+
+/* Menus Page & Real-Time Customize Modal — Warm Parchment Native (/menus) */
+/* Phương án 3: Full-Bleed Editorial Masthead tràn sau Adaptive Header + Overlap Filter Bar */
+.bsv-menus-masthead {
+    position: relative;
+    width: 100%;
+    margin-top: calc(var(--bsv-header-h, 70px) * -1);
+    min-height: 325px;
+    background-color: #211c19;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+
+@media (min-width: 768px) {
+    .bsv-menus-masthead {
+        min-height: 380px;
+    }
+}
+
+.bsv-menus-masthead-img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    will-change: transform, filter;
+    animation: bsvMenusPhotoSettle 950ms var(--bsv-ease-out) both;
+}
+
+.bsv-menus-masthead-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(20, 16, 14, 0.74) 0%,
+            rgba(20, 16, 14, 0.42) 26%,
+            rgba(20, 16, 14, 0.36) 68%,
+            rgba(254, 249, 239, 0.86) 94%,
+            var(--color-parchment) 100%
+        ),
+        radial-gradient(
+            ellipse 70% 80% at 50% 48%,
+            rgba(24, 19, 16, 0.72) 0%,
+            rgba(24, 19, 16, 0.42) 58%,
+            rgba(24, 19, 16, 0.2) 100%
+        );
+}
+
+.bsv-menus-masthead-stage {
+    padding-top: calc(var(--bsv-header-h, 74px) + 2rem);
+    padding-bottom: 4.5rem;
+}
+
+@media (min-width: 768px) {
+    .bsv-menus-masthead-stage {
+        padding-top: calc(var(--bsv-header-h, 74px) + 2.5rem);
+        padding-bottom: 5.25rem;
+    }
+}
+
+.bsv-menus-masthead-copy {
+    max-width: 740px;
+    margin-inline: auto;
+    animation: bsvMenusCopyIn 620ms var(--bsv-ease-out) 80ms both;
+}
+
+.bsv-menus-masthead-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 3.8vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+    color: var(--color-parchment);
+    text-shadow: 0 2px 18px rgba(20, 16, 14, 0.42);
+    text-wrap: balance;
+}
+
+.bsv-menus-masthead-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: #f3c9b1;
+}
+
+.bsv-menus-masthead-lead {
+    font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+    line-height: 1.55;
+    color: rgba(254, 249, 239, 0.93);
+    max-width: 60ch;
+    margin-inline: auto;
+    text-shadow: 0 1px 10px rgba(20, 16, 14, 0.4);
+}
+
+.bsv-menus-masthead-cta {
+    border-radius: var(--bsv-radius-btn);
+    border: 1.5px solid rgba(254, 249, 239, 0.72);
+    background-color: rgba(24, 19, 16, 0.42);
+    color: var(--color-parchment);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.bsv-menus-masthead-cta:hover,
+.bsv-menus-masthead-cta:focus-visible {
+    background-color: var(--color-terracotta-seal);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+}
+
+.bsv-menus-overlap-body {
+    position: relative;
+    z-index: 2;
+    margin-top: -32px;
+    animation: bsvMenusRise 680ms var(--bsv-ease-out) 160ms both;
+}
+
+@media (min-width: 768px) {
+    .bsv-menus-overlap-body {
+        margin-top: -46px;
+    }
+}
+
+.bsv-menus-overlap-body .bsv-menus-filter-bar {
+    box-shadow: var(--shadow-focus);
+}
+
+.bsv-adv-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 360ms var(--bsv-ease-out),
+                opacity 280ms var(--bsv-ease-out);
+}
+
+.bsv-adv-collapse.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.bsv-adv-collapse-inner {
+    overflow: hidden;
+}
+
+@keyframes bsvMenusPhotoSettle {
+    from {
+        transform: scale(1.06);
+        filter: blur(4px);
+    }
+    to {
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes bsvMenusCopyIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes bsvMenusRise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Stagger 3 cột thuần GPU cho thẻ món trong Alpine x-for & Load More (0% nguy cơ tàng hình) */
+.bsv-menu-card-item {
+    animation: bsvMenuCardIn 360ms var(--bsv-ease-out) var(--bsv-card-delay, 0ms) both;
+}
+
+.bsv-card-col-0 { --bsv-card-delay: 0ms; }
+.bsv-card-col-1 { --bsv-card-delay: 45ms; }
+.bsv-card-col-2 { --bsv-card-delay: 90ms; }
+
+@keyframes bsvMenuCardIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.bsv-menus-allergy-strip {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+}
+
+.bsv-cat-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+@media (min-width: 768px) {
+    .bsv-cat-tabs {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
+    }
+}
+
+.bsv-cat-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.05rem;
+    min-height: 44px;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bsv-cat-tab:hover {
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-cat-tab:active {
+    transform: scale(0.98);
+}
+
+.bsv-cat-tab.is-active {
+    background-color: var(--color-terracotta-seal);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+}
+
+.bsv-cat-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.78;
+}
+
+.bsv-cat-tab.is-active .bsv-cat-count {
+    opacity: 0.92;
+}
+
+.bsv-menus-filter-bar {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+}
+
+.bsv-search-wrap {
+    position: relative;
+}
+
+.bsv-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-terracotta-seal);
+    pointer-events: none;
+    z-index: 2;
+}
+
+body.bsv-theme-parchment .bsv-search-wrap .form-control {
+    padding-left: 2.75rem;
+}
+
+.bsv-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.45rem 1rem;
+    min-height: 44px;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bsv-filter-chip:hover {
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-filter-chip.is-active {
+    background-color: var(--color-terracotta-seal);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+    font-weight: 600;
+}
+
+.bsv-dish-type-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-graphite);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.bsv-caffeine-note {
+    background-color: var(--nutri-warn-bg);
+    border: 1px solid rgba(180, 83, 9, 0.3);
+    border-radius: var(--bsv-radius-sm);
+    color: var(--nutri-warn-ink);
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.65rem;
+}
+
+.bsv-empty-state {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+}
+
+.bsv-load-more-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.bsv-load-progress-track {
+    width: 100%;
+    max-width: 240px;
+    height: 4px;
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-xs);
+    overflow: hidden;
+}
+
+.bsv-load-progress-fill {
+    height: 100%;
+    background-color: var(--color-terracotta-seal);
+    border-radius: var(--bsv-radius-xs);
+    transition: width 0.35s var(--bsv-ease-out);
+}
+
+.bsv-modal-surface {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+}
+
+.bsv-modal-header {
+    background-color: var(--color-aged-paper);
+    border-bottom: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-modal-footer {
+    background-color: var(--color-aged-paper);
+    border-top: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-modal-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--color-ink);
+}
+
+.bsv-modal-metrics-box {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-modal-metric-tile {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-sm);
+}
+
+.bsv-modifier-option {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.bsv-modifier-option:hover {
+    border-color: var(--color-terracotta-seal);
+}
+
+.bsv-modifier-option.is-selected {
+    background-color: var(--color-aged-paper);
+    border: 1.5px solid var(--color-terracotta-seal);
+    color: var(--color-ink);
+}
+
+.bsv-healthy-tip-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.55rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--nutri-safe-bg);
+    border: 1px solid rgba(21, 128, 61, 0.35);
+    color: var(--nutri-safe-ink);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.bsv-qty-control > .btn {
+    border-radius: 0;
+}
+
+.bsv-qty-control > .btn:first-child {
+    border-top-left-radius: var(--bsv-radius-btn);
+    border-bottom-left-radius: var(--bsv-radius-btn);
+}
+
+.bsv-qty-control > .btn:last-child {
+    border-top-right-radius: var(--bsv-radius-btn);
+    border-bottom-right-radius: var(--bsv-radius-btn);
+}
+
+/* ==========================================================================
+   Dish Detail Page (/menus/{slug}) — Warm Parchment Bento 2-Band Layout
+   ========================================================================== */
+.bsv-detail-masthead {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-warm-taupe);
+}
+
+.bsv-detail-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+    color: var(--color-ink);
+    text-wrap: balance;
+}
+
+.bsv-detail-hero-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    overflow: hidden;
+}
+
+.bsv-detail-hero-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 300px;
+    border-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        circle at 50% 45%,
+        var(--color-parchment) 0%,
+        var(--color-aged-paper) 74%,
+        #ece2d1 100%
+    );
+}
+
+.bsv-detail-hero-stage.is-cutout-studio,
+.bsv-detail-hero-stage.is-drink-studio {
+    padding: 1.5rem;
+}
+
+.bsv-detail-hero-stage.is-cutout-studio img,
+.bsv-detail-hero-stage.is-drink-studio img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    padding: 0;
+    filter: drop-shadow(0 14px 24px rgba(42, 43, 47, 0.14));
+}
+
+.bsv-detail-hero-stage.is-portrait-fit img {
+    max-height: 360px;
+}
+
+.bsv-detail-hero-card:hover .bsv-detail-hero-stage img {
+    transform: scale(1.025);
+}
+
+.bsv-detail-serving-band {
+    background-color: rgba(254, 249, 239, 0.78);
+    border-top: 1px solid var(--color-warm-taupe);
+    padding: 1.25rem 1.35rem;
+}
+
+.bsv-detail-weight-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.bsv-detail-chart-panel {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-macro-stack-track {
+    display: flex;
+    width: 100%;
+    height: 12px;
+    gap: 2px;
+    border-radius: var(--bsv-radius-xs);
+    background-color: var(--color-aged-paper);
+    overflow: hidden;
+}
+
+.bsv-macro-seg {
+    height: 100%;
+    border-radius: var(--bsv-radius-xs);
+    transition: width 360ms var(--bsv-ease-out), opacity 240ms ease;
+}
+
+.bsv-macro-seg.is-protein { background-color: var(--nutri-protein); }
+.bsv-macro-seg.is-carb { background-color: var(--nutri-carb); }
+.bsv-macro-seg.is-fat { background-color: var(--nutri-fat); }
+.bsv-macro-seg.is-muted { opacity: 0.24; }
+
+.bsv-macro-chip {
+    background-color: var(--color-aged-paper);
+    border: 1px solid rgba(209, 201, 191, 0.8);
+    border-radius: var(--bsv-radius-sm);
+    padding: 0.55rem 0.75rem;
+}
+
+.bsv-macro-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--bsv-radius-xs);
+    flex-shrink: 0;
+}
+
+.bsv-macro-swatch.is-protein { background-color: var(--nutri-protein); }
+.bsv-macro-swatch.is-carb { background-color: var(--nutri-carb); }
+.bsv-macro-swatch.is-fat { background-color: var(--nutri-fat); }
+
+.bsv-thresh-track {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-xs);
+    overflow: hidden;
+}
+
+.bsv-thresh-fill {
+    height: 100%;
+    border-radius: var(--bsv-radius-xs);
+    transition: width 360ms var(--bsv-ease-out), background-color 240ms ease;
+}
+
+.bsv-thresh-fill.is-safe { background-color: var(--nutri-safe); }
+.bsv-thresh-fill.is-warn { background-color: var(--nutri-warn); }
+.bsv-thresh-fill.is-danger { background-color: var(--nutri-danger); }
+
+.bsv-thresh-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background-color: rgba(42, 43, 47, 0.35);
+    pointer-events: none;
+}
+
+.bsv-thresh-val.is-safe { color: var(--nutri-safe); }
+.bsv-thresh-val.is-warn { color: var(--nutri-warn); }
+.bsv-thresh-val.is-danger { color: var(--nutri-danger); }
+
+.bsv-delta-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--bsv-radius-pill);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.bsv-delta-badge.is-better {
+    background-color: var(--nutri-safe-bg);
+    color: var(--nutri-safe-ink);
+}
+
+.bsv-delta-badge.is-higher {
+    background-color: var(--nutri-warn-bg);
+    color: var(--nutri-warn-ink);
+}
+
+.bsv-detail-empty-mods {
+    background-color: var(--color-parchment);
+    border: 1px dashed var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-graphite);
+}
+
+.bsv-detail-info-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+}
+
+.bsv-allergen-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--nutri-danger-bg);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: var(--nutri-danger-ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.bsv-allergen-tag.is-hit {
+    background-color: var(--nutri-danger);
+    border-color: var(--nutri-danger);
+    color: var(--color-parchment);
+    font-weight: 600;
+}
+
+.bsv-gi-note-box {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+}
+
+.bsv-gi-text-high { color: var(--nutri-warn); }
+.bsv-gi-text-low { color: var(--nutri-safe); }
+.bsv-gi-text-medium { color: var(--color-graphite); }
 
 /* ==========================================================================
    Warm Parchment Compatibility Bridge for Unmigrated Mốc 1A Views
@@ -2666,6 +3459,16 @@ body.bsv-theme-parchment .alert-info {
     .btn,
     .bsv-dish-card,
     .dish-card-media img,
+    .dish-card-media.is-drink-studio img,
+    .dish-card-media.is-portrait-fit img,
+    .bsv-filter-chip,
+    .bsv-cat-tab,
+    .bsv-load-progress-fill,
+    .bsv-modifier-option,
+    .bsv-menus-masthead-img,
+    .bsv-menus-masthead-copy,
+    .bsv-menus-overlap-body,
+    .bsv-adv-collapse,
     .bsv-hero-grid,
     .bsv-hero-copy,
     .bsv-hero-widget-wrap,
@@ -2673,6 +3476,9 @@ body.bsv-theme-parchment .alert-info {
     .bsv-hero-video-toggle,
     .bsv-mchart-fill,
     .bsv-mchart-seg,
+    .bsv-macro-seg,
+    .bsv-thresh-fill,
+    .bsv-detail-hero-stage img,
     .bsv-sim-collapse,
     .bsv-sim-connector,
     .bsv-score-ring-sm {
@@ -2683,9 +3489,17 @@ body.bsv-theme-parchment .alert-info {
         transition-delay: 0ms !important;
     }
 
-    .bsv-sim-collapse:not(.is-open) {
+    .bsv-sim-collapse:not(.is-open),
+    .bsv-adv-collapse:not(.is-open) {
         opacity: 0;
         display: none;
+    }
+
+    .bsv-menus-masthead-img,
+    .bsv-menus-masthead-copy,
+    .bsv-menus-overlap-body,
+    .bsv-menu-card-item {
+        animation: none;
     }
 
     .bsv-hero-widget-wrap:not(.is-open) {
