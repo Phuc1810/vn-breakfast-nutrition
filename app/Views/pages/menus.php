@@ -510,10 +510,10 @@ $regionLabels = [
                         </div>
                     </template>
 
-                    <!-- Cảnh báo bệnh nền còn hiệu lực sau tùy biến -->
+                    <!-- Lưu ý theo tình trạng sức khỏe sau tùy biến -->
                     <template x-if="modalEval && modalEval.analysis.active_conditions.length > 0">
                         <div class="alert alert-warning small mb-3" role="alert">
-                            <div class="fw-bold mb-1"><i class="fa-solid fa-heart-pulse me-1" aria-hidden="true"></i>Lưu ý bệnh nền còn hiệu lực:</div>
+                            <div class="fw-bold mb-1"><i class="fa-solid fa-heart-pulse me-1" aria-hidden="true"></i>Lưu ý theo tình trạng sức khỏe của bạn:</div>
                             <ul class="mb-0 ps-3">
                                 <template x-for="cond in modalEval.analysis.active_conditions" :key="cond.code">
                                     <li x-text="cond.label"></li>
@@ -526,7 +526,7 @@ $regionLabels = [
                     <template x-if="modalEval">
                         <div class="bsv-modal-metrics-box p-3 mb-3">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                <span class="small fw-semibold bsv-ink">6 chỉ số sau tùy biến (×<span class="bsv-tabular" x-text="modalQty"></span>)</span>
+                                <span class="small fw-semibold bsv-ink">Dinh dưỡng ước tính (<span class="bsv-tabular" x-text="modalQty"></span> phần)</span>
                                 <span
                                     class="badge"
                                     :class="{
@@ -564,13 +564,13 @@ $regionLabels = [
                                 </div>
                                 <div class="col-4 col-sm-2">
                                     <div class="bsv-modal-metric-tile p-2">
-                                        <div class="bsv-muted-ink">Carb</div>
+                                        <div class="bsv-muted-ink">Tinh bột</div>
                                         <strong class="nutri-text-carb" x-text="modalEval.computed.totals.carb_g + 'g'"></strong>
                                     </div>
                                 </div>
                                 <div class="col-4 col-sm-2">
                                     <div class="bsv-modal-metric-tile p-2">
-                                        <div class="bsv-muted-ink">Fat</div>
+                                        <div class="bsv-muted-ink">Chất béo</div>
                                         <strong class="nutri-text-fat" x-text="modalEval.computed.totals.fat_g + 'g'"></strong>
                                     </div>
                                 </div>
@@ -593,7 +593,7 @@ $regionLabels = [
                     <!-- Nhóm tùy biến loại trừ (is_exclusive = 1) -->
                     <template x-for="grp in modalModifierGroups.exclusiveGroups" :key="grp.group_code">
                         <div class="mb-3">
-                            <div class="small fw-semibold bsv-accent-ink mb-2" x-text="grp.label + ' (chọn tối đa 1)'"></div>
+                            <div class="small fw-semibold bsv-accent-ink mb-2" x-text="grp.label + ' (chọn 1 mức)'"></div>
                             <div class="d-grid gap-2">
                                 <template x-for="mod in grp.items" :key="mod.id">
                                     <label
@@ -603,7 +603,7 @@ $regionLabels = [
                                         <span class="d-flex flex-wrap align-items-center gap-2 small">
                                             <input type="checkbox" class="form-check-input mt-0" :checked="modalModifierIds.includes(mod.id)" @change="toggleModalModifier(mod)">
                                             <span x-text="mod.label_vi"></span>
-                                            <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip">Mẹo tốt</span>
+                                            <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip" x-text="modifierTipLabel(mod)"></span>
                                         </span>
                                         <span class="small bsv-muted-ink bsv-tabular flex-shrink-0" x-text="(mod.delta_kcal >= 0 ? '+' : '') + mod.delta_kcal + ' kcal'"></span>
                                     </label>
@@ -615,7 +615,7 @@ $regionLabels = [
                     <!-- Tùy biến độc lập -->
                     <template x-if="modalModifierGroups.independent.length > 0">
                         <div class="mb-3">
-                            <div class="small fw-semibold bsv-accent-ink mb-2">Tùy biến thêm / giảm khẩu vị</div>
+                            <div class="small fw-semibold bsv-accent-ink mb-2">Điều chỉnh khi gọi món</div>
                             <div class="d-grid gap-2">
                                 <template x-for="mod in modalModifierGroups.independent" :key="mod.id">
                                     <label
@@ -625,7 +625,7 @@ $regionLabels = [
                                         <span class="d-flex flex-wrap align-items-center gap-2 small">
                                             <input type="checkbox" class="form-check-input mt-0" :checked="modalModifierIds.includes(mod.id)" @change="toggleModalModifier(mod)">
                                             <span x-text="mod.label_vi"></span>
-                                            <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip">Mẹo tốt</span>
+                                            <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip" x-text="modifierTipLabel(mod)"></span>
                                         </span>
                                         <span class="small bsv-muted-ink bsv-tabular text-end flex-shrink-0">
                                             <span x-show="mod.delta_sodium_mg !== 0" x-text="(mod.delta_sodium_mg > 0 ? '+' : '') + mod.delta_sodium_mg + 'mg Na · '"></span>

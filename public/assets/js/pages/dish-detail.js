@@ -45,6 +45,15 @@
         return Math.round(Number(val || 0) * 10) / 10;
     }
 
+    function formatModifierTipLabel(mod) {
+        if (!mod || !mod.is_healthy_tip) return '';
+        if (Number(mod.delta_sodium_mg || 0) <= -50) return 'Giảm mặn';
+        if (Number(mod.delta_free_sugar_g || 0) <= -2) return 'Giảm ngọt';
+        if (Number(mod.delta_protein_g || 0) >= 4) return 'Tăng đạm';
+        if (Number(mod.delta_kcal || 0) <= -30) return 'Nhẹ calo hơn';
+        return 'Nên chọn';
+    }
+
     function formatMetricWarningVi(metrics, level, dishType) {
         const list = Array.isArray(metrics) ? metrics : [];
         const unique = [];
@@ -110,7 +119,7 @@
         const defs = [
             {
                 key: 'kcal',
-                label: 'Năng lượng (Calo)',
+                label: 'Năng lượng',
                 unit: 'kcal',
                 current: Math.round(Number(t.kcal || 0)),
                 baseVal: Math.round(Number(d.kcal || 0) * q),
@@ -128,7 +137,7 @@
             },
             {
                 key: 'sodium_mg',
-                label: 'Natri (Muối)',
+                label: 'Natri (muối)',
                 unit: 'mg',
                 current: Math.round(Number(t.sodium_mg || 0)),
                 baseVal: Math.round(Number(d.sodium_mg || 0) * q),
@@ -407,6 +416,10 @@
                 return meta && meta.label ? meta.label : code;
             },
 
+            modifierTipLabel(mod) {
+                return formatModifierTipLabel(mod);
+            },
+
             addToTray() {
                 const tray = getTray();
                 if (!tray || !this.dish) return false;
@@ -423,6 +436,7 @@
     return {
         groupModifiers,
         toggleModifierInList,
+        formatModifierTipLabel,
         computeMacroShares,
         computeThresholdBars,
         createDishDetailController,

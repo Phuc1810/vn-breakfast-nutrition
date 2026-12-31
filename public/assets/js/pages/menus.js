@@ -128,6 +128,15 @@
         return (isRed ? 'Cao ' : 'Hơi cao ') + names.join(' & ');
     }
 
+    function formatModifierTipLabel(mod) {
+        if (!mod || !mod.is_healthy_tip) return '';
+        if (Number(mod.delta_sodium_mg || 0) <= -50) return 'Giảm mặn';
+        if (Number(mod.delta_free_sugar_g || 0) <= -2) return 'Giảm ngọt';
+        if (Number(mod.delta_protein_g || 0) >= 4) return 'Tăng đạm';
+        if (Number(mod.delta_kcal || 0) <= -30) return 'Nhẹ calo hơn';
+        return 'Nên chọn';
+    }
+
     /**
      * Chuẩn hóa chuỗi tìm kiếm không dấu tiếng Việt (khớp 1:1 với Helpers::normalizeSearchText PHP).
      */
@@ -672,6 +681,10 @@
                 return meta && meta.label ? meta.label : code;
             },
 
+            modifierTipLabel(mod) {
+                return formatModifierTipLabel(mod);
+            },
+
             detailUrl(slug) {
                 return this.menusBaseUrl.replace(/\/$/, '') + '/' + encodeURIComponent(String(slug || ''));
             },
@@ -711,6 +724,7 @@
         PAGE_SIZE,
         normalizeSearchText,
         formatMetricWarningVi,
+        formatModifierTipLabel,
         buildReportErrorUrl,
         groupModifiers,
         toggleModifierInList,

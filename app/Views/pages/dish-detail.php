@@ -215,7 +215,7 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
                             </div>
                         </template>
 
-                        <!-- Cảnh báo bệnh nền còn hiệu lực -->
+                        <!-- Lưu ý theo tình trạng sức khỏe -->
                         <template x-if="evaluation && evaluation.analysis.active_conditions.length > 0">
                             <div class="alert alert-warning small mb-3" role="alert">
                                 <div class="fw-bold mb-1">
@@ -232,24 +232,21 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
                         <!-- Tiêu đề khối Dinh dưỡng & Tùy biến -->
                         <div class="mb-3">
                             <h2 class="h5 fw-semibold bsv-ink mb-1">Dinh dưỡng &amp; Tùy biến ngoài quán</h2>
-                            <p class="small bsv-muted-ink mb-0 bsv-tabular">
-                                <span x-text="hasCustomTargets ? 'Đối chiếu theo ngưỡng cá nhân của bạn' : 'Đối chiếu theo ngưỡng chuẩn 1 bữa sáng'">Đối chiếu theo ngưỡng chuẩn 1 bữa sáng</span>
-                                (<span x-text="evaluation ? Math.round(evaluation.analysis.targets.target_kcal) : <?= $defTargetKcal ?>"><?= $defTargetKcal ?></span> kcal ·
-                                ≤ <span x-text="evaluation ? evaluation.analysis.targets.max_free_sugar_g : <?= e(formatNumber($defMaxSugar)) ?>"><?= e(formatNumber($defMaxSugar)) ?></span>g đường ·
-                                ≤ <span x-text="evaluation ? Math.round(evaluation.analysis.targets.max_sodium_mg) : <?= $defMaxSodium ?>"><?= $defMaxSodium ?></span>mg Natri)
-                            </p>
+                            <p
+                                class="small bsv-muted-ink mb-0"
+                                x-text="hasCustomTargets ? 'So với mục tiêu bữa sáng của bạn' : 'So với mức gợi ý cho 1 bữa sáng'"
+                            >So với mức gợi ý cho 1 bữa sáng</p>
                         </div>
 
                         <!-- BẢNG SƠ ĐỒ DINH DƯỠNG TRỰC QUAN -->
                         <div class="bsv-detail-chart-panel p-3 p-sm-4 mb-4">
-                            <!-- Tầng 1 Sơ đồ: Tỷ trọng 3 Đa lượng (Macro) -->
+                            <!-- Tầng 1 Sơ đồ: Cân đối dưỡng chất chính -->
                             <div class="mb-3">
                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                                    <span class="small fw-semibold bsv-ink">Tỷ trọng 3 nhóm đa lượng (Macro)</span>
-                                    <span
-                                        class="bsv-serving-caption"
-                                        x-text="evaluation && !evaluation.macroShares.hasEnergy ? 'Đồ uống năng lượng rất thấp' : 'Theo năng lượng thực tế (Atwater 4-4-9)'"
-                                    ><?= $ssrHasEnergy ? 'Theo năng lượng thực tế (Atwater 4-4-9)' : 'Đồ uống năng lượng rất thấp' ?></span>
+                                    <span class="small fw-semibold bsv-ink">Cân đối dưỡng chất chính</span>
+                                    <template x-if="evaluation && !evaluation.macroShares.hasEnergy">
+                                        <span class="bsv-serving-caption">Đồ uống rất ít năng lượng</span>
+                                    </template>
                                 </div>
 
                                 <div class="bsv-macro-stack-track mb-3" role="img" aria-label="Biểu đồ tỷ trọng Đạm, Tinh bột, Chất béo">
@@ -287,7 +284,7 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
                                         <div class="bsv-macro-chip">
                                             <div class="d-flex align-items-center gap-1 bsv-serving-caption mb-1">
                                                 <span class="bsv-macro-swatch is-carb" aria-hidden="true"></span>
-                                                <span>Carb</span>
+                                                <span>Tinh bột</span>
                                             </div>
                                             <div class="d-flex flex-wrap align-items-baseline gap-1 bsv-tabular">
                                                 <strong class="nutri-text-carb" x-text="(evaluation ? evaluation.computed.totals.carb_g : <?= e((string)$baseCarb) ?>) + 'g'"><?= e(formatNumber($baseCarb)) ?>g</strong>
@@ -386,7 +383,7 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
                         <template x-if="modifierGroups.exclusiveGroups.length > 0 || modifierGroups.independent.length > 0">
                             <div class="mb-3">
                                 <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                                    <span class="small fw-semibold bsv-ink">Tùy biến khẩu vị ngoài quán</span>
+                                    <span class="small fw-semibold bsv-ink">Điều chỉnh khi gọi món</span>
                                     <template x-if="selectedModifierIds.length > 0">
                                         <button
                                             type="button"
@@ -400,7 +397,7 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
 
                                 <template x-for="grp in modifierGroups.exclusiveGroups" :key="grp.group_code">
                                     <div class="mb-3">
-                                        <div class="bsv-serving-caption fw-semibold bsv-accent-ink mb-2" x-text="grp.label + ' (chọn tối đa 1)'"></div>
+                                        <div class="bsv-serving-caption fw-semibold bsv-accent-ink mb-2" x-text="grp.label + ' (chọn 1 mức)'"></div>
                                         <div class="d-grid gap-2">
                                             <template x-for="mod in grp.items" :key="mod.id">
                                                 <label
@@ -410,7 +407,7 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
                                                     <span class="d-flex flex-wrap align-items-center gap-2 small">
                                                         <input type="checkbox" class="form-check-input mt-0" :checked="selectedModifierIds.includes(mod.id)" @change="toggleModifier(mod)">
                                                         <span x-text="mod.label_vi"></span>
-                                                        <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip">Mẹo tốt</span>
+                                                        <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip" x-text="modifierTipLabel(mod)"></span>
                                                     </span>
                                                     <span class="small bsv-muted-ink bsv-tabular text-end flex-shrink-0">
                                                         <span x-show="mod.delta_sodium_mg !== 0" x-text="(mod.delta_sodium_mg > 0 ? '+' : '') + mod.delta_sodium_mg + 'mg Na · '"></span>
@@ -432,7 +429,7 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
                                                 <span class="d-flex flex-wrap align-items-center gap-2 small">
                                                     <input type="checkbox" class="form-check-input mt-0" :checked="selectedModifierIds.includes(mod.id)" @change="toggleModifier(mod)">
                                                     <span x-text="mod.label_vi"></span>
-                                                    <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip">Mẹo tốt</span>
+                                                    <span class="bsv-healthy-tip-pill" x-show="mod.is_healthy_tip" x-text="modifierTipLabel(mod)"></span>
                                                 </span>
                                                 <span class="small bsv-muted-ink bsv-tabular text-end flex-shrink-0">
                                                     <span x-show="mod.delta_sodium_mg !== 0" x-text="(mod.delta_sodium_mg > 0 ? '+' : '') + mod.delta_sodium_mg + 'mg Na · '"></span>
