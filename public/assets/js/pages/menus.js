@@ -15,6 +15,7 @@
                 initialDishes: (config && config.initialDishes) || [],
                 rulesConfig: (config && config.rulesConfig) || null,
                 allergensMeta: (config && config.allergensMeta) || {},
+                conditionsMeta: (config && config.conditionsMeta) || {},
                 reportErrorBase: (config && config.reportErrorBase) || '',
                 menusBaseUrl: (config && config.menusBaseUrl) || '/menus',
                 nutritionEngine: root.NutritionEngine || null,
@@ -52,11 +53,80 @@
         spice: 'Độ cay',
     });
 
+    const PAGE_SIZE = 12;
+
     const SAFETY_RANK = Object.freeze({
         green: 0,
         yellow: 1,
         red: 2,
     });
+
+    const METRIC_LABELS_VI = Object.freeze({
+        kcal: 'Calo',
+        free_sugar_g: 'Đường tự do',
+        sodium_mg: 'Natri',
+    });
+
+    const DISH_TYPE_LABELS = Object.freeze({
+        soup: 'Món nước',
+        dry: 'Món khô',
+        drink: 'Đồ uống',
+    });
+
+    const REGION_LABELS = Object.freeze({
+        north: 'Miền Bắc',
+        central: 'Miền Trung',
+        south: 'Miền Nam',
+        nationwide: 'Toàn quốc',
+    });
+
+    const CONDITION_FALLBACK_LABELS = Object.freeze({
+        stomach: 'Dạ dày',
+        prediabetes: 'Tiền tiểu đường',
+        hypertension: 'Tăng huyết áp',
+    });
+
+    function formatShortListVi(labels, maxVisible) {
+        const limit = maxVisible || 2;
+        const clean = (Array.isArray(labels) ? labels : []).filter(Boolean);
+        if (clean.length === 0) return '';
+        if (clean.length <= limit) return clean.join(', ');
+        return clean.slice(0, limit).join(', ') + ' +' + (clean.length - limit);
+    }
+
+    function formatMetricWarningVi(metrics, level, dishType) {
+        const list = Array.isArray(metrics) ? metrics : [];
+        const unique = [];
+        for (let i = 0; i < list.length; i++) {
+            if (METRIC_LABELS_VI[list[i]] && !unique.includes(list[i])) {
+                unique.push(list[i]);
+            }
+        }
+
+        const isRed = level === 'red';
+        if (unique.length === 0) {
+            return isRed ? 'Vượt cao ngưỡng bữa sáng' : 'Hơi vượt ngưỡng bữa sáng';
+        }
+
+        if (unique.length === 1) {
+            const code = unique[0];
+            if (isRed) {
+                if (code === 'sodium_mg') {
+                    return dishType === 'soup' ? 'Nhiều Natri từ nước dùng' : 'Lượng Natri cao';
+                }
+                if (code === 'free_sugar_g') {
+                    return 'Nhiều đường tự do';
+                }
+                return 'Rất giàu năng lượng';
+            }
+            if (code === 'sodium_mg') return 'Hơi cao Natri';
+            if (code === 'free_sugar_g') return 'Hơi nhiều đường';
+            return 'Hơi giàu năng lượng';
+        }
+
+        const names = unique.map(function (c) { return METRIC_LABELS_VI[c]; });
+        return (isRed ? 'Cao ' : 'Hơi cao ') + names.join(' & ');
+    }
 
     /**
      * Chuẩn hóa chuỗi tìm kiếm không dấu tiếng Việt (khớp 1:1 với Helpers::normalizeSearchText PHP).
@@ -170,31 +240,58 @@
         const hasOther = userAllergies.includes('other');
 
         let badgeLabel = 'Cân nhắc';
+        let badgeVariant = 'warn';
         let subLabel = '';
+        let showCardSubLabel = true;
+
         if (status === 'green') {
             badgeLabel = 'Phù hợp';
+            badgeVariant = 'safe';
             subLabel = 'Đạt ngưỡng theo dữ liệu hiện có';
+            showCardSubLabel = true;
         } else if (status === 'red') {
             badgeLabel = 'Hạn chế';
+            badgeVariant = 'danger';
+            showCardSubLabel = true;
             if (analysis.conflicting_allergens.length > 0) {
                 subLabel = 'Xung đột dị ứng';
             } else if (analysis.active_conditions.some(function (c) { return c.severity === 'red'; })) {
                 subLabel = 'Không hợp bệnh nền';
             } else {
-                subLabel = 'Vượt > 150% ngưỡng';
+                subLabel = formatMetricWarningVi(analysis.red_metrics, 'red', dish.dish_type);
             }
         } else {
-            badgeLabel = 'Cân nhắc';
-            if (!prof.allergen_declared) {
-                subLabel = 'Chưa kiểm tra dị ứng của bạn';
-            } else if (!dish.allergen_verified) {
+            // Nhánh Vàng: ưu tiên hiển thị lý do thật của món trước; chỉ ẩn subLabel lặp khi khóa Xanh thuần vì chưa khai dị ứng
+            if (!dish.allergen_verified) {
+                badgeLabel = 'Cân nhắc';
+                badgeVariant = 'warn';
                 subLabel = 'Chưa xác minh dị ứng';
-            } else if (hasOther) {
-                subLabel = 'Có chất cần tránh khác — hỏi người bán';
-            } else if (analysis.yellow_metrics.length > 0) {
-                subLabel = 'Vượt 100%–150% ngưỡng';
-            } else {
+                showCardSubLabel = true;
+            } else if (analysis.active_conditions.length > 0) {
+                badgeLabel = 'Cân nhắc';
+                badgeVariant = 'warn';
                 subLabel = 'Lưu ý bệnh nền';
+                showCardSubLabel = true;
+            } else if (analysis.yellow_metrics.length > 0) {
+                badgeLabel = 'Cân nhắc';
+                badgeVariant = 'warn';
+                subLabel = formatMetricWarningVi(analysis.yellow_metrics, 'yellow', dish.dish_type);
+                showCardSubLabel = true;
+            } else if (hasOther) {
+                badgeLabel = 'Cân nhắc';
+                badgeVariant = 'warn';
+                subLabel = 'Có chất cần tránh khác — hỏi người bán';
+                showCardSubLabel = true;
+            } else if (!prof.allergen_declared) {
+                badgeLabel = 'Chưa lọc dị ứng';
+                badgeVariant = 'neutral';
+                subLabel = 'Chưa kiểm tra dị ứng của bạn';
+                showCardSubLabel = false;
+            } else {
+                badgeLabel = 'Cân nhắc';
+                badgeVariant = 'warn';
+                subLabel = 'Lưu ý bệnh nền';
+                showCardSubLabel = true;
             }
         }
 
@@ -206,7 +303,9 @@
             analysis: analysis,
             safety_status: status,
             badgeLabel: badgeLabel,
+            badgeVariant: badgeVariant,
             subLabel: subLabel,
+            showCardSubLabel: showCardSubLabel,
             hasCaffeineTag: hasCaffeineTag,
             showCrossContactWarning: analysis.conflicting_allergens.length > 0,
             estimatedSodiumWithoutBroth: computed.estimated_sodium_without_broth,
@@ -229,6 +328,7 @@
         const ctrl = {
             initialDishes: Array.isArray(opts.initialDishes) ? opts.initialDishes : [],
             allergensMeta: opts.allergensMeta || {},
+            conditionsMeta: opts.conditionsMeta || {},
             reportErrorBase: opts.reportErrorBase || '',
             menusBaseUrl: opts.menusBaseUrl || '/menus',
 
@@ -246,6 +346,9 @@
             onlySafeAllergens: false,
             hideRedConditions: false,
             sortBy: 'fit',
+
+            // Phân trang tăng dần (Progressive Load More — 12 món/lượt)
+            visibleLimit: PAGE_SIZE,
 
             // Trạng thái nhận từ Widget 10s
             quickFilterApplied: false,
@@ -284,6 +387,8 @@
                 const saved = storage ? storage.getJson(GUEST_PROFILE_KEY, null) : null;
                 if (!saved || typeof saved !== 'object') {
                     this.guestProfile = { conditions: [], allergies: [], allergen_declared: false };
+                    this.onlySafeAllergens = false;
+                    this.hideRedConditions = false;
                     return;
                 }
                 this.guestProfile = {
@@ -292,6 +397,59 @@
                     allergen_declared: Boolean(saved.allergen_declared),
                     targets: saved.targets && typeof saved.targets === 'object' ? saved.targets : undefined,
                 };
+                if (!this.hasFilterableAllergies) {
+                    this.onlySafeAllergens = false;
+                }
+                if (!this.hasProfileConditions) {
+                    this.hideRedConditions = false;
+                }
+            },
+
+            get filterableAllergyCodes() {
+                const list = Array.isArray(this.guestProfile && this.guestProfile.allergies)
+                    ? this.guestProfile.allergies
+                    : [];
+                return list.filter(function (c) { return c && c !== 'other'; });
+            },
+
+            get hasFilterableAllergies() {
+                return this.filterableAllergyCodes.length > 0;
+            },
+
+            get hasOnlyOtherAllergy() {
+                const list = Array.isArray(this.guestProfile && this.guestProfile.allergies)
+                    ? this.guestProfile.allergies
+                    : [];
+                return list.includes('other') && !this.hasFilterableAllergies;
+            },
+
+            get hasProfileConditions() {
+                return Array.isArray(this.guestProfile && this.guestProfile.conditions)
+                    && this.guestProfile.conditions.length > 0;
+            },
+
+            conditionLabel(code) {
+                const raw = this.conditionsMeta ? this.conditionsMeta[code] : null;
+                if (typeof raw === 'string' && raw.trim() !== '') return raw.trim();
+                if (raw && typeof raw === 'object' && raw.label) return String(raw.label);
+                return CONDITION_FALLBACK_LABELS[code] || String(code || '');
+            },
+
+            get activeAllergiesSummary() {
+                const self = this;
+                return formatShortListVi(this.filterableAllergyCodes.map(function (c) {
+                    return self.allergenLabel(c);
+                }), 2);
+            },
+
+            get activeConditionsSummary() {
+                const self = this;
+                const list = Array.isArray(this.guestProfile && this.guestProfile.conditions)
+                    ? this.guestProfile.conditions
+                    : [];
+                return formatShortListVi(list.map(function (c) {
+                    return self.conditionLabel(c);
+                }), 2);
             },
 
             // Quyết định #2: đọc 1 lần từ sessionStorage rồi xóa ngay để lần sau không kẹt bộ lọc
@@ -319,7 +477,7 @@
                         const parts = [];
                         if (this.selectedTags.length > 0) parts.push(this.selectedTags.join(', '));
                         if (this.maxPrepMinutes) parts.push('≤ ' + this.maxPrepMinutes + ' phút');
-                        this.quickFilterSummary = parts.join(' · ') || 'Gợi ý nhanh 10s';
+                        this.quickFilterSummary = parts.join(' · ') || 'Gợi ý bữa sáng nhanh';
                     }
                 } catch (_) {
                     // Bỏ qua JSON hỏng
@@ -335,10 +493,67 @@
                 return this.quickFilterApplied;
             },
 
+            selectCategory(cat) {
+                this.category = cat || 'all';
+                if (this.category === 'drinks') {
+                    this.dishType = 'all';
+                }
+                this.resetPagination();
+            },
+
+            loadMore() {
+                this.visibleLimit += PAGE_SIZE;
+            },
+
+            resetPagination() {
+                this.visibleLimit = PAGE_SIZE;
+            },
+
+            get visibleEntries() {
+                return this.filteredEntries.slice(0, this.visibleLimit);
+            },
+
+            get remainingCount() {
+                return Math.max(0, this.filteredEntries.length - this.visibleLimit);
+            },
+
+            get nextLoadCount() {
+                return Math.min(PAGE_SIZE, this.remainingCount);
+            },
+
+            get visibleProgressPct() {
+                const total = this.filteredEntries.length;
+                if (total <= 0) return 0;
+                return Math.min(100, Math.round((Math.min(this.visibleLimit, total) / total) * 100));
+            },
+
+            get categoryCounts() {
+                const counts = { all: 0, noodles: 0, 'bread-rice': 0, drinks: 0 };
+                const dishes = this.getAllDishes();
+                for (let i = 0; i < dishes.length; i++) {
+                    const d = dishes[i];
+                    if (!d || String(d.status || 'published') !== 'published') continue;
+                    counts.all++;
+                    if (counts[d.category] !== undefined) {
+                        counts[d.category]++;
+                    }
+                }
+                return counts;
+            },
+
+            dishTypeLabel(code) {
+                return DISH_TYPE_LABELS[String(code || '')] || 'Món sáng';
+            },
+
+            regionLabel(code) {
+                return REGION_LABELS[String(code || '')] || 'Toàn quốc';
+            },
+
             toggleTagFilter(tag) {
                 const idx = this.selectedTags.indexOf(tag);
                 if (idx === -1) this.selectedTags.push(tag);
                 else this.selectedTags.splice(idx, 1);
+                this.resetPagination();
             },
 
             resetFilters() {
@@ -354,6 +569,7 @@
                 this.sortBy = 'fit';
                 this.quickFilterApplied = false;
                 this.quickFilterSummary = '';
+                this.resetPagination();
             },
 
             get filteredEntries() {
@@ -392,7 +608,7 @@
                     if (this.onlySafeAllergens && evalRes.analysis.conflicting_allergens.length > 0) {
                         continue;
                     }
-                    if (this.hideRedConditions && evalRes.analysis.active_conditions.some(function (c) { return c.severity === 'red'; })) {
+                    if (this.hideRedConditions && evalRes.analysis.active_conditions.length > 0) {
                         continue;
                     }
 
@@ -492,7 +708,9 @@
     return {
         QUICK_FILTER_KEY,
         GUEST_PROFILE_KEY,
+        PAGE_SIZE,
         normalizeSearchText,
+        formatMetricWarningVi,
         buildReportErrorUrl,
         groupModifiers,
         toggleModifierInList,

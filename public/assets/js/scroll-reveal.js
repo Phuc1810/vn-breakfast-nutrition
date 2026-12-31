@@ -48,9 +48,67 @@
         });
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initScrollReveal, { once: true });
-    } else {
+    function initAdaptiveHeader() {
+        var header = document.querySelector('[data-adaptive-header="1"]');
+        if (!header || header.dataset.adaptiveBound === '1') {
+            return;
+        }
+        header.dataset.adaptiveBound = '1';
+
+        var syncHeight = function () {
+            var h = Math.max(56, Math.round(header.getBoundingClientRect().height));
+            document.documentElement.style.setProperty('--bsv-header-h', h + 'px');
+        };
+
+        // Hysteresis (bật ở > 56px, chỉ tắt khi < 24px) + rAF throttle chống giật rung tại ranh giới cuộn
+        var isScrolled = false;
+        var scrollTicking = false;
+        var applyScrollState = function () {
+            scrollTicking = false;
+            var y = window.scrollY || window.pageYOffset || 0;
+            if (!isScrolled && y > 56) {
+                isScrolled = true;
+                header.classList.add('is-scrolled');
+            } else if (isScrolled && y < 24) {
+                isScrolled = false;
+                header.classList.remove('is-scrolled');
+            }
+        };
+
+        var onScroll = function () {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            if (typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(applyScrollState);
+            } else {
+                applyScrollState();
+            }
+        };
+
+        var navCollapse = document.getElementById('mainNavbar');
+        if (navCollapse) {
+            navCollapse.addEventListener('show.bs.collapse', function () {
+                header.classList.add('is-menu-open');
+            });
+            navCollapse.addEventListener('hidden.bs.collapse', function () {
+                header.classList.remove('is-menu-open');
+            });
+        }
+
+        syncHeight();
+        applyScrollState();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', syncHeight, { passive: true });
+    }
+
+    function initAll() {
         initScrollReveal();
+        initAdaptiveHeader();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAll, { once: true });
+    } else {
+        initAll();
     }
 })();

@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 $activeNav = $activeNav ?? '';
-$isHomeHeroHeader = ($activeNav === 'home');
+$hasAdaptiveHeroHeader = !empty($useAdaptiveHeader) || ($activeNav === 'home');
 ?>
 <header
     id="mainSiteHeader"
-    class="bsv-header sticky-top<?= $isHomeHeroHeader ? ' bsv-header-over-hero' : '' ?>"
-    <?= $isHomeHeroHeader ? 'data-adaptive-header="1"' : '' ?>
+    class="bsv-header sticky-top<?= $hasAdaptiveHeroHeader ? ' bsv-header-over-hero' : '' ?>"
+    <?= $hasAdaptiveHeroHeader ? 'data-adaptive-header="1"' : '' ?>
 >
     <nav class="navbar navbar-expand-lg navbar-light container py-2" aria-label="Điều hướng chính">
         <!-- Cụm 1 (Trái): Dấu ấn Terracotta Seal + Wordmark -->

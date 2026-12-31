@@ -14,7 +14,7 @@ $hasAnalysis = isPageEnabled('analysis');
 $hasAbout = isPageEnabled('about');
 $menusUrl = $menusUrl ?? url('/menus');
 $heroVideoUrl = asset('assets/video/hero_banner.mp4');
-$heroPosterUrl = asset('assets/img/pho_bo.jpg');
+$heroPosterUrl = asset('assets/img/pho_bo.png');
 $homeWidgetCfg = json_encode([
     'menusEnabled' => $hasMenus,
     'menusUrl'     => $menusUrl,
@@ -699,7 +699,7 @@ $dishTypeLabels = [
                 ?>
                 <div class="col-md-6 col-lg-4 reveal-from-up <?= e($delayClass) ?>">
                     <article class="bsv-dish-card h-100 d-flex flex-column">
-                        <div class="dish-card-media">
+                        <div class="dish-card-media" data-dish-type="<?= e($typeCode) ?>">
                             <?php if ($dishDetailUrl !== ''): ?>
                                 <a href="<?= e($dishDetailUrl) ?>" aria-label="Xem chi tiết <?= e((string)$dish['name_vi']) ?>">
                                     <img

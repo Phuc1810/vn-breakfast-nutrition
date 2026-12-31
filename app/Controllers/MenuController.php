@@ -23,6 +23,7 @@ final class MenuController extends Controller
             'pageTitle'        => 'Từ điển món sáng Việt — Bếp Sáng Việt',
             'pageDescription'  => 'Tra cứu 6 chỉ số dinh dưỡng bữa sáng Việt, lọc theo vùng miền, chỉ số đường huyết GI, 3 bệnh nền nhẹ, 11 nhóm dị ứng và tùy biến khẩu vị real-time.',
             'activeNav'        => 'menus',
+            'useAdaptiveHeader' => true,
             'initialDishes'    => $catalog['dishes'],
             'allergens'        => config('allergens', []),
             'conditions'       => config('conditions', []),

@@ -21,66 +21,6 @@
                 navigate: function (url) { root.location.href = url; },
             });
         };
-
-        // Adaptive Header trên Trang chủ: trong suốt trên Video -> tự chuyển nền kem Parchment khi cuộn / mở menu mobile
-        (function initAdaptiveHomeHeader() {
-            if (!root.document) return;
-            const setup = function () {
-                const header = root.document.querySelector('[data-adaptive-header="1"]');
-                if (!header) return;
-
-                const syncHeight = function () {
-                    const h = Math.max(56, Math.round(header.getBoundingClientRect().height));
-                    root.document.documentElement.style.setProperty('--bsv-header-h', h + 'px');
-                };
-
-                // Hysteresis (bật ở > 56px, chỉ tắt khi < 24px) + rAF throttle chống giật rung tại ranh giới cuộn
-                let isScrolled = false;
-                let scrollTicking = false;
-                const applyScrollState = function () {
-                    scrollTicking = false;
-                    const y = root.scrollY || root.pageYOffset || 0;
-                    if (!isScrolled && y > 56) {
-                        isScrolled = true;
-                        header.classList.add('is-scrolled');
-                    } else if (isScrolled && y < 24) {
-                        isScrolled = false;
-                        header.classList.remove('is-scrolled');
-                    }
-                };
-
-                const onScroll = function () {
-                    if (scrollTicking) return;
-                    scrollTicking = true;
-                    if (typeof root.requestAnimationFrame === 'function') {
-                        root.requestAnimationFrame(applyScrollState);
-                    } else {
-                        applyScrollState();
-                    }
-                };
-
-                const navCollapse = root.document.getElementById('mainNavbar');
-                if (navCollapse) {
-                    navCollapse.addEventListener('show.bs.collapse', function () {
-                        header.classList.add('is-menu-open');
-                    });
-                    navCollapse.addEventListener('hidden.bs.collapse', function () {
-                        header.classList.remove('is-menu-open');
-                    });
-                }
-
-                syncHeight();
-                applyScrollState();
-                root.addEventListener('scroll', onScroll, { passive: true });
-                root.addEventListener('resize', syncHeight, { passive: true });
-            };
-
-            if (root.document.readyState === 'loading') {
-                root.document.addEventListener('DOMContentLoaded', setup, { once: true });
-            } else {
-                setup();
-            }
-        })();
     }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
     'use strict';

@@ -39,6 +39,7 @@ $bsvAppConfig = [
     <?php endforeach; ?>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
     <script defer src="<?= e(asset('assets/js/scroll-reveal.js')) ?>"></script>
+    <script defer src="<?= e(asset('assets/js/dish-media-fit.js')) ?>"></script>
 </head>
 <body class="bsv-theme-parchment d-flex flex-column min-vh-100">
 
