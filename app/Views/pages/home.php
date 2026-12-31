@@ -14,7 +14,6 @@ $hasAnalysis = isPageEnabled('analysis');
 $hasAbout = isPageEnabled('about');
 $menusUrl = $menusUrl ?? url('/menus');
 $heroVideoUrl = asset('assets/video/hero_banner.mp4');
-$heroPosterUrl = asset('assets/img/pho_bo.png');
 $homeWidgetCfg = json_encode([
     'menusEnabled' => $hasMenus,
     'menusUrl'     => $menusUrl,
@@ -43,11 +42,6 @@ $dishTypeLabels = [
 >
     <!-- Lớp nền Media: Ảnh poster dự phòng (77 KB) + Video 10s lặp lại + Scrim tối ấm -->
     <div class="bsv-hero-video-bg" aria-hidden="true">
-        <img
-            src="<?= e($heroPosterUrl) ?>"
-            alt=""
-            class="bsv-hero-poster-bg"
-        >
         <video
             x-ref="heroVideo"
             x-show="videoAvailable"
@@ -56,8 +50,7 @@ $dishTypeLabels = [
             muted
             loop
             playsinline
-            preload="metadata"
-            poster="<?= e($heroPosterUrl) ?>"
+            preload="auto"
             @error="onVideoError()"
         >
             <source src="<?= e($heroVideoUrl) ?>" type="video/mp4" @error="onVideoError()">
