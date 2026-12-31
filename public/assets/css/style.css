@@ -2221,6 +2221,15 @@ body.bsv-theme-parchment .progress-bar {
     color: var(--color-charcoal);
 }
 
+.bsv-surface-card.is-error {
+    border: 1.5px solid var(--nutri-danger);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+#allergenSection {
+    scroll-margin-top: calc(var(--bsv-header-h, 74px) + 1.25rem);
+}
+
 .bsv-parchment-card {
     background-color: var(--color-parchment);
     border: 1px solid var(--color-warm-taupe);
@@ -3185,6 +3194,11 @@ body.bsv-theme-parchment .bsv-search-wrap .form-control {
 .bsv-thresh-fill.is-safe { background-color: var(--nutri-safe); }
 .bsv-thresh-fill.is-warn { background-color: var(--nutri-warn); }
 .bsv-thresh-fill.is-danger { background-color: var(--nutri-danger); }
+.bsv-thresh-fill.is-protein { background-color: var(--nutri-protein); }
+.bsv-thresh-fill.is-carb { background-color: var(--nutri-carb); }
+.bsv-thresh-fill.is-fat { background-color: var(--nutri-fat); }
+.bsv-thresh-fill.is-sugar { background-color: var(--nutri-sugar); }
+.bsv-thresh-fill.is-sodium { background-color: var(--nutri-sodium); }
 
 .bsv-thresh-marker {
     position: absolute;
@@ -3266,6 +3280,192 @@ body.bsv-theme-parchment .bsv-search-wrap .form-control {
 .bsv-gi-text-high { color: var(--nutri-warn); }
 .bsv-gi-text-low { color: var(--nutri-safe); }
 .bsv-gi-text-medium { color: var(--color-graphite); }
+
+/* ==========================================================================
+   Analysis Page (/analysis) — Warm Parchment Bento 3-Tier Layout
+   ========================================================================== */
+.bsv-analysis-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.2vw, 2.55rem);
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--color-ink);
+    text-wrap: balance;
+}
+
+.bsv-analysis-context-bar {
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-charcoal);
+}
+
+.bsv-analysis-empty {
+    max-width: 520px;
+    margin-inline: auto;
+}
+
+.bsv-analysis-empty-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-terracotta-seal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+}
+
+.bsv-safety-banner-warn {
+    background-color: var(--nutri-warn-bg);
+    border: 1px solid rgba(180, 83, 9, 0.45);
+    border-radius: var(--bsv-radius-md);
+    color: var(--nutri-warn-ink);
+}
+
+.bsv-safety-banner-safe {
+    background-color: var(--nutri-safe-bg);
+    border: 1px solid rgba(21, 128, 61, 0.4);
+    border-radius: var(--bsv-radius-md);
+    color: var(--nutri-safe-ink);
+}
+
+.bsv-analysis-undo-bar {
+    background-color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--bsv-radius-md);
+    color: var(--color-parchment);
+}
+
+.bsv-analysis-undo-btn {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-parchment);
+    color: var(--color-ink);
+    border-radius: var(--bsv-radius-btn);
+    font-weight: 600;
+}
+
+.bsv-analysis-undo-btn:hover {
+    background-color: var(--color-aged-paper);
+    color: var(--color-terracotta-deep);
+}
+
+.bsv-score-ring-box {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    flex-shrink: 0;
+}
+
+.bsv-score-ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.bsv-score-ring-arc {
+    transition: stroke-dasharray 440ms var(--bsv-ease-out), stroke 260ms ease;
+}
+
+.bsv-score-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.bsv-score-ring-num {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-ink);
+}
+
+.bsv-donut-stage {
+    position: relative;
+    width: 136px;
+    height: 136px;
+    flex-shrink: 0;
+}
+
+.bsv-donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+}
+
+.bsv-broth-tip-card {
+    background-color: var(--color-parchment);
+    border: 1px solid rgba(176, 90, 54, 0.45);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-charcoal);
+}
+
+.bsv-tray-line {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+}
+
+.bsv-tray-thumb {
+    width: 58px;
+    height: 58px;
+    border-radius: var(--bsv-radius-sm);
+    border: 1px solid var(--color-warm-taupe);
+    background: radial-gradient(
+        circle at 50% 45%,
+        var(--color-parchment) 0%,
+        var(--color-aged-paper) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.bsv-tray-thumb.is-studio img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+    filter: drop-shadow(0 4px 6px rgba(42, 43, 47, 0.14));
+}
+
+.bsv-tray-thumb.is-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bsv-swap-tile {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    transition: border-color 180ms ease;
+}
+
+.bsv-swap-tile:hover {
+    border-color: var(--color-terracotta-seal);
+}
+
+@media (min-width: 992px) {
+    .bsv-analysis-sticky {
+        position: sticky;
+        top: calc(var(--bsv-header-h, 74px) + 1.25rem);
+    }
+}
 
 /* ==========================================================================
    Warm Parchment Compatibility Bridge for Unmigrated Mốc 1A Views
@@ -3479,6 +3679,8 @@ body.bsv-theme-parchment .alert-info {
     .bsv-macro-seg,
     .bsv-thresh-fill,
     .bsv-detail-hero-stage img,
+    .bsv-score-ring-arc,
+    .bsv-swap-tile,
     .bsv-sim-collapse,
     .bsv-sim-connector,
     .bsv-score-ring-sm {

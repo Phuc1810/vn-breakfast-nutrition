@@ -17,10 +17,10 @@
 
     const TRIGGER_LABELS = Object.freeze({
         sugar: 'Giảm đường tự do',
-        sodium: 'Giảm Natri (muối)',
-        kcal: 'Cân bằng Calo',
+        sodium: 'Giảm muối (Natri)',
+        kcal: 'Cân bằng năng lượng',
         protein: 'Tăng chất đạm',
-        condition: 'Phù hợp bệnh nền',
+        condition: 'Phù hợp sức khỏe',
         allergen: 'Tránh chất dị ứng',
     });
 
@@ -57,7 +57,7 @@
         const pct = Math.round((a / t) * 100);
         return {
             pct: Math.max(0, pct),
-            barWidth: Math.min(100, Math.max(0, pct)),
+            barWidth: Math.min(100, Math.max(3, Math.round((pct / 160) * 100))),
         };
     }
 
@@ -241,81 +241,131 @@
                 });
             },
 
+            formatSafetyReason(reason) {
+                if (!reason || typeof reason !== 'object') return '';
+                const code = String(reason.code || '');
+                if (code === 'allergen_not_declared') {
+                    return 'Bạn chưa cho biết mình có dị ứng thực phẩm nào không, nên hệ thống tạm chưa xác nhận bữa sáng này an toàn hoàn toàn cho bạn.';
+                }
+                if (code === 'allergen_unverified') {
+                    return 'Có món chưa được xác minh đầy đủ danh mục dị ứng — hãy hỏi trực tiếp người bán.';
+                }
+                if (code === 'allergen_other_selected') {
+                    return 'Bạn có chất cần tránh khác ngoài danh sách — hãy hỏi trực tiếp người bán trước khi ăn.';
+                }
+                if (code === 'metric_red_kcal') return 'Năng lượng đang vượt cao so với mục tiêu 1 bữa sáng.';
+                if (code === 'metric_red_free_sugar_g') return 'Đường tự do đang vượt cao so với mức gợi ý 1 bữa sáng.';
+                if (code === 'metric_red_sodium_mg') return 'Lượng Natri (muối) đang vượt cao so với mức gợi ý 1 bữa sáng.';
+                if (code === 'metric_yellow_kcal') return 'Năng lượng hơi cao hơn mục tiêu 1 bữa sáng.';
+                if (code === 'metric_yellow_free_sugar_g') return 'Đường tự do hơi cao hơn mức gợi ý 1 bữa sáng.';
+                if (code === 'metric_yellow_sodium_mg') return 'Lượng Natri (muối) hơi cao hơn mức gợi ý 1 bữa sáng.';
+                if (code.startsWith('allergen_')) {
+                    const aCode = code.slice('allergen_'.length);
+                    const meta = allergensDict[aCode];
+                    return 'Chứa thành phần dị ứng / không dung nạp: ' + ((meta && meta.label) ? meta.label : aCode) + '.';
+                }
+                return String(reason.message || reason.label || '');
+            },
+
             get redReasons() {
                 const a = this.analysis;
+                const self = this;
                 if (!a || !Array.isArray(a.safety_reasons)) return [];
-                return a.safety_reasons.filter(function (r) {
-                    return r && r.severity === 'red';
-                });
+                return a.safety_reasons
+                    .filter(function (r) {
+                        return r && (r.level === 'red' || r.severity === 'red');
+                    })
+                    .map(function (r) {
+                        return Object.assign({}, r, { message: self.formatSafetyReason(r) });
+                    });
             },
 
             get yellowReasons() {
                 const a = this.analysis;
+                const self = this;
                 if (!a || !Array.isArray(a.safety_reasons)) return [];
-                return a.safety_reasons.filter(function (r) {
-                    return r && r.severity === 'yellow';
-                });
+                return a.safety_reasons
+                    .filter(function (r) {
+                        return r && (r.level === 'yellow' || r.severity === 'yellow');
+                    })
+                    .map(function (r) {
+                        return Object.assign({}, r, { message: self.formatSafetyReason(r) });
+                    });
             },
 
             get scoreHeadline() {
                 const a = this.analysis;
                 if (!a || a.is_empty) {
                     return {
+                        shortStatus: '',
                         label: '',
                         subtext: '',
                         allowPraise: false,
                         badgeClass: 'badge-nutri-warn',
-                        ringColor: '#94a3b8',
+                        ringColor: '#808988',
                     };
                 }
 
                 // Quy tắc bắt buộc (§4.1c & §9.2): Khi có Đỏ dị ứng hoặc bệnh nền -> tắt mọi lời khen tích cực
                 if (a.suppress_score_praise) {
                     return {
-                        label: 'Điểm cân bằng dinh dưỡng (độc lập với cảnh báo an toàn phía trên)',
-                        subtext: 'Cảnh báo Đỏ về dị ứng hoặc bệnh nền luôn có mức ưu tiên cao hơn điểm cân bằng.',
+                        shortStatus: 'Độc lập cảnh báo',
+                        label: 'Điểm cân bằng dinh dưỡng',
+                        subtext: 'Cảnh báo dị ứng hoặc tình trạng sức khỏe phía trên luôn có mức ưu tiên cao hơn điểm cân bằng.',
                         allowPraise: false,
                         badgeClass: 'badge-nutri-danger',
-                        ringColor: '#ef4444',
+                        ringColor: '#dc2626',
                     };
                 }
 
                 const score = Number(a.balance_score || 0);
                 if (a.low_energy_warning) {
                     return {
-                        label: 'Bữa sáng quá ít năng lượng',
-                        subtext: 'Tổng Calo ≤ 35% mục tiêu bữa sáng nên điểm cân bằng được giới hạn trần.',
+                        shortStatus: 'Ít năng lượng',
+                        label: 'Bữa sáng hơi ít năng lượng',
+                        subtext: 'Tổng năng lượng đang dưới 35% mục tiêu bữa sáng nên điểm cân bằng được giới hạn trần.',
                         allowPraise: false,
                         badgeClass: 'badge-nutri-warn',
-                        ringColor: '#f59e0b',
+                        ringColor: '#b45309',
                     };
                 }
 
                 if (score >= 85) {
                     return {
-                        label: 'Cân bằng tốt',
-                        subtext: 'Các chỉ số bữa sáng đang hài hòa với ngưỡng mục tiêu của bạn.',
+                        shortStatus: 'Cân bằng tốt',
+                        label: 'Bữa sáng hài hòa dưỡng chất',
+                        subtext: 'Năng lượng, đạm, đường và muối đang phối hợp rất hợp lý với mục tiêu của bạn.',
                         allowPraise: true,
                         badgeClass: 'badge-nutri-safe',
-                        ringColor: '#22c55e',
+                        ringColor: '#15803d',
                     };
                 }
                 if (score >= 65) {
                     return {
-                        label: 'Khá ổn — có thể tối ưu thêm',
-                        subtext: 'Một vài chỉ số đang sát hoặc hơi vượt ngưỡng — xem gợi ý Smart Swap để tinh chỉnh.',
+                        shortStatus: 'Khá ổn',
+                        label: 'Khá ổn — có thể nhẹ hơn một chút',
+                        subtext: 'Một vài chỉ số đang sát hoặc hơi vượt mức gợi ý — thử bấm tối ưu 1 chạm ở cột bên phải.',
                         allowPraise: true,
                         badgeClass: 'badge-nutri-warn',
-                        ringColor: '#f59e0b',
+                        ringColor: '#b45309',
                     };
                 }
                 return {
-                    label: 'Cần điều chỉnh',
-                    subtext: 'Bữa sáng đang lệch đáng kể so với ngưỡng mục tiêu — hãy thử các gợi ý Smart Swap 1 chạm.',
+                    shortStatus: 'Cần điều chỉnh',
+                    label: 'Đang lệch so với mức gợi ý',
+                    subtext: 'Bữa sáng hơi nặng muối, đường hoặc năng lượng — hãy thử các gợi ý tối ưu 1 chạm ở cột bên phải.',
                     allowPraise: false,
                     badgeClass: 'badge-nutri-danger',
-                    ringColor: '#ef4444',
+                    ringColor: '#dc2626',
                 };
+            },
+
+            get scoreRingDashArray() {
+                const a = this.analysis;
+                const score = (a && !a.is_empty) ? Math.max(0, Math.min(100, Number(a.balance_score || 0))) : 0;
+                const circ = 314.16;
+                const filled = Math.round(((score / 100) * circ) * 100) / 100;
+                return filled + ' ' + circ;
             },
 
             get macroSummary() {
@@ -328,6 +378,25 @@
                     carb: Number(a.macro_pct.carb || 0),
                     fat: Number(a.macro_pct.fat || 0),
                 };
+            },
+
+            get macroTotals() {
+                const a = this.analysis;
+                if (!a || a.is_empty || !a.totals) {
+                    return { kcal: 0, protein_g: 0, carb_g: 0, fat_g: 0 };
+                }
+                return {
+                    kcal: Math.round(Number(a.totals.kcal || 0)),
+                    protein_g: Math.round(Number(a.totals.protein_g || 0) * 10) / 10,
+                    carb_g: Math.round(Number(a.totals.carb_g || 0) * 10) / 10,
+                    fat_g: Math.round(Number(a.totals.fat_g || 0) * 10) / 10,
+                };
+            },
+
+            isStudioThumb(item) {
+                if (!item) return false;
+                const src = String(item.image_src || '').toLowerCase().split('?')[0];
+                return src.endsWith('.png');
             },
 
             /**
@@ -371,101 +440,107 @@
                 else if (yellowMetrics.includes('sodium_mg')) sodiumStatus = 'warn';
 
                 function statusBarClass(status, defaultClass) {
-                    if (status === 'danger') return 'nutri-bar-danger';
-                    if (status === 'warn') return 'nutri-bar-warn';
+                    if (status === 'danger') return 'is-danger';
+                    if (status === 'warn') return 'is-warn';
                     return defaultClass;
                 }
 
                 function statusLabel(status, isLimit) {
-                    if (status === 'danger') return isLimit ? 'Vượt cao' : 'Lệch mạnh';
-                    if (status === 'warn') return isLimit ? 'Vượt nhẹ' : 'Chưa tối ưu';
-                    return 'Đạt ngưỡng';
+                    if (status === 'danger') return isLimit ? 'Vượt nhiều' : 'Lệch mạnh';
+                    if (status === 'warn') return isLimit ? 'Hơi cao' : 'Chưa tối ưu';
+                    return 'Đạt mức';
                 }
 
                 return [
                     {
                         key: 'kcal',
-                        label: 'Năng lượng (Calo)',
-                        actual: Number(totals.kcal || 0),
-                        target: Number(targets.target_kcal || 0),
+                        label: 'Năng lượng',
+                        actual: Math.round(Number(totals.kcal || 0)),
+                        target: Math.round(Number(targets.target_kcal || 0)),
                         unit: 'kcal',
                         isLimit: false,
                         pct: kcalCalc.pct,
                         barWidth: kcalCalc.barWidth,
+                        thresholdMarkerPct: 62.5,
                         status: kcalStatus,
                         statusText: statusLabel(kcalStatus, false),
-                        barClass: statusBarClass(kcalStatus, 'nutri-bar-safe'),
-                        textClass: 'text-warning',
+                        barClass: statusBarClass(kcalStatus, 'is-safe'),
+                        textClass: kcalStatus === 'danger' ? 'bsv-thresh-val is-danger' : (kcalStatus === 'warn' ? 'bsv-thresh-val is-warn' : 'bsv-thresh-val is-safe'),
                     },
                     {
                         key: 'protein_g',
-                        label: 'Chất đạm (Protein)',
-                        actual: Number(totals.protein_g || 0),
-                        target: Number(targets.target_protein_g || 0),
+                        label: 'Chất đạm',
+                        actual: Math.round(Number(totals.protein_g || 0) * 10) / 10,
+                        target: Math.round(Number(targets.target_protein_g || 0) * 10) / 10,
                         unit: 'g',
                         isLimit: false,
                         pct: proCalc.pct,
                         barWidth: proCalc.barWidth,
+                        thresholdMarkerPct: 62.5,
                         status: proStatus,
-                        statusText: proStatus === 'warn' ? 'Hơi thiếu đạm' : 'Đủ đạm',
-                        barClass: statusBarClass(proStatus, 'nutri-bar-protein'),
+                        statusText: proStatus === 'warn' ? 'Hơi ít đạm' : 'Đủ đạm',
+                        barClass: statusBarClass(proStatus, 'is-protein'),
                         textClass: 'nutri-text-protein',
                     },
                     {
                         key: 'carb_g',
-                        label: 'Tinh bột (Carb)',
-                        actual: Number(totals.carb_g || 0),
-                        target: Number(targets.target_carb_g || 0),
+                        label: 'Tinh bột',
+                        actual: Math.round(Number(totals.carb_g || 0) * 10) / 10,
+                        target: Math.round(Number(targets.target_carb_g || 0) * 10) / 10,
                         unit: 'g',
                         isLimit: false,
                         pct: carbCalc.pct,
                         barWidth: carbCalc.barWidth,
+                        thresholdMarkerPct: 62.5,
                         status: carbStatus,
-                        statusText: carbStatus === 'warn' ? 'Tỉ lệ Carb cao' : 'Cân đối',
-                        barClass: statusBarClass(carbStatus, 'nutri-bar-carb'),
+                        statusText: carbStatus === 'warn' ? 'Hơi nhiều' : 'Cân đối',
+                        barClass: statusBarClass(carbStatus, 'is-carb'),
                         textClass: 'nutri-text-carb',
                     },
                     {
                         key: 'fat_g',
-                        label: 'Chất béo (Fat)',
-                        actual: Number(totals.fat_g || 0),
-                        target: Number(targets.target_fat_g || 0),
+                        label: 'Chất béo',
+                        actual: Math.round(Number(totals.fat_g || 0) * 10) / 10,
+                        target: Math.round(Number(targets.target_fat_g || 0) * 10) / 10,
                         unit: 'g',
                         isLimit: false,
                         pct: fatCalc.pct,
                         barWidth: fatCalc.barWidth,
+                        thresholdMarkerPct: 62.5,
                         status: fatStatus,
-                        statusText: fatStatus === 'warn' ? 'Hơi nhiều béo' : 'Cân đối',
-                        barClass: statusBarClass(fatStatus, 'nutri-bar-fat'),
+                        statusText: fatStatus === 'warn' ? 'Hơi nhiều' : 'Cân đối',
+                        barClass: statusBarClass(fatStatus, 'is-fat'),
                         textClass: 'nutri-text-fat',
                     },
                     {
                         key: 'free_sugar_g',
-                        label: 'Đường tự do (Trần tối đa)',
-                        actual: Number(totals.free_sugar_g || 0),
-                        target: Number(targets.max_free_sugar_g || 0),
+                        label: 'Đường tự do',
+                        actual: Math.round(Number(totals.free_sugar_g || 0) * 10) / 10,
+                        target: Math.round(Number(targets.max_free_sugar_g || 0) * 10) / 10,
                         unit: 'g',
                         isLimit: true,
                         pct: sugarCalc.pct,
                         barWidth: sugarCalc.barWidth,
+                        thresholdMarkerPct: 62.5,
                         status: sugarStatus,
                         statusText: statusLabel(sugarStatus, true),
-                        barClass: statusBarClass(sugarStatus, 'nutri-bar-sugar'),
-                        textClass: 'nutri-text-sugar',
+                        barClass: statusBarClass(sugarStatus, 'is-sugar'),
+                        textClass: sugarStatus === 'danger' ? 'bsv-thresh-val is-danger' : (sugarStatus === 'warn' ? 'bsv-thresh-val is-warn' : 'nutri-text-sugar'),
                     },
                     {
                         key: 'sodium_mg',
-                        label: 'Natri / Muối (Trần tối đa)',
-                        actual: Number(totals.sodium_mg || 0),
-                        target: Number(targets.max_sodium_mg || 0),
+                        label: 'Natri (muối)',
+                        actual: Math.round(Number(totals.sodium_mg || 0)),
+                        target: Math.round(Number(targets.max_sodium_mg || 0)),
                         unit: 'mg',
                         isLimit: true,
                         pct: sodiumCalc.pct,
                         barWidth: sodiumCalc.barWidth,
+                        thresholdMarkerPct: 62.5,
                         status: sodiumStatus,
                         statusText: statusLabel(sodiumStatus, true),
-                        barClass: statusBarClass(sodiumStatus, 'nutri-bar-sodium'),
-                        textClass: 'nutri-text-sodium',
+                        barClass: statusBarClass(sodiumStatus, 'is-sodium'),
+                        textClass: sodiumStatus === 'danger' ? 'bsv-thresh-val is-danger' : (sodiumStatus === 'warn' ? 'bsv-thresh-val is-warn' : 'nutri-text-sodium'),
                     },
                 ];
             },
@@ -761,11 +836,11 @@
                 chartInstance = new ChartCtor(canvas, {
                     type: 'doughnut',
                     data: {
-                        labels: ['Chất đạm (Protein)', 'Tinh bột (Carb)', 'Chất béo (Fat)'],
+                        labels: ['Chất đạm', 'Tinh bột', 'Chất béo'],
                         datasets: [{
                             data: seriesData,
-                            backgroundColor: ['#38bdf8', '#fbbf24', '#a78bfa'],
-                            borderColor: '#111418',
+                            backgroundColor: ['#0369a1', '#b45309', '#6d28d9'],
+                            borderColor: '#fef9ef',
                             borderWidth: 2,
                             hoverOffset: 4,
                         }],
@@ -773,7 +848,7 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: true,
-                        cutout: '66%',
+                        cutout: '68%',
                         animation: { duration: 180 },
                         plugins: {
                             legend: { display: false },
