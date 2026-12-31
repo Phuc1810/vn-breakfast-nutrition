@@ -31,14 +31,16 @@ final class HomeController extends Controller
     {
         Session::closeEarly();
         $this->render('pages/about', [
-            'pageTitle'       => 'Giới thiệu & Minh bạch nguồn — Bếp Sáng Việt',
-            'pageDescription' => 'Minh bạch công thức tính dinh dưỡng §4.1, nguồn sao chiếu Viện Dinh dưỡng Quốc gia & USDA và tuyên bố miễn trừ y tế.',
-            'activeNav'       => 'about',
-            'rulesConfig'     => NutritionRules::toClientConfig(),
-            'allergens'       => config('allergens', []),
-            'conditions'      => config('conditions', []),
-            'policyVersion'   => (string)config('policy_version', '1.0'),
-            'reportUrl'       => reportErrorUrl(),
+            'pageTitle'         => 'Giới thiệu & Cẩm nang bữa sáng Việt — Bếp Sáng Việt',
+            'pageDescription'   => 'Hiểu rõ 6 dưỡng chất cốt lõi, chỉ số đường huyết GI, công thức tính ngưỡng bữa sáng, 11 nhóm dị ứng và nguồn sao chiếu Viện Dinh dưỡng Quốc gia.',
+            'activeNav'         => 'about',
+            'useAdaptiveHeader' => true,
+            'rulesConfig'       => NutritionRules::toClientConfig(),
+            'allergens'         => config('allergens', []),
+            'conditions'        => config('conditions', []),
+            'policyVersion'     => (string)config('policy_version', '1.0'),
+            'reportUrl'         => reportErrorUrl(),
+            'pageScripts'       => ['assets/js/pages/about.js'],
         ]);
     }
 }

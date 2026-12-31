@@ -3468,6 +3468,673 @@ body.bsv-theme-parchment .bsv-search-wrap .form-control {
 }
 
 /* ==========================================================================
+   About & Nutrition Guide Page (/about) — Warm Parchment Editorial & Motion
+   ========================================================================== */
+.bsv-about-container {
+    max-width: 960px;
+}
+
+.bsv-about-anchor {
+    scroll-margin-top: calc(var(--bsv-header-h, 74px) + 1.25rem);
+}
+
+.bsv-about-masthead {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-warm-taupe);
+    animation: bsvAboutFadeUp 560ms var(--bsv-ease-out) both;
+}
+
+.bsv-about-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+    color: var(--color-ink);
+    text-wrap: balance;
+}
+
+.bsv-about-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-about-lead {
+    max-width: 68ch;
+}
+
+.bsv-about-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.bsv-about-jump-pill:hover,
+.bsv-about-jump-pill:focus-visible {
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+    background-color: var(--color-parchment);
+}
+
+.bsv-about-filter-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-pill);
+}
+
+.bsv-about-filter-btn {
+    border: 0;
+    border-radius: var(--bsv-radius-pill);
+    background-color: transparent;
+    color: var(--color-graphite);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    min-height: 38px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bsv-about-filter-btn:hover {
+    color: var(--color-ink);
+}
+
+.bsv-about-filter-btn.is-active {
+    background-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+}
+
+.bsv-about-nutrient-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    background-color: var(--color-aged-paper);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-lg);
+    padding: 1.25rem;
+    transition: transform 0.22s var(--bsv-ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+    animation: bsvAboutPanelIn 320ms var(--bsv-ease-out) both;
+}
+
+.bsv-about-nutrient-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-terracotta-seal);
+    box-shadow: var(--shadow-focus);
+}
+
+.bsv-about-nutrient-body {
+    flex: 1 1 auto;
+    background-color: var(--color-parchment);
+    border: 1px solid rgba(209, 201, 191, 0.85);
+    border-radius: var(--bsv-radius-md);
+    padding: 0.9rem;
+}
+
+.bsv-about-nutrient-row + .bsv-about-nutrient-row {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(209, 201, 191, 0.65);
+}
+
+.bsv-about-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.bsv-about-dot.is-kcal { background-color: var(--nutri-safe); }
+.bsv-about-dot.is-protein { background-color: var(--nutri-protein); }
+.bsv-about-dot.is-carb { background-color: var(--nutri-carb); }
+.bsv-about-dot.is-fat { background-color: var(--nutri-fat); }
+.bsv-about-dot.is-sugar { background-color: var(--nutri-sugar); }
+.bsv-about-dot.is-sodium { background-color: var(--nutri-sodium); }
+
+.bsv-gi-tier-btn {
+    width: 100%;
+    text-align: left;
+    min-height: 44px;
+    padding: 1rem;
+    border-radius: var(--bsv-radius-md);
+    background-color: var(--color-parchment);
+    border: 1.5px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--bsv-ease-out);
+}
+
+.bsv-gi-tier-btn:hover {
+    border-color: var(--color-terracotta-seal);
+}
+
+.bsv-gi-tier-btn.is-active-low {
+    border-color: var(--nutri-safe);
+    background-color: var(--nutri-safe-bg);
+}
+
+.bsv-gi-tier-btn.is-active-medium {
+    border-color: var(--nutri-warn);
+    background-color: var(--nutri-warn-bg);
+}
+
+.bsv-gi-tier-btn.is-active-high {
+    border-color: var(--nutri-danger);
+    background-color: var(--nutri-danger-bg);
+}
+
+.bsv-about-panel-in {
+    animation: bsvAboutPanelIn 280ms var(--bsv-ease-out) both;
+}
+
+.bsv-about-accordion {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    overflow: hidden;
+}
+
+.bsv-about-accordion-btn {
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 0.85rem 1rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.bsv-about-accordion-btn:hover {
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-about-chev {
+    color: var(--color-terracotta-seal);
+    transition: transform 240ms var(--bsv-ease-out);
+    flex-shrink: 0;
+}
+
+.bsv-about-chev.is-open {
+    transform: rotate(180deg);
+}
+
+.bsv-about-table-wrap {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    overflow: hidden;
+}
+
+.bsv-about-table {
+    --bs-table-bg: var(--color-parchment);
+    --bs-table-color: var(--color-charcoal);
+    --bs-table-border-color: rgba(209, 201, 191, 0.75);
+    margin-bottom: 0;
+}
+
+.bsv-about-table thead th {
+    background-color: rgba(245, 238, 225, 0.85);
+    color: var(--color-graphite);
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+/* Gói A Hoàn Chỉnh — Reading Progress, Full-Bleed Video Masthead & Interactive Explorer */
+.bsv-read-progress-track {
+    position: fixed;
+    top: var(--bsv-header-h, 70px);
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    z-index: 1019;
+    pointer-events: none;
+    background-color: transparent;
+}
+
+.bsv-read-progress-fill {
+    height: 100%;
+    background-color: var(--color-terracotta-seal);
+    transition: width 90ms linear;
+}
+
+.bsv-about-hero {
+    position: relative;
+    width: 100%;
+    margin-top: calc(var(--bsv-header-h, 70px) * -1);
+    min-height: clamp(620px, 90svh, 860px);
+    background-color: #211c19;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.bsv-about-hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.bsv-about-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(20, 16, 14, 0.72) 0%,
+            rgba(20, 16, 14, 0.34) 22%,
+            rgba(20, 16, 14, 0.24) 50%,
+            rgba(20, 16, 14, 0.72) 84%,
+            rgba(254, 249, 239, 0.92) 96%,
+            var(--color-parchment) 100%
+        ),
+        radial-gradient(
+            ellipse 76% 68% at 50% 42%,
+            rgba(24, 19, 16, 0.56) 0%,
+            rgba(24, 19, 16, 0.26) 62%,
+            rgba(24, 19, 16, 0.1) 100%
+        );
+}
+
+.bsv-about-hero-stage {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding-top: calc(var(--bsv-header-h, 74px) + 3.5rem);
+    padding-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+    .bsv-about-hero-stage {
+        padding-top: calc(var(--bsv-header-h, 74px) + 4.5rem);
+        padding-bottom: 4.25rem;
+    }
+}
+
+.bsv-about-hero-copy {
+    max-width: 740px;
+    margin-inline: auto;
+    margin-block: auto;
+    animation: bsvMenusCopyIn 620ms var(--bsv-ease-out) 80ms both;
+}
+
+.bsv-about-hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+    color: var(--color-parchment);
+    text-shadow: 0 2px 20px rgba(20, 16, 14, 0.5);
+    text-wrap: balance;
+}
+
+.bsv-about-hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: #f3c9b1;
+}
+
+.bsv-about-hero-lead {
+    font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+    line-height: 1.55;
+    color: rgba(254, 249, 239, 0.94);
+    max-width: 60ch;
+    margin-inline: auto;
+    text-shadow: 0 1px 12px rgba(20, 16, 14, 0.45);
+}
+
+.bsv-about-video-btn {
+    position: absolute;
+    top: calc(var(--bsv-header-h, 74px) + 1rem);
+    right: 1.25rem;
+    z-index: 3;
+    border-radius: var(--bsv-radius-pill);
+    border: 1px solid rgba(254, 249, 239, 0.52);
+    background-color: rgba(24, 19, 16, 0.52);
+    color: var(--color-parchment);
+    backdrop-filter: blur(8px);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.4rem 0.95rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bsv-about-video-btn:hover,
+.bsv-about-video-btn:focus-visible {
+    background-color: var(--color-terracotta-seal);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+}
+
+/* Warm Smoked Glass Dock nằm trực tiếp trên Video Hero */
+.bsv-about-glass-dock {
+    background-color: rgba(24, 19, 16, 0.58);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(254, 249, 239, 0.24);
+    border-radius: var(--bsv-radius-lg);
+    color: var(--color-parchment);
+    animation: bsvMenusRise 660ms var(--bsv-ease-out) 150ms both;
+}
+
+.bsv-about-glass-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bsv-about-glass-stat {
+    padding: 0.25rem 0.65rem;
+    text-align: center;
+}
+
+@media (min-width: 992px) {
+    .bsv-about-glass-stat {
+        text-align: left;
+        padding: 0.25rem 0.9rem;
+    }
+
+    .bsv-about-glass-stat:first-child {
+        padding-left: 0.25rem;
+    }
+}
+
+.bsv-about-glass-stat + .bsv-about-glass-stat {
+    border-left: 1px solid rgba(254, 249, 239, 0.22);
+}
+
+.bsv-about-glass-num {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    line-height: 1.05;
+    color: #f3c9b1;
+}
+
+.bsv-about-glass-label {
+    font-size: 0.78rem;
+    color: rgba(254, 249, 239, 0.88);
+    margin-top: 0.15rem;
+}
+
+.bsv-about-glass-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: rgba(254, 249, 239, 0.12);
+    border: 1px solid rgba(254, 249, 239, 0.34);
+    color: var(--color-parchment);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bsv-about-glass-pill:hover,
+.bsv-about-glass-pill:focus-visible {
+    background-color: var(--color-terracotta-seal);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+}
+
+/* Interactive 6-Nutrient Explorer + Sliding Balance Gauge */
+.bsv-nut-nav-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--bsv-radius-md);
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bsv-nut-nav-btn:hover {
+    border-color: var(--color-terracotta-seal);
+}
+
+.bsv-nut-nav-btn.is-active {
+    border: 1.5px solid var(--color-terracotta-seal);
+    background-color: #fbf0e1;
+    box-shadow: var(--shadow-focus);
+}
+
+.bsv-gauge-track {
+    position: relative;
+    height: 12px;
+    border-radius: var(--bsv-radius-pill);
+    border: 1px solid var(--color-warm-taupe);
+    overflow: visible;
+    display: flex;
+}
+
+.bsv-gauge-seg {
+    height: 100%;
+}
+
+.bsv-gauge-seg:first-child {
+    border-top-left-radius: var(--bsv-radius-pill);
+    border-bottom-left-radius: var(--bsv-radius-pill);
+}
+
+.bsv-gauge-seg:last-of-type {
+    border-top-right-radius: var(--bsv-radius-pill);
+    border-bottom-right-radius: var(--bsv-radius-pill);
+}
+
+.bsv-gauge-seg.is-low { background-color: var(--nutri-warn-bg); }
+.bsv-gauge-seg.is-good { background-color: var(--nutri-safe-bg); }
+.bsv-gauge-seg.is-high { background-color: var(--nutri-danger-bg); }
+
+.bsv-gauge-needle {
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--bsv-radius-pill);
+    border: 2.5px solid var(--color-parchment);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(42, 43, 47, 0.22);
+    transition: left 380ms var(--bsv-ease-out), background-color 240ms ease;
+    pointer-events: none;
+}
+
+.bsv-gauge-needle.is-low { background-color: var(--nutri-warn); }
+.bsv-gauge-needle.is-good { background-color: var(--nutri-safe); }
+.bsv-gauge-needle.is-high { background-color: var(--nutri-danger); }
+
+.bsv-nut-state-btn {
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-aged-paper);
+    color: var(--color-graphite);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bsv-nut-state-btn.is-active-low {
+    background-color: var(--nutri-warn-bg);
+    border-color: rgba(180, 83, 9, 0.5);
+    color: var(--nutri-warn-ink);
+}
+
+.bsv-nut-state-btn.is-active-good {
+    background-color: var(--nutri-safe-bg);
+    border-color: rgba(21, 128, 61, 0.45);
+    color: var(--nutri-safe-ink);
+}
+
+.bsv-nut-state-btn.is-active-high {
+    background-color: var(--nutri-danger-bg);
+    border-color: rgba(220, 38, 38, 0.5);
+    color: var(--nutri-danger-ink);
+}
+
+.bsv-nut-feedback {
+    border-radius: var(--bsv-radius-md);
+    border: 1px solid var(--color-warm-taupe);
+    padding: 1rem 1.15rem;
+    transition: background-color 240ms ease, border-color 240ms ease;
+}
+
+.bsv-nut-feedback.is-low {
+    background-color: var(--nutri-warn-bg);
+    border-color: rgba(180, 83, 9, 0.35);
+}
+
+.bsv-nut-feedback.is-good {
+    background-color: var(--nutri-safe-bg);
+    border-color: rgba(21, 128, 61, 0.35);
+}
+
+.bsv-nut-feedback.is-high {
+    background-color: var(--nutri-danger-bg);
+    border-color: rgba(220, 38, 38, 0.4);
+}
+
+/* SVG GI Curve & Real Cutout Food Showcase */
+.bsv-gi-curve-path {
+    stroke-dasharray: 640;
+    stroke-dashoffset: 0;
+    animation: bsvGiDrawCurve 680ms var(--bsv-ease-out) both;
+}
+
+@keyframes bsvGiDrawCurve {
+    from {
+        stroke-dashoffset: 640;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.bsv-gi-dish-stage {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bsv-gi-dish-stage img {
+    max-height: 112px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(42, 43, 47, 0.14));
+}
+
+/* Interactive 11 Allergen Chips */
+.bsv-about-allergy-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--bsv-radius-pill);
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.bsv-about-allergy-chip:hover {
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-terracotta-seal);
+}
+
+.bsv-about-allergy-chip.is-active {
+    background-color: var(--color-terracotta-seal);
+    border-color: var(--color-terracotta-seal);
+    color: var(--color-parchment);
+    font-weight: 600;
+}
+
+.bsv-about-allergy-chip.is-active .bsv-allergen-dot {
+    background-color: var(--color-parchment);
+}
+
+.bsv-disclaimer-tile {
+    height: 100%;
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-warm-taupe);
+    border-radius: var(--bsv-radius-md);
+    padding: 1rem 1.15rem;
+}
+
+@keyframes bsvAboutFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes bsvAboutPanelIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* ==========================================================================
    Warm Parchment Compatibility Bridge for Unmigrated Mốc 1A Views
    (/calculator, /menus, /menus/{slug}, /analysis, /about, /privacy)
    Maps legacy Bootstrap dark utilities onto Parchment/Aged Paper WCAG AA tokens
@@ -3681,6 +4348,17 @@ body.bsv-theme-parchment .alert-info {
     .bsv-detail-hero-stage img,
     .bsv-score-ring-arc,
     .bsv-swap-tile,
+    .bsv-about-nutrient-card,
+    .bsv-gi-tier-btn,
+    .bsv-about-chev,
+    .bsv-about-jump-pill,
+    .bsv-about-glass-pill,
+    .bsv-gauge-needle,
+    .bsv-nut-nav-btn,
+    .bsv-nut-state-btn,
+    .bsv-nut-feedback,
+    .bsv-about-allergy-chip,
+    .bsv-read-progress-fill,
     .bsv-sim-collapse,
     .bsv-sim-connector,
     .bsv-score-ring-sm {
@@ -3700,7 +4378,13 @@ body.bsv-theme-parchment .alert-info {
     .bsv-menus-masthead-img,
     .bsv-menus-masthead-copy,
     .bsv-menus-overlap-body,
-    .bsv-menu-card-item {
+    .bsv-menu-card-item,
+    .bsv-about-masthead,
+    .bsv-about-hero-copy,
+    .bsv-about-glass-dock,
+    .bsv-about-nutrient-card,
+    .bsv-about-panel-in,
+    .bsv-gi-curve-path {
         animation: none;
     }
 
@@ -3709,7 +4393,8 @@ body.bsv-theme-parchment .alert-info {
         display: none;
     }
 
-    .bsv-hero-video {
+    .bsv-hero-video,
+    .bsv-about-hero-video {
         display: none !important;
     }
 }
