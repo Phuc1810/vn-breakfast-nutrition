@@ -99,11 +99,11 @@ $regionLabels = [
                 <div class="small d-flex align-items-start gap-2">
                     <i class="fa-solid fa-shield-halved bsv-accent-ink mt-1 flex-shrink-0" aria-hidden="true"></i>
                     <span>
-                        <strong class="bsv-ink">Bạn chưa khai báo dị ứng</strong> — nhãn Xanh (Phù hợp) đang tạm khóa để đảm bảo an toàn. Các món vượt ngưỡng dinh dưỡng vẫn được đánh dấu rõ.
+                        <strong class="bsv-ink">Bạn chưa cho biết về dị ứng thực phẩm</strong> — hãy chọn nhanh để hệ thống lọc và gợi ý chính xác món phù hợp nhất cho bạn.
                     </span>
                 </div>
-                <a href="<?= e(url('/calculator')) ?>" class="btn btn-outline-warning btn-sm min-touch d-inline-flex align-items-center justify-content-center px-3 flex-shrink-0">
-                    Khai báo ngay →
+                <a href="<?= e(url('/calculator') . '#allergenSection') ?>" class="btn btn-outline-warning btn-sm min-touch d-inline-flex align-items-center justify-content-center px-3 flex-shrink-0">
+                    Cập nhật ngay →
                 </a>
             </div>
         </template>

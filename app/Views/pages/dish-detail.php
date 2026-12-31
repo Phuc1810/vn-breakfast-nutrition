@@ -525,10 +525,10 @@ $weightUnit = $dishTypeCode === 'drink' ? 'ml' : 'g';
                     <template x-if="!allergenDeclared">
                         <div class="bsv-parchment-panel px-3 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2 small">
                             <span class="bsv-muted-ink">
-                                Bạn chưa khai báo dị ứng — nhãn Xanh (Phù hợp) đang tạm khóa để đảm bảo an toàn.
+                                Bạn chưa cho biết về dị ứng thực phẩm — cập nhật nhanh để hệ thống kiểm tra độ an toàn cho riêng bạn.
                             </span>
-                            <a href="<?= e(url('/calculator')) ?>" class="bsv-footer-link-accent fw-semibold flex-shrink-0">
-                                Khai báo ngay →
+                            <a href="<?= e(url('/calculator') . '#allergenSection') ?>" class="bsv-footer-link-accent fw-semibold flex-shrink-0">
+                                Cập nhật ngay →
                             </a>
                         </div>
                     </template>

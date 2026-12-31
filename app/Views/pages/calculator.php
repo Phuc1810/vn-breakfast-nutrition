@@ -242,11 +242,16 @@ $rulesJson = json_encode($rulesConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_S
                     }
                     $hasOtherConfig = isset($allergens['other']);
                 ?>
-                <div class="bsv-surface-card p-3 p-sm-4">
+                <div
+                    id="allergenSection"
+                    class="bsv-surface-card p-3 p-sm-4"
+                    :class="{ 'is-error': allergenError !== '' }"
+                >
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-                        <h2 class="h6 bsv-ink fw-semibold mb-0 d-flex align-items-center gap-2">
+                        <h2 class="h6 bsv-ink fw-semibold mb-0 d-flex flex-wrap align-items-center gap-2">
                             <i class="fa-solid fa-shield-virus bsv-accent-ink" aria-hidden="true"></i>
                             <span>3. Dị ứng &amp; Không dung nạp thực phẩm</span>
+                            <span class="bsv-dish-type-pill bsv-accent-ink">Bắt buộc</span>
                         </h2>
                         <span
                             class="bsv-serving-caption bsv-tabular"
@@ -255,8 +260,15 @@ $rulesJson = json_encode($rulesConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_S
                         ></span>
                     </div>
                     <p class="bsv-serving-caption mb-3">
-                        Chọn nhanh các nhóm thực phẩm cần tránh <em>hoặc</em> tick <strong>"Tôi không có"</strong> để hệ thống mở khóa huy hiệu an toàn chính xác.
+                        Chọn các nhóm thực phẩm bạn cần tránh <em>hoặc</em> tick <strong>"Tôi không có"</strong> để hệ thống kiểm tra độ an toàn chính xác cho từng món.
                     </p>
+
+                    <template x-if="allergenError">
+                        <div class="bsv-safety-banner-red px-3 py-2 small fw-semibold mb-3" role="alert">
+                            <i class="fa-solid fa-circle-exclamation me-1" aria-hidden="true"></i>
+                            <span x-text="allergenError"></span>
+                        </div>
+                    </template>
 
                     <!-- Tùy chọn tường minh: Tôi không có (khi chọn sẽ tự thu gọn mượt danh sách) -->
                     <div
@@ -550,6 +562,26 @@ $rulesJson = json_encode($rulesConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_S
                             <div class="alert alert-info small py-2 px-3 mb-3" role="status">
                                 <i class="fa-solid fa-broom me-1" aria-hidden="true"></i>
                                 <span x-text="clearedBanner"></span>
+                            </div>
+                        </template>
+
+                        <!-- Cảnh báo nhắc xác nhận Mục 3 ngay trên nút Áp dụng -->
+                        <template x-if="allergenError">
+                            <div class="bsv-safety-banner-red px-3 py-2 small mb-3" role="alert">
+                                <div class="fw-semibold mb-1">
+                                    <i class="fa-solid fa-shield-virus me-1" aria-hidden="true"></i>
+                                    Chưa xác nhận mục Dị ứng (Mục 3)
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                    <span>Hãy chọn nhóm cần tránh hoặc tick "Tôi không có dị ứng" trước khi lưu.</span>
+                                    <button
+                                        type="button"
+                                        class="btn btn-link btn-sm p-0 bsv-footer-link-accent fw-semibold text-decoration-none"
+                                        @click="scrollToAllergenSection()"
+                                    >
+                                        Đi tới Mục 3 ↑
+                                    </button>
+                                </div>
                             </div>
                         </template>
 

@@ -94,6 +94,7 @@
             eligibilityConfirmed: false,
             showExcludedOptions: false,
             confirmError: '',
+            allergenError: '',
 
             // Trạng thái UI
             isSampleProfile: true,
@@ -138,6 +139,7 @@
                 this.savedReminder = '';
                 this.clearedBanner = '';
                 this.confirmError = '';
+                this.allergenError = '';
             },
 
             toggleExcludedOptions() {
@@ -253,7 +255,20 @@
             },
 
             get canSave() {
-                return Boolean(this.result && this.result.eligible && this.eligibilityConfirmed);
+                return Boolean(
+                    this.result
+                    && this.result.eligible
+                    && this.allergenDeclared
+                    && this.eligibilityConfirmed
+                );
+            },
+
+            scrollToAllergenSection() {
+                if (typeof document === 'undefined' || !document.getElementById) return;
+                const el = document.getElementById('allergenSection');
+                if (el && typeof el.scrollIntoView === 'function') {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
             },
 
             submitProfile() {
@@ -262,6 +277,15 @@
                     this.savedBanner = '';
                     return { ok: false, reasons: (res && res.reject_reasons) || ['INELIGIBLE'] };
                 }
+
+                if (!this.allergenDeclared) {
+                    this.savedBanner = '';
+                    this.allergenError = 'Vui lòng chọn ít nhất 1 nhóm thực phẩm cần tránh hoặc tick "Tôi không có dị ứng" ở Mục 3 trước khi áp dụng.';
+                    this.scrollToAllergenSection();
+                    return { ok: false, reasons: ['ALLERGEN_DECLARATION_REQUIRED'] };
+                }
+
+                this.allergenError = '';
 
                 if (!this.eligibilityConfirmed) {
                     this.savedBanner = '';
@@ -307,9 +331,7 @@
                 this.hasSavedProfile = true;
                 this.clearedBanner = '';
                 this.savedBanner = 'Đã áp dụng ngưỡng bữa sáng của bạn (' + res.targets.target_kcal + ' kcal) cục bộ trên trình duyệt này.';
-                this.savedReminder = this.allergenDeclared
-                    ? ''
-                    : 'Lưu ý: Bạn chưa xác nhận mục Dị ứng/Không dung nạp — các món sẽ hiển thị tối đa màu Vàng ("Chưa kiểm tra dị ứng của bạn") cho tới khi bạn xác nhận.';
+                this.savedReminder = '';
 
                 return { ok: true, profile: profileToSave };
             },
@@ -331,6 +353,7 @@
                 this.eligibilityConfirmed = false;
                 this.showExcludedOptions = false;
                 this.confirmError = '';
+                this.allergenError = '';
                 this.isSampleProfile = true;
                 this.hasSavedProfile = false;
                 this.savedBanner = '';

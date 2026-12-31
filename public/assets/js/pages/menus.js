@@ -294,7 +294,7 @@
             } else if (!prof.allergen_declared) {
                 badgeLabel = 'Chưa lọc dị ứng';
                 badgeVariant = 'neutral';
-                subLabel = 'Chưa kiểm tra dị ứng của bạn';
+                subLabel = 'Cập nhật dị ứng để lọc chính xác';
                 showCardSubLabel = false;
             } else {
                 badgeLabel = 'Cân nhắc';
